@@ -15,6 +15,7 @@ import com.gujaratexam.quiz.domain.mathgen.MathReasoningEngine
 import com.gujaratexam.quiz.domain.model.DailySetSummary
 import com.gujaratexam.quiz.domain.model.DateQuestionCount
 import com.gujaratexam.quiz.domain.model.Difficulty
+import com.gujaratexam.quiz.domain.model.MathTopic
 import com.gujaratexam.quiz.domain.model.Question
 import com.gujaratexam.quiz.domain.model.ReviewScheduleState
 import com.gujaratexam.quiz.domain.model.RevisionOverview
@@ -73,16 +74,67 @@ class QuizRepository(private val db: QuizDatabase) {
 
     /**
      * Fetches the latest verified GK & Current Affairs JSON from GitHub Pages.
-     * Saves them into Room (never crashing when offline). Returns last_updated_ist if synced.
+     * Saves them into Room and refreshes any of TODAY's UNSTARTED daily sets
+     * so students immediately see fresh live questions instead of offline samples.
      */
-    suspend fun syncLatestFromRemote(): String? {
+    suspend fun syncLatestFromRemote(today: LocalDate = LocalDate.now()): Pair<String?, Int> {
         val result = RemoteFeedSync.fetchLatest()
-        if (!result.synced) return null
+        if (!result.synced) return null to -1
         if (result.fetchedQuestions.isNotEmpty()) {
             questionDao.upsertAll(result.fetchedQuestions.map { it.toEntity() })
+            rebuildUnstartedDailySets(today)
         }
-        return result.lastUpdatedIst
+        return result.lastUpdatedIst to result.fetchedQuestions.size
     }
+
+    suspend fun rebuildUnstartedDailySets(today: LocalDate = LocalDate.now()) {
+        val dateStr = today.toString()
+        val existingSets = (1..DailySetBuilder.SET_COUNT).mapNotNull { dailySetDao.getSet(dateStr, it) }
+        if (existingSets.isEmpty()) {
+            ensureTodaySeeded(today)
+            return
+        }
+        // Only rebuild if NO set has been completed yet so student history stays untouched
+        if (existingSets.any { it.completedAtMillis != null }) return
+
+        val mathQuestions = MathReasoningEngine.generateForDate(today)
+        val fallback = SampleQuestionBank.buildGkAndCaSamples(dateStr)
+        val storedGk = questionDao.getBySubject(Subject.GK.name).map { it.toDomain(null) }
+        val storedCa = questionDao.getBySubject(Subject.CURRENT_AFFAIRS.name).map { it.toDomain(null) }
+
+        val chosenGk = CurrentAffairsSelector.selectNewestWithGapFill(
+            subject = Subject.GK,
+            targetCount = DailySetBuilder.TOTAL_GK,
+            pool = storedGk,
+            fallbackSamples = fallback
+        )
+        val chosenCa = CurrentAffairsSelector.selectNewestWithGapFill(
+            subject = Subject.CURRENT_AFFAIRS,
+            targetCount = DailySetBuilder.TOTAL_CA,
+            pool = storedCa,
+            fallbackSamples = fallback
+        )
+
+        val allToday = mathQuestions + chosenGk + chosenCa
+        questionDao.insertAllIgnore(allToday.map { it.toEntity() })
+        val sets = DailySetBuilder.buildSets(allToday)
+        val entities = sets.mapIndexed { index, list ->
+            DailySetEntity(
+                date = dateStr,
+                setNumber = index + 1,
+                questionIdsCsv = list.joinToString(",") { it.id }
+            )
+        }
+        entities.forEach { dailySetDao.upsert(it) }
+    }
+
+    suspend fun getMathTopicQuestions(topic: MathTopic, today: LocalDate = LocalDate.now(), count: Int = 15): List<Question> {
+        val generated = MathReasoningEngine.generateByTopic(topic, today, count)
+        questionDao.insertAllIgnore(generated.map { it.toEntity() })
+        return attachStates(generated.map { it.toEntity() })
+    }
+
+    suspend fun getQuestionsByOrderedIds(ids: List<String>): List<Question> = loadOrderedQuestions(ids)
 
     fun observeDailySets(today: LocalDate = LocalDate.now()): Flow<List<DailySetSummary>> {
         val dateStr = today.toString()

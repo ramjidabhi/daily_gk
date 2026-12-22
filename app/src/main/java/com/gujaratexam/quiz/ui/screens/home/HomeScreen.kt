@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -16,13 +17,16 @@ import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gujaratexam.quiz.R
 import com.gujaratexam.quiz.domain.model.DailySetSummary
+import com.gujaratexam.quiz.domain.model.SavedQuizProgress
 import com.gujaratexam.quiz.domain.model.StreakInfo
+import com.gujaratexam.quiz.domain.model.SyncStatus
+import com.gujaratexam.quiz.ui.SyncUiState
 
 @Composable
 fun HomeScreen(
@@ -39,7 +46,11 @@ fun HomeScreen(
     streak: StreakInfo,
     dueReviewCount: Int,
     lastUpdatedIst: String?,
+    syncState: SyncUiState,
+    savedProgress: SavedQuizProgress?,
     onRefresh: () -> Unit,
+    onResumeQuiz: (SavedQuizProgress) -> Unit,
+    onDiscardSavedQuiz: () -> Unit,
     onOpenSet: (DailySetSummary) -> Unit,
     onOpenDueReview: () -> Unit,
     modifier: Modifier = Modifier
@@ -77,28 +88,87 @@ fun HomeScreen(
             )
         }
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+        // Refresh & Last Updated status
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             AssistChip(
                 onClick = onRefresh,
+                enabled = syncState.status != SyncStatus.LOADING,
                 label = {
                     Text(
-                        if (!lastUpdatedIst.isNullOrBlank()) {
-                            stringResource(R.string.last_updated_value, lastUpdatedIst)
-                        } else {
-                            stringResource(R.string.last_updated_offline)
+                        when {
+                            syncState.status == SyncStatus.LOADING -> stringResource(R.string.sync_loading)
+                            !lastUpdatedIst.isNullOrBlank() -> stringResource(R.string.last_updated_value, lastUpdatedIst)
+                            else -> stringResource(R.string.last_updated_offline)
                         }
                     )
                 },
                 leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Default.Refresh,
-                        contentDescription = stringResource(R.string.refresh_questions)
-                    )
+                    if (syncState.status == SyncStatus.LOADING) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = stringResource(R.string.refresh_questions)
+                        )
+                    }
                 }
             )
+            when (syncState.status) {
+                SyncStatus.SUCCESS -> Text(
+                    text = stringResource(R.string.sync_success, syncState.syncedCount),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+                SyncStatus.ERROR -> Text(
+                    text = stringResource(R.string.sync_offline),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+                else -> Unit
+            }
+        }
+
+        // Resume unfinished quiz card
+        if (savedProgress != null && savedProgress.questionIds.isNotEmpty()) {
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.resume_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.resume_subtitle,
+                            savedProgress.title,
+                            savedProgress.currentIndex + 1,
+                            savedProgress.questionIds.size
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { onResumeQuiz(savedProgress) }) {
+                            Text(stringResource(R.string.resume_action))
+                        }
+                        TextButton(onClick = onDiscardSavedQuiz) {
+                            Text(stringResource(R.string.resume_discard))
+                        }
+                    }
+                }
+            }
         }
 
         // Streak card

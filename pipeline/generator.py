@@ -1,6 +1,7 @@
 """Batched Gemini question generator and blind second-call verifier.
 
 Uses the official `google-genai` SDK (>= 3.8.0) Interactions API.
+Includes exponential backoff retry for transient 503/429 errors.
 API key is read exclusively from the GEMINI_API_KEY environment variable
 and is NEVER logged, printed, or written to disk.
 """
@@ -9,10 +10,13 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import time
-from typing import Any
+from typing import Any, Callable
 
 from sources.base import SourceArticle
+
+_GUJARATI_DIGITS = str.maketrans("૦૧૨૩૪૫૬૭૮૯", "0123456789")
 
 GENERATION_SCHEMA = {
     "type": "object",
@@ -71,6 +75,70 @@ VERIFY_SCHEMA = {
 }
 
 
+def normalize_gujarati_digits(text: str) -> str:
+    """Convert Gujarati digits (૦-૯) to standard Arabic digits (0-9) for consistency."""
+    return text.translate(_GUJARATI_DIGITS)
+
+
+def shuffle_question_options(item: dict, rng: random.Random | None = None) -> dict:
+    """
+    Shuffle the 4 options and update `correct_index` accordingly so Gemini's
+    option-position bias (e.g., always picking B / index 1) cannot leak to students.
+    """
+    options = list(item["options"])
+    correct_idx = int(item["correct_index"])
+    correct_text = options[correct_idx]
+
+    r = rng or random.Random()
+    r.shuffle(options)
+    new_idx = options.index(correct_text)
+
+    updated = dict(item)
+    updated["options"] = options
+    updated["correct_index"] = new_idx
+    return updated
+
+
+def _is_retryable_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(
+        token in msg
+        for token in (
+            "503",
+            "429",
+            "service_unavailable",
+            "resource_exhausted",
+            "high demand",
+            "temporarily unavailable",
+            "timeout",
+            "timed out",
+            "deadline",
+        )
+    )
+
+
+def call_with_retry(
+    fn: Callable[[], Any],
+    max_attempts: int = 3,
+    backoff_seconds: tuple[float, ...] = (6.0, 15.0, 30.0),
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> Any:
+    """Retry transient Gemini 503/429/timeout failures with backoff."""
+    last_exc: Exception | None = None
+    for attempt in range(max_attempts):
+        try:
+            return fn()
+        except Exception as exc:
+            last_exc = exc
+            if attempt >= max_attempts - 1 or not _is_retryable_error(exc):
+                raise
+            wait = backoff_seconds[min(attempt, len(backoff_seconds) - 1)]
+            print(f"[RETRY] Attempt {attempt + 1} failed ({exc}); waiting {wait}s...")
+            sleep_fn(wait)
+    assert last_exc is not None
+    raise last_exc
+
+
 def build_genai_client() -> Any:
     """Create a Gemini API client using GEMINI_API_KEY from environment only."""
     if not os.environ.get("GEMINI_API_KEY"):
@@ -112,24 +180,27 @@ def generate_questions_batch(
         f"Generate up to {questions_per_article} factual questions per article below.\n\n"
         "STRICT RULES:\n"
         "1. Write `question`, all 4 `options`, and short `explanation` in clear, natural GUJARATI.\n"
-        "2. All 4 options must be distinct and plausible; `correct_index` must be 0, 1, 2, or 3.\n"
-        "3. `subject` must be `CURRENT_AFFAIRS` for recent news/events/launches/schemes, or `GK` for factual background.\n"
-        "4. `source_url` must match one of the exact URLs given below.\n"
-        "5. `source_quote` MUST be copied VERBATIM (character-for-character, do NOT translate it!) "
+        "2. Always use standard digits (0-9) instead of Gujarati digits (૦-૯) for numbers, dates, and percentages.\n"
+        "3. All 4 options must be distinct and plausible; vary `correct_index` evenly across 0, 1, 2, 3.\n"
+        "4. `subject` must be `CURRENT_AFFAIRS` for recent events/launches/MoUs/schemes, or `GK` for factual/background science & institution facts.\n"
+        "5. `source_url` must match one of the exact URLs given below.\n"
+        "6. `source_quote` MUST be copied VERBATIM (character-for-character, do NOT translate it!) "
         "from the corresponding article `text` below and must directly prove the correct answer.\n"
-        "6. Only create questions whose facts are explicitly stated in the article text.\n\n"
+        "7. Only create questions whose facts are explicitly stated in the article text.\n\n"
         + "\n---\n".join(docs_block)
     )
 
-    interaction = client.interactions.create(
-        model=model,
-        input=prompt,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": GENERATION_SCHEMA,
-        },
-        store=False,
+    interaction = call_with_retry(
+        lambda: client.interactions.create(
+            model=model,
+            input=prompt,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": GENERATION_SCHEMA,
+            },
+            store=False,
+        )
     )
     payload = _extract_json_text(interaction)
     questions = payload.get("questions", [])
@@ -169,15 +240,17 @@ def verify_questions_blind(
         if start > 0 and delay_seconds > 0:
             time.sleep(delay_seconds)
 
-        interaction = client.interactions.create(
-            model=model,
-            input=prompt,
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": VERIFY_SCHEMA,
-            },
-            store=False,
+        interaction = call_with_retry(
+            lambda p=prompt: client.interactions.create(
+                model=model,
+                input=p,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": VERIFY_SCHEMA,
+                },
+                store=False,
+            )
         )
         payload = _extract_json_text(interaction)
         solved_map: dict[int, int] = {}

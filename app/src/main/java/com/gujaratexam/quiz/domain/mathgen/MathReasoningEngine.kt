@@ -1,5 +1,6 @@
 package com.gujaratexam.quiz.domain.mathgen
 
+import com.gujaratexam.quiz.domain.model.MathTopic
 import com.gujaratexam.quiz.domain.model.Question
 import java.time.LocalDate
 import kotlin.random.Random
@@ -99,6 +100,71 @@ object MathReasoningEngine {
             slot++
         }
 
+        return result
+    }
+
+    fun typesForTopic(topic: MathTopic): List<MathQuestionType> = when (topic) {
+        MathTopic.ARITHMETIC -> arithmeticTypes.toList()
+        MathTopic.PERCENTAGE_INTEREST -> listOf(
+            MathQuestionType.PERCENTAGE_OF_NUMBER,
+            MathQuestionType.PERCENTAGE_INCREASE,
+            MathQuestionType.PERCENTAGE_DECREASE,
+            MathQuestionType.WHAT_PERCENT_OF,
+            MathQuestionType.SIMPLE_INTEREST,
+            MathQuestionType.SI_TOTAL_AMOUNT,
+            MathQuestionType.COMPOUND_INTEREST_2Y,
+            MathQuestionType.PROFIT_LOSS_AMOUNT,
+            MathQuestionType.PROFIT_PERCENT,
+            MathQuestionType.DISCOUNT_SELLING_PRICE
+        )
+        MathTopic.AVERAGE_RATIO_WORK -> listOf(
+            MathQuestionType.AVERAGE_3_4_NUMBERS,
+            MathQuestionType.FIND_MISSING_FOR_AVERAGE,
+            MathQuestionType.RATIO_SHARE,
+            MathQuestionType.SPEED_DISTANCE_TIME,
+            MathQuestionType.TIME_FROM_DISTANCE_SPEED,
+            MathQuestionType.WORK_AND_TIME_TWO,
+            MathQuestionType.UNITARY_METHOD,
+            MathQuestionType.AGE_PROBLEM
+        )
+        MathTopic.MENSURATION -> listOf(
+            MathQuestionType.PERIMETER_RECTANGLE,
+            MathQuestionType.AREA_RECTANGLE,
+            MathQuestionType.AREA_TRIANGLE,
+            MathQuestionType.AREA_SQUARE_FROM_PERIMETER
+        )
+        MathTopic.REASONING -> allTypes.filter { it !in arithmeticTypes && it !in commercialTypes }
+    }
+
+    fun generateByTopic(
+        topic: MathTopic,
+        date: LocalDate = LocalDate.now(),
+        count: Int = 15
+    ): List<Question> {
+        val dateStr = date.toString()
+        val rng = Random(seedForDate(date) xor topic.name.hashCode().toLong())
+        val pool = typesForTopic(topic).shuffled(rng)
+        val result = mutableListOf<Question>()
+        val usedTexts = mutableSetOf<String>()
+
+        var slot = 0
+        while (result.size < count) {
+            val type = pool[slot % pool.size]
+            val id = "topic-${topic.name.lowercase()}-$dateStr-${result.size + 1}"
+            var question: Question? = null
+            for (attempt in 0 until 20) {
+                val candidate = generateSingle(type, id, dateStr, rng)
+                if (usedTexts.add(candidate.questionText)) {
+                    question = candidate
+                    break
+                }
+            }
+            if (question != null) {
+                result.add(question)
+            }
+            slot++
+            if (slot > count * 5) break
+        }
         return result
     }
 

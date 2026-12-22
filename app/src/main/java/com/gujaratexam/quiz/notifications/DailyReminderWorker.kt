@@ -68,7 +68,7 @@ class DailyReminderWorker(
         )
 
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.ic_stat_quiz)
             .setContentTitle(applicationContext.getString(R.string.notif_title))
             .setContentText(applicationContext.getString(R.string.notif_body))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

@@ -10,6 +10,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,11 +42,15 @@ import com.gujaratexam.quiz.domain.model.ThemeMode
 import com.gujaratexam.quiz.domain.model.UserSettings
 import java.util.Locale
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     settings: UserSettings,
     onThemeChange: (ThemeMode) -> Unit,
     onLargeTextChange: (Boolean) -> Unit,
+    onMockModeChange: (Boolean) -> Unit,
+    onNegativeMarkingChange: (Double) -> Unit,
+    onTimerChange: (Boolean) -> Unit,
     onReminderToggle: (Boolean) -> Unit,
     onReminderTimeChange: (Int, Int) -> Unit,
     modifier: Modifier = Modifier
@@ -99,7 +105,10 @@ fun SettingsScreen(
                     text = stringResource(R.string.settings_theme),
                     style = MaterialTheme.typography.bodyMedium
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     FilterChip(
                         selected = settings.themeMode == ThemeMode.SYSTEM,
                         onClick = { onThemeChange(ThemeMode.SYSTEM) },
@@ -137,6 +146,88 @@ fun SettingsScreen(
                     Switch(
                         checked = settings.largeText,
                         onCheckedChange = onLargeTextChange
+                    )
+                }
+            }
+        }
+
+        // Exam Mode card (Mock Test, Negative Marking, Timer)
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_exam_mode),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_mock_mode),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_mock_mode_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = settings.mockMode,
+                        onCheckedChange = onMockModeChange
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_timer),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_timer_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = settings.timerEnabled,
+                        onCheckedChange = onTimerChange
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.settings_negative_marking),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    FilterChip(
+                        selected = settings.negativeMarking == 0.0,
+                        onClick = { onNegativeMarkingChange(0.0) },
+                        label = { Text(stringResource(R.string.neg_none)) }
+                    )
+                    FilterChip(
+                        selected = settings.negativeMarking == 0.25,
+                        onClick = { onNegativeMarkingChange(0.25) },
+                        label = { Text(stringResource(R.string.neg_quarter)) }
+                    )
+                    FilterChip(
+                        selected = settings.negativeMarking == 0.33,
+                        onClick = { onNegativeMarkingChange(0.33) },
+                        label = { Text(stringResource(R.string.neg_third)) }
                     )
                 }
             }

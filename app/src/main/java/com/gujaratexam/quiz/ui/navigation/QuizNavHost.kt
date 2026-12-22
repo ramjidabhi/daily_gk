@@ -20,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.gujaratexam.quiz.R
+import com.gujaratexam.quiz.domain.model.MathTopic
 import com.gujaratexam.quiz.domain.model.Subject
 import com.gujaratexam.quiz.ui.AppViewModel
 import com.gujaratexam.quiz.ui.screens.home.HomeScreen
@@ -49,6 +50,8 @@ fun QuizNavHost(viewModel: AppViewModel) {
     val revisionOverview by viewModel.revisionOverview.collectAsStateWithLifecycle()
     val quizState by viewModel.quizState.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val syncState by viewModel.syncState.collectAsStateWithLifecycle()
+    val savedProgress by viewModel.savedProgress.collectAsStateWithLifecycle()
 
     val setTitlePrefix = stringResource(R.string.set_title, 1).replace("1", "").trim()
     val dueTitle = stringResource(R.string.rev_due_title)
@@ -60,6 +63,11 @@ fun QuizNavHost(viewModel: AppViewModel) {
     val mathTitle = stringResource(R.string.subject_math)
     val gkTitle = stringResource(R.string.subject_gk)
     val caTitle = stringResource(R.string.subject_ca)
+    val topicArithmetic = stringResource(R.string.topic_arithmetic)
+    val topicPercent = stringResource(R.string.topic_percent_interest)
+    val topicAvg = stringResource(R.string.topic_avg_ratio_work)
+    val topicMensuration = stringResource(R.string.topic_mensuration)
+    val topicReasoning = stringResource(R.string.topic_reasoning)
 
     Scaffold(
         bottomBar = {
@@ -113,7 +121,13 @@ fun QuizNavHost(viewModel: AppViewModel) {
                     streak = streak,
                     dueReviewCount = revisionOverview.dueReviewCount,
                     lastUpdatedIst = settings.lastUpdatedIst,
+                    syncState = syncState,
+                    savedProgress = savedProgress,
                     onRefresh = viewModel::refreshRemoteFeed,
+                    onResumeQuiz = { saved ->
+                        viewModel.resumeSavedQuiz(saved) { navController.navigate(Routes.QUIZ) }
+                    },
+                    onDiscardSavedQuiz = viewModel::discardSavedQuiz,
                     onOpenSet = { set ->
                         viewModel.startDailySet(
                             date = set.date,
@@ -151,6 +165,16 @@ fun QuizNavHost(viewModel: AppViewModel) {
                         }
                         viewModel.startQuickQuiz(count, title) { navController.navigate(Routes.QUIZ) }
                     },
+                    onStartMathTopic = { topic ->
+                        val title = when (topic) {
+                            MathTopic.ARITHMETIC -> topicArithmetic
+                            MathTopic.PERCENTAGE_INTEREST -> topicPercent
+                            MathTopic.AVERAGE_RATIO_WORK -> topicAvg
+                            MathTopic.MENSURATION -> topicMensuration
+                            MathTopic.REASONING -> topicReasoning
+                        }
+                        viewModel.startMathTopic(topic, title) { navController.navigate(Routes.QUIZ) }
+                    },
                     onOpenSubject = { subject ->
                         val title = when (subject) {
                             Subject.MATH_REASONING -> mathTitle
@@ -170,6 +194,9 @@ fun QuizNavHost(viewModel: AppViewModel) {
                     settings = settings,
                     onThemeChange = viewModel::setThemeMode,
                     onLargeTextChange = viewModel::setLargeText,
+                    onMockModeChange = viewModel::setMockMode,
+                    onNegativeMarkingChange = viewModel::setNegativeMarking,
+                    onTimerChange = viewModel::setTimerEnabled,
                     onReminderToggle = viewModel::setReminderEnabled,
                     onReminderTimeChange = viewModel::setReminderTime
                 )
@@ -178,8 +205,13 @@ fun QuizNavHost(viewModel: AppViewModel) {
             composable(Routes.QUIZ) {
                 QuizScreen(
                     state = quizState,
-                    onBack = { navController.popBackStack() },
+                    showTimer = settings.timerEnabled,
+                    onSaveAndExit = {
+                        viewModel.saveAndExitQuiz()
+                        navController.popBackStack()
+                    },
                     onSelectOption = viewModel::selectOption,
+                    onPreviousQuestion = viewModel::previousQuestion,
                     onToggleBookmark = viewModel::toggleCurrentBookmark,
                     onNextOrFinish = {
                         viewModel.nextOrFinish {

@@ -201,3 +201,48 @@ def test_default_config_keeps_rbi_and_gujarat_info_disabled_and_no_air():
         assert "air" != key.lower()
         assert "all india radio" not in val.get("name", "").lower()
     assert cfg["gemini_model"] == "gemini-3.5-flash-lite"
+
+
+def test_shuffle_options_preserves_correct_answer_and_removes_bias():
+    import random
+    from generator import shuffle_question_options
+
+    rng = random.Random(42)
+    seen_indices = set()
+    for _ in range(30):
+        item = _valid_candidate()
+        correct_text = item["options"][item["correct_index"]]
+        shuffled = shuffle_question_options(item, rng=rng)
+        assert shuffled["options"][shuffled["correct_index"]] == correct_text
+        assert len(set(shuffled["options"])) == 4
+        seen_indices.add(shuffled["correct_index"])
+    assert seen_indices == {0, 1, 2, 3}
+
+
+def test_retry_handles_transient_503_and_digit_normalization():
+    from generator import call_with_retry, normalize_gujarati_digits
+
+    attempts = {"count": 0}
+    sleeps = []
+
+    def flaky():
+        attempts["count"] += 1
+        if attempts["count"] < 2:
+            raise RuntimeError("Error code: 503 - service_unavailable")
+        return "ok"
+
+    result = call_with_retry(flaky, max_attempts=3, backoff_seconds=(1.0, 2.0), sleep_fn=sleeps.append)
+    assert result == "ok"
+    assert attempts["count"] == 2
+    assert sleeps == [1.0]
+
+    assert normalize_gujarati_digits("૩ જુલાઈ, ૨૦૨૫ - ૧૦%") == "3 જુલાઈ, 2025 - 10%"
+
+
+def test_isro_extract_published_date():
+    from sources.isro import extract_published_date
+
+    assert extract_published_date("On 3 rd July, 2025, Gaganyatri...") == "2025-07-03"
+    assert extract_published_date("August 24, 2026 The inaugural...") == "2026-08-24"
+    assert extract_published_date("No date here", url="https://www.isro.gov.in/Ax-04_14062025.html") == "2025-06-14"
+

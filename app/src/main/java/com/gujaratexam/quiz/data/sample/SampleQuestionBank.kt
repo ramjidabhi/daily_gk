@@ -20,11 +20,14 @@ object SampleQuestionBank {
     }
 
     /**
-     * Used in Stage 2: 20 GK + 10 Current Affairs sample questions paired with
-     * the 70 on-device generated Maths & Reasoning questions.
+     * Used when building daily sets: rotates 20 static GK questions out of an
+     * 80-question offline bank (deterministic by date) + 10 sample Current Affairs.
      */
     fun buildGkAndCaSamples(date: String): List<Question> {
-        return buildGkSamples(date) + buildCurrentAffairsSamples(date)
+        val allGk = buildGkSamples(date) + ExtendedGkBank.toQuestions(date)
+        val rng = kotlin.random.Random(date.hashCode().toLong())
+        val rotatedGk = allGk.shuffled(rng).take(20)
+        return rotatedGk + buildCurrentAffairsSamples(date)
     }
 
     private fun uniqueNumericOptions(answer: Int, offsets: List<Int>, seed: Int): Pair<List<String>, Int> {

@@ -2,6 +2,8 @@ package com.gujaratexam.quiz.ui.screens.revision
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,9 +21,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gujaratexam.quiz.R
+import com.gujaratexam.quiz.domain.model.MathTopic
 import com.gujaratexam.quiz.domain.model.RevisionOverview
 import com.gujaratexam.quiz.domain.model.Subject
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RevisionScreen(
     overview: RevisionOverview,
@@ -29,6 +33,7 @@ fun RevisionScreen(
     onOpenWrong: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onStartQuick: (Int) -> Unit,
+    onStartMathTopic: (MathTopic) -> Unit,
     onOpenSubject: (Subject) -> Unit,
     onOpenDate: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -70,19 +75,44 @@ fun RevisionScreen(
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 6.dp)
         )
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Button(onClick = { onStartQuick(10) }, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onStartQuick(10) }) {
                 Text(stringResource(R.string.rev_quick_10))
             }
-            Button(onClick = { onStartQuick(25) }, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onStartQuick(25) }) {
                 Text(stringResource(R.string.rev_quick_25))
             }
-            Button(onClick = { onStartQuick(50) }, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onStartQuick(50) }) {
                 Text(stringResource(R.string.rev_quick_50))
             }
+        }
+
+        // Topic-wise Maths practice for beginners
+        Text(
+            text = stringResource(R.string.rev_math_topics_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+        val topicCount = stringResource(R.string.topic_count_note)
+        RevisionActionCard(stringResource(R.string.topic_arithmetic), topicCount) {
+            onStartMathTopic(MathTopic.ARITHMETIC)
+        }
+        RevisionActionCard(stringResource(R.string.topic_percent_interest), topicCount) {
+            onStartMathTopic(MathTopic.PERCENTAGE_INTEREST)
+        }
+        RevisionActionCard(stringResource(R.string.topic_avg_ratio_work), topicCount) {
+            onStartMathTopic(MathTopic.AVERAGE_RATIO_WORK)
+        }
+        RevisionActionCard(stringResource(R.string.topic_mensuration), topicCount) {
+            onStartMathTopic(MathTopic.MENSURATION)
+        }
+        RevisionActionCard(stringResource(R.string.topic_reasoning), topicCount) {
+            onStartMathTopic(MathTopic.REASONING)
         }
 
         Text(
@@ -148,7 +178,10 @@ private fun RevisionActionCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
@@ -163,7 +196,8 @@ private fun RevisionActionCard(
             Text(
                 text = stringResource(R.string.start),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 8.dp)
             )
         }
     }

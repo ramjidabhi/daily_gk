@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import random
 import sys
 import time
 
@@ -15,7 +16,13 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from generator import build_genai_client, generate_questions_batch, verify_questions_blind
+from generator import (
+    build_genai_client,
+    generate_questions_batch,
+    normalize_gujarati_digits,
+    shuffle_question_options,
+    verify_questions_blind,
+)
 from publish import IST, already_published_today, load_recent_question_texts, publish_day
 from validator import validate_question
 
@@ -115,21 +122,31 @@ def run_pipeline(
     ca_list = [q for q in verified if q["subject"] == "CURRENT_AFFAIRS"][:target_ca]
     final_items = gk_list + ca_list
 
+    rng = random.Random(today_ist)
     formatted: list[dict] = []
     for item in final_items:
         art = articles_by_url[item["source_url"].strip()]
+        normalized = {
+            **item,
+            "question": normalize_gujarati_digits(item["question"].strip()),
+            "options": [normalize_gujarati_digits(o.strip()) for o in item["options"]],
+            "explanation": normalize_gujarati_digits(item["explanation"].strip()),
+        }
+        shuffled = shuffle_question_options(normalized, rng=rng)
         formatted.append(
             {
-                "id": make_question_id(today_ist, art.source_key, item["question"]),
-                "subject": item["subject"],
-                "difficulty": item.get("difficulty", "MEDIUM"),
-                "question": item["question"].strip(),
-                "options": [o.strip() for o in item["options"]],
-                "correct_index": int(item["correct_index"]),
-                "explanation": item["explanation"].strip(),
-                "question_date": today_ist,
+                "id": make_question_id(today_ist, art.source_key, shuffled["question"]),
+                "subject": shuffled["subject"],
+                "difficulty": shuffled.get("difficulty", "MEDIUM"),
+                "question": shuffled["question"],
+                "options": shuffled["options"],
+                "correct_index": int(shuffled["correct_index"]),
+                "explanation": shuffled["explanation"],
+                # Use the article's REAL publication date so older news is never stamped as today!
+                "question_date": art.published_date or today_ist,
                 "source_name": art.source_name,
                 "source_url": art.url,
+                # Keep source_quote verbatim in its original language/digits
                 "source_quote": item["source_quote"].strip(),
             }
         )

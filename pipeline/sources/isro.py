@@ -1,8 +1,9 @@
-"""Official ISRO press release fetcher."""
+"""Official ISRO press release fetcher with real date extraction."""
 
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import re
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
@@ -17,7 +18,69 @@ _SKIP_HREFS = {
     "contactus.html",
     "copyright.html",
     "sitemap.html",
+    "careers.html",
+    "tenders.html",
 }
+
+_MONTHS = {
+    "jan": 1, "january": 1,
+    "feb": 2, "february": 2,
+    "mar": 3, "march": 3,
+    "apr": 4, "april": 4,
+    "may": 5,
+    "jun": 6, "june": 6,
+    "jul": 7, "july": 7,
+    "aug": 8, "august": 8,
+    "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10,
+    "nov": 11, "november": 11,
+    "dec": 12, "december": 12,
+}
+
+
+def extract_published_date(text: str, url: str = "", fallback: str | None = None) -> str:
+    """
+    Extract real publication date (YYYY-MM-DD) from ISRO article text or filename.
+    Supports formats like:
+    - "August 24, 2026"
+    - "3 rd July, 2025" / "3rd July 2025"
+    - "14-06-2025" / "14/06/2025"
+    - URL suffix like "_14062025.html"
+    """
+    month_pat = "|".join(_MONTHS.keys())
+
+    # Pattern 1: "August 24, 2026"
+    m1 = re.search(rf"\b({month_pat})\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(20\d{{2}})\b", text, re.IGNORECASE)
+    if m1:
+        mon = _MONTHS[m1.group(1).lower()]
+        day, year = int(m1.group(2)), int(m1.group(3))
+        if 1 <= day <= 31:
+            return f"{year:04d}-{mon:02d}-{day:02d}"
+
+    # Pattern 2: "3 rd July, 2025" or "24 August 2026"
+    m2 = re.search(rf"\b(\d{{1,2}})\s*(?:st|nd|rd|th)?\s+({month_pat}),?\s+(20\d{{2}})\b", text, re.IGNORECASE)
+    if m2:
+        day = int(m2.group(1))
+        mon = _MONTHS[m2.group(2).lower()]
+        year = int(m2.group(3))
+        if 1 <= day <= 31:
+            return f"{year:04d}-{mon:02d}-{day:02d}"
+
+    # Pattern 3: DD-MM-YYYY or DD/MM/YYYY
+    m3 = re.search(r"\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2})\b", text)
+    if m3:
+        day, mon, year = int(m3.group(1)), int(m3.group(2)), int(m3.group(3))
+        if 1 <= mon <= 12 and 1 <= day <= 31:
+            return f"{year:04d}-{mon:02d}-{day:02d}"
+
+    # Pattern 4: URL ending in _DDMMYYYY.html
+    m4 = re.search(r"_(\d{2})(\d{2})(20\d{2})\.html", url, re.IGNORECASE)
+    if m4:
+        day, mon, year = int(m4.group(1)), int(m4.group(2)), int(m4.group(3))
+        if 1 <= mon <= 12 and 1 <= day <= 31:
+            return f"{year:04d}-{mon:02d}-{day:02d}"
+
+    return fallback or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def _extract_isro_article_text(html: str) -> str:
@@ -67,13 +130,14 @@ def fetch_isro(config: dict, max_items: int = 12, timeout: int = 15) -> list[Sou
             text = _extract_isro_article_text(page.text)
             if len(text) < 120:
                 continue
+            pub_date = extract_published_date(text[:600], url=url, fallback=today_str)
             articles.append(
                 SourceArticle(
                     source_key="isro",
                     source_name=source_name,
                     title=title,
                     url=url,
-                    published_date=today_str,
+                    published_date=pub_date,
                     text=text[:8000],
                 )
             )

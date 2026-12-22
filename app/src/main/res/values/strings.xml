@@ -120,6 +120,58 @@
     <string name="source_pib_label">PIB (Press Information Bureau)</string>
     <string name="source_isro_label">ISRO (Department of Space)</string>
 
+    <!-- Sync feedback -->
+    <string name="sync_loading">તાજા પ્રશ્નો લાવી રહ્યા છીએ…</string>
+    <string name="sync_success">અપડેટ થયું! %1$d ચકાસાયેલા પ્રશ્નો મળ્યા.</string>
+    <string name="sync_offline">ઓફલાઇન છો અથવા સર્વર ઉપલબ્ધ નથી. કેશ્ડ પ્રશ્નો ચાલુ છે.</string>
+
+    <!-- Resume quiz -->
+    <string name="resume_title">અધૂરી ક્વિઝ ચાલુ રાખો</string>
+    <string name="resume_subtitle">%1$s · પ્રશ્ન %2$d / %3$d</string>
+    <string name="resume_action">ચાલુ રાખો</string>
+    <string name="resume_discard">કાઢી નાખો</string>
+
+    <!-- Exit dialog -->
+    <string name="exit_quiz_title">ક્વિઝમાંથી બહાર નીકળવું છે?</string>
+    <string name="exit_quiz_body">તમારી અત્યારની પ્રગતિ સાચવવામાં આવશે અને તમે પછીથી ચાલુ રાખી શકશો.</string>
+    <string name="exit_quiz_keep">ચાલુ રાખો</string>
+    <string name="exit_quiz_leave">સાચવીને બહાર નીકળો</string>
+
+    <!-- Quote viewer & nav -->
+    <string name="show_source_quote">મૂળ અવતરણ જુઓ</string>
+    <string name="hide_source_quote">અવતરણ છુપાવો</string>
+    <string name="prev_question">પાછલો</string>
+    <string name="skip_question">આગળ (છોડો)</string>
+    <string name="mock_mode_badge">મોક ટેસ્ટ મોડ</string>
+    <string name="mock_selected_note">જવાબ પસંદ થયો — અંતે પરિણામ દેખાશે.</string>
+
+    <!-- Result extras -->
+    <string name="result_net_score">નેટ ગુણ (નેગેટિવ માર્કિંગ સાથે): %1$s</string>
+    <string name="result_time_taken">લાગેલો સમય: %1$s</string>
+    <string name="result_skipped">છોડેલા: %1$d</string>
+    <string name="result_share">સ્કોર શેર કરો</string>
+    <string name="share_score_template">મેં ગુજરાત પરીક્ષા ક્વિઝ (%1$s) માં %2$d / %3$d (%4$d%%) ગુણ મેળવ્યા! દૈનિક સ્ટ્રીક: %5$d દિવસ.</string>
+
+    <!-- Topic-wise Maths -->
+    <string name="rev_math_topics_title">ગણિત અને તર્ક — વિષયવાર પ્રેક્ટિસ</string>
+    <string name="topic_arithmetic">અંકગણિત અને BODMAS</string>
+    <string name="topic_percent_interest">ટકાવારી, વ્યાજ, નફો-ખોટ</string>
+    <string name="topic_avg_ratio_work">સરેરાશ, ગુણોત્તર, કામ-સમય, ઝડપ</string>
+    <string name="topic_mensuration">પરિમિતિ અને ક્ષેત્રફળ</string>
+    <string name="topic_reasoning">તર્ક, શ્રેણી, ઘડિયાળ, કેલેન્ડર</string>
+    <string name="topic_count_note">15 નવા પ્રશ્નો</string>
+
+    <!-- Exam Mode Settings -->
+    <string name="settings_exam_mode">પરીક્ષા મોડ (GPSC / PSI / Talati)</string>
+    <string name="settings_mock_mode">મોક ટેસ્ટ મોડ</string>
+    <string name="settings_mock_mode_desc">જવાબ અને સમજૂતી અંતે પરિણામમાં બતાવો</string>
+    <string name="settings_timer">ટાઇમર બતાવો</string>
+    <string name="settings_timer_desc">ક્વિઝ દરમિયાન લાગેલો સમય બતાવો</string>
+    <string name="settings_negative_marking">નેગેટિવ માર્કિંગ</string>
+    <string name="neg_none">નહીં (0)</string>
+    <string name="neg_quarter">-0.25</string>
+    <string name="neg_third">-0.33</string>
+
     <!-- Notification -->
     <string name="notif_channel_name">દૈનિક અભ્યાસ રીમાઇન્ડર</string>
     <string name="notif_channel_desc">દરરોજની ક્વિઝ માટે યાદ અપાવતી નોટિફિકેશન</string>

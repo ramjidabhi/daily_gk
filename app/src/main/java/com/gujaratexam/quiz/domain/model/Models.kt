@@ -6,6 +6,14 @@ enum class Subject {
     CURRENT_AFFAIRS
 }
 
+enum class MathTopic {
+    ARITHMETIC,
+    PERCENTAGE_INTEREST,
+    AVERAGE_RATIO_WORK,
+    MENSURATION,
+    REASONING
+}
+
 enum class Difficulty {
     EASY,
     MEDIUM,
@@ -21,13 +29,21 @@ enum class SessionType {
     WRONG_REVIEW,
     BOOKMARKS,
     BY_DATE,
-    BY_SUBJECT
+    BY_SUBJECT,
+    MATH_TOPIC
 }
 
 enum class ThemeMode {
     SYSTEM,
     LIGHT,
     DARK
+}
+
+enum class SyncStatus {
+    IDLE,
+    LOADING,
+    SUCCESS,
+    ERROR
 }
 
 data class Question(
@@ -75,7 +91,9 @@ data class QuizScore(
     val correct: Int,
     val wrong: Int,
     val skipped: Int,
-    val percentage: Int
+    val percentage: Int,
+    val negativeMarkPerWrong: Double = 0.0,
+    val netScore: Double = correct.toDouble()
 )
 
 data class DateQuestionCount(
@@ -91,9 +109,25 @@ data class ReviewScheduleState(
 
 data class QuizResultSummary(
     val sessionType: SessionType,
+    val title: String = "",
     val setNumber: Int?,
     val score: QuizScore,
-    val updatedStreak: StreakInfo
+    val updatedStreak: StreakInfo,
+    val elapsedSeconds: Int = 0,
+    val wasMockMode: Boolean = false
+)
+
+data class SavedQuizProgress(
+    val title: String,
+    val sessionType: SessionType,
+    val sessionDate: String,
+    val setNumber: Int?,
+    val questionIds: List<String>,
+    val currentIndex: Int,
+    val selectedOptions: Map<Int, Int>,
+    val answersCorrect: Map<Int, Boolean>,
+    val elapsedSeconds: Int,
+    val mockMode: Boolean
 )
 
 data class RevisionOverview(
@@ -112,5 +146,8 @@ data class UserSettings(
     val reminderEnabled: Boolean = false,
     val reminderHour: Int = 7,
     val reminderMinute: Int = 30,
-    val lastUpdatedIst: String? = null
+    val lastUpdatedIst: String? = null,
+    val mockMode: Boolean = false,
+    val negativeMarking: Double = 0.0,
+    val timerEnabled: Boolean = false
 )
