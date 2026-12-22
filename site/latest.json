@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-22",
+  "last_updated_utc": "2026-12-22T11:25:13Z",
+  "last_updated_ist": "2026-12-22 16:55 IST",
+  "count": 3,
+  "questions": [
+    {
+      "id": "isro-2026-12-22-9bce207499",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "૩ જુલાઈ, ૨૦૨૫ ના રોજ ગગનયાત્રી શુભાંશુ શુક્લાએ કયા શહેરોમાં આયોજિત સત્રો દ્વારા વિદ્યાર્થીઓ સાથે સંવાદ કર્યો હતો?",
+      "options": [
+        "દિલ્હી અને મુંબઈ",
+        "ત્રિવેન્દ્રમ અને લખનૌ",
+        "બેંગલુરુ અને અમદાવાદ",
+        "ચેન્નાઈ અને હૈદરાબાદ"
+      ],
+      "correct_index": 1,
+      "explanation": "૩ જુલાઈ, ૨૦૨૫ ના રોજ ગગનયાત્રી શુભાંશુ શુક્લાએ ત્રિવેન્દ્રમ અને લખનૌ ખાતે યોજાયેલા સત્રો દ્વારા વિદ્યાર્થીઓ સાથે સંવાદ કર્યો હતો.",
+      "question_date": "2026-12-22",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Student_interactions_with_Gaganyatri.html",
+      "source_quote": "On 3 rd July, 2025, Gaganyatri Shubhanshu Shukla interacted with the students through sessions organized in Trivandrum and Lucknow."
+    },
+    {
+      "id": "isro-2026-12-22-0c5900fa89",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ઇસરો (ISRO) દ્વારા આગામી એક્સિઓમ-4 મિશન દરમિયાન આંતરરાષ્ટ્રીય અવકાશ સ્ટેશન (ISS) પર અમલ માટે કેટલા માઇક્રોગ્રેવિટી રિસર્ચ પ્રયોગો શોર્ટલિસ્ટ કરવામાં આવ્યા છે?",
+      "options": [
+        "પાંચ",
+        "સાત",
+        "દસ",
+        "બાર"
+      ],
+      "correct_index": 1,
+      "explanation": "આર્ટીકલ મુજબ ISRO દ્વારા આગામી એક્સિઓમ-4 મિશન માટે સાત માઇક્રોગ્રેવિટી રિસર્ચ પ્રયોગો શોર્ટલિસ્ટ કરવામાં આવ્યા છે.",
+      "question_date": "2026-12-22",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "ISRO has shortlisted seven microgravity research experiments proposed by Indian Principal Investigators (PIs) from various national R&D laboratories/ academic institutions for implementation on International Space Station (ISS) during the upcoming Axiom-4 mission with ISRO's Gaganyatri"
+    },
+    {
+      "id": "isro-2026-12-22-a1c71c4e00",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "અવકાશ મિશન માટે સ્પેસ મેડિસિન ક્ષેત્રે સહકાર માટે કઈ સંસ્થાઓ વચ્ચે 'ફ્રેમવર્ક મેમોરેન્ડમ ઓફ અંડરસ્ટેન્ડિંગ' પર હસ્તાક્ષર કરવામાં આવ્યા છે?",
+      "options": [
+        "ISRO અને DRDO",
+        "ISRO અને SCTIMST",
+        "ISRO અને ICMR",
+        "ISRO અને NIPGR"
+      ],
+      "correct_index": 1,
+      "explanation": "આર્ટીકલ મુજબ ભારતીય અવકાશ સંશોધન સંસ્થા (ISRO) અને શ્રી ચિત્રા તિરુનાલ ઇન્સ્ટિટ્યુટ ફોર મેડિકલ સાયન્સિસ એન્ડ ટેકનોલોજી (SCTIMST) વચ્ચે સ્પેસ મેડિસિનમાં સહકાર માટે MoU પર હસ્તાક્ષર થયા છે.",
+      "question_date": "2026-12-22",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/ISRO_Space_Medicine.html",
+      "source_quote": "Indian Space Research Organisation (ISRO), Department of Space (DoS) and Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST), Department of Science & Technology (DST) signed the ‘Framework Memorandum of Understanding on Cooperation in Space Medicine’."
+    }
+  ]
+}
