@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ગુજરાત પરીક્ષા ક્વિઝ</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">હોમ</string>
+    <string name="nav_revision">પુનરાવર્તન</string>
+    <string name="nav_settings">સેટિંગ્સ</string>
+
+    <!-- Common -->
+    <string name="back">પાછા</string>
+    <string name="loading">લોડ થઈ રહ્યું છે…</string>
+    <string name="start">શરૂ કરો</string>
+    <string name="retry">ફરી પ્રયાસ કરો</string>
+    <string name="done">પૂર્ણ</string>
+    <string name="cancel">રદ કરો</string>
+    <string name="save">સાચવો</string>
+    <string name="offline_sample_badge">ઓફલાઇન નમૂના પ્રશ્નો</string>
+
+    <!-- Subjects -->
+    <string name="subject_math">ગણિત અને તર્ક</string>
+    <string name="subject_gk">સામાન્ય જ્ઞાન</string>
+    <string name="subject_ca">ચાલુ ઘટનાઓ</string>
+
+    <!-- Difficulty -->
+    <string name="difficulty_easy">સરળ</string>
+    <string name="difficulty_medium">મધ્યમ</string>
+    <string name="difficulty_hard">કઠિન</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">દરરોજ 100 પ્રશ્નો · 4 સેટ (25 પ્રશ્નો)</string>
+    <string name="streak_title">દૈનિક સ્ટ્રીક</string>
+    <string name="streak_days">%1$d દિવસ</string>
+    <string name="streak_best">શ્રેષ્ઠ: %1$d દિવસ</string>
+    <string name="streak_today_done">આજનો સ્ટ્રીક સુરક્ષિત છે</string>
+    <string name="streak_today_pending">આજે 1 સેટ પૂરો કરો અને સ્ટ્રીક ચાલુ રાખો</string>
+    <string name="daily_progress">આજની પ્રગતિ: %1$d / 4 સેટ</string>
+    <string name="today_mix_summary">70 ગણિત/તર્ક · 20 સામાન્ય જ્ઞાન · 10 ચાલુ ઘટનાઓ</string>
+    <string name="set_title">સેટ %1$d</string>
+    <string name="set_count">25 પ્રશ્નો</string>
+    <string name="set_completed">પૂર્ણ · ગુણ: %1$d / 25</string>
+    <string name="set_not_started">શરૂ કરવા બાકી</string>
+    <string name="last_updated_offline">છેલ્લે અપડેટ: ઓફલાઇન નમૂના ડેટા</string>
+    <string name="last_updated_value">છેલ્લે અપડેટ: %1$s</string>
+    <string name="refresh_questions">તાજા પ્રશ્નો લાવો</string>
+    <string name="question_date_label">તારીખ: %1$s</string>
+    <string name="source_label">સ્રોત: %1$s</string>
+    <string name="open_source_link">મૂળ સ્રોત જુઓ</string>
+    <string name="due_review_banner">આજે પુનરાવર્તન માટે %1$d પ્રશ્નો બાકી છે</string>
+
+    <!-- Quiz -->
+    <string name="question_progress">%1$d / %2$d</string>
+    <string name="correct_answer">સાચો જવાબ!</string>
+    <string name="wrong_answer">ખોટો જવાબ</string>
+    <string name="correct_option_is">સાચો વિકલ્પ: %1$s</string>
+    <string name="explanation_title">સમજૂતી</string>
+    <string name="next_question">આગળનો પ્રશ્ન</string>
+    <string name="finish_quiz">પરિણામ જુઓ</string>
+    <string name="bookmark_add">બુકમાર્ક કરો</string>
+    <string name="bookmark_remove">બુકમાર્ક દૂર કરો</string>
+    <string name="sample_tag">નમૂના પ્રશ્ન</string>
+    <string name="empty_quiz_message">આ વિભાગમાં હાલ કોઈ પ્રશ્નો ઉપલબ્ધ નથી.</string>
+
+    <!-- Result -->
+    <string name="result_title">ક્વિઝ પૂર્ણ થઈ!</string>
+    <string name="result_score">%1$d / %2$d</string>
+    <string name="result_percentage">%1$d%% સાચા</string>
+    <string name="result_correct">સાચા: %1$d</string>
+    <string name="result_wrong">ખોટા: %1$d</string>
+    <string name="result_streak_kept">શાબાશ! આજની સ્ટ્રીક ચાલુ છે (%1$d દિવસ).</string>
+    <string name="result_review_rule_note">ખોટા પ્રશ્નો 1 દિવસ, પછી 7 દિવસ અને પછી 30 દિવસ પછી ફરી પૂછાશે.</string>
+    <string name="result_go_home">હોમ પર જાઓ</string>
+    <string name="result_practice_wrong">ખોટા પ્રશ્નોનું પુનરાવર્તન કરો</string>
+
+    <!-- Revision -->
+    <string name="revision_title">પુનરાવર્તન</string>
+    <string name="rev_due_title">આજે બાકી પુનરાવર્તન</string>
+    <string name="rev_due_subtitle">1 → 7 → 30 દિવસના નિયમ મુજબ %1$d પ્રશ્નો</string>
+    <string name="rev_wrong_title">બધા ખોટા પ્રશ્નો</string>
+    <string name="rev_wrong_subtitle">કુલ %1$d પ્રશ્નો</string>
+    <string name="rev_bookmarks_title">બુકમાર્ક કરેલા પ્રશ્નો</string>
+    <string name="rev_bookmarks_subtitle">સાચવેલા %1$d પ્રશ્નો</string>
+    <string name="rev_quick_title">ઝડપી ક્વિઝ</string>
+    <string name="rev_quick_10">ઝડપી 10</string>
+    <string name="rev_quick_25">ઝડપી 25</string>
+    <string name="rev_quick_50">ઝડપી 50</string>
+    <string name="rev_by_subject_title">વિષય મુજબ</string>
+    <string name="rev_by_date_title">તારીખ મુજબ</string>
+    <string name="rev_question_count">%1$d પ્રશ્નો</string>
+    <string name="rev_no_dates">હજુ સુધી કોઈ તારીખનો ડેટા નથી.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">સેટિંગ્સ</string>
+    <string name="settings_appearance">દેખાવ</string>
+    <string name="settings_theme">થીમ</string>
+    <string name="theme_system">સિસ્ટમ મુજબ</string>
+    <string name="theme_light">લાઇટ મોડ</string>
+    <string name="theme_dark">ડાર્ક મોડ</string>
+    <string name="settings_large_text">મોટા અક્ષરો</string>
+    <string name="settings_large_text_desc">પ્રશ્નો અને વિકલ્પો વાંચવામાં સરળ બનાવવા મોટું ફોન્ટ રાખો</string>
+    <string name="settings_reminder">દૈનિક રીમાઇન્ડર</string>
+    <string name="settings_reminder_enable">દરરોજ યાદ અપાવો</string>
+    <string name="settings_reminder_time">રીમાઇન્ડર સમય: %1$s</string>
+    <string name="settings_pick_time">સમય બદલો</string>
+    <string name="settings_reminder_note">બેટરી બચત માટે Android ક્યારેક થોડી મિનિટ આગળ-પાછળ નોટિફિકેશન બતાવી શકે છે.</string>
+    <string name="settings_permission_denied">નોટિફિકેશન પરવાનગી આપેલી નથી. ફોન સેટિંગ્સમાંથી મંજૂરી આપો.</string>
+    <string name="settings_backup_title">ઓટો બેકઅપ</string>
+    <string name="settings_backup_desc">Android Auto Backup ચાલુ છે. તમારા પ્રશ્નો, જવાબો, બુકમાર્ક અને સેટિંગ્સ તમારા Google ખાતામાં બેકઅપ થાય છે.</string>
+    <string name="settings_about_title">એપ વિશે</string>
+    <string name="settings_about_desc">કોઈ લોગિન નથી. કોઈ જાહેરાત નથી. આવૃત્તિ 0.1.0</string>
+
+    <!-- Stage 4: Disclaimers & Report -->
+    <string name="disclaimer_not_gov">આ સરકારી એપ નથી (બિન-સત્તાવાર અભ્યાસ એપ).</string>
+    <string name="disclaimer_ai_generated">AI દ્વારા બનાવેલ છે, ભૂલો હોઈ શકે છે.</string>
+    <string name="disclaimer_both">આ સરકારી એપ નથી · AI દ્વારા બનાવેલ છે, ભૂલો હોઈ શકે છે.</string>
+    <string name="report_question">પ્રશ્ન વિશે જાણ કરો</string>
+    <string name="report_no_email_app">ઈમેઈલ એપ મળી નથી.</string>
+    <string name="notices_title">મહત્વની સૂચનાઓ અને સ્રોતો</string>
+    <string name="notices_sources_intro">સામાન્ય જ્ઞાન અને ચાલુ ઘટનાઓના પ્રશ્નો નીચેના સત્તાવાર સ્રોતો પરથી બનાવવામાં આવે છે:</string>
+    <string name="source_pib_label">PIB (Press Information Bureau)</string>
+    <string name="source_isro_label">ISRO (Department of Space)</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">દૈનિક અભ્યાસ રીમાઇન્ડર</string>
+    <string name="notif_channel_desc">દરરોજની ક્વિઝ માટે યાદ અપાવતી નોટિફિકેશન</string>
+    <string name="notif_title">આજની ગુજરાત પરીક્ષા ક્વિઝ તૈયાર છે!</string>
+    <string name="notif_body">ઓછામાં ઓછો 1 સેટ (25 પ્રશ્નો) પૂરો કરો અને તમારી સ્ટ્રીક ચાલુ રાખો.</string>
+</resources>

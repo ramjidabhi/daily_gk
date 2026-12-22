@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="quiz_app.db" />
+    <include domain="database" path="quiz_app.db-shm" />
+    <include domain="database" path="quiz_app.db-wal" />
+    <include domain="file" path="datastore/user_prefs.preferences_pb" />
+</full-backup-content>

@@ -1,0 +1,66 @@
+name: Daily GK & Current Affairs
+
+on:
+  schedule:
+    # 6:17 AM IST = 00:47 UTC
+    - cron: '47 0 * * *'
+    # 7:47 AM IST = 02:17 UTC (retry ONLY if 6:17 AM failed or did not run)
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-questions
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check whether retry is needed
+        id: guard
+        run: |
+          if [ "${{ github.event.schedule }}" = "17 2 * * *" ]; then
+            ALREADY=$(python3 pipeline/main.py --check-already-published)
+            echo "Retry slot (7:47 AM IST). Already published today: $ALREADY"
+            if [ "$ALREADY" = "true" ]; then
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Install Python dependencies
+        if: steps.guard.outputs.should_run == 'true'
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Generate, quote-verify, blind-check, and publish JSON
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          # API key is stored ONLY in GitHub Secrets — never in code, files, or logs.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 pipeline/main.py --config pipeline/config.json --site-dir site
+
+      - name: Commit and push updated JSON for GitHub Pages
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/
+          if git diff --staged --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "Update daily GK and current affairs JSON"
+          git push

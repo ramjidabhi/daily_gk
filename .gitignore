@@ -1,0 +1,25 @@
+# Android / Gradle build outputs
+*.apk
+*.aab
+.gradle/
+build/
+app/build/
+captures/
+local.properties
+.idea/
+*.iml
+
+# Signing keys and secrets (NEVER commit these!)
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+secrets.properties
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
