@@ -1,7 +1,7 @@
 # Privacy Policy — ગુજરાત પરીક્ષા ક્વિઝ (Gujarat Exam Quiz)
 
 **Last updated:** 2026-12-22
-**Developer contact:** `YOUR_SUPPORT_EMAIL@example.com` *(replace before publishing)*
+**Developer contact:** `sooryavanshi598@gmail.com`
 
 ## 1. Overview
 ગુજરાત પરીક્ષા ક્વિઝ ("the App") is an independent, unofficial study app for Gujarat government exam students. **This is NOT a government app.** We do not require login, do not show ads, and do not track you.
@@ -40,4 +40,4 @@ The App does not knowingly collect personal information from anyone, including c
 If we add new features that change how data is handled, we will update this policy before releasing the update.
 
 ## 9. Contact
-For questions or corrections, email: `YOUR_SUPPORT_EMAIL@example.com` *(replace before publishing)*.
+For questions or corrections, email: `sooryavanshi598@gmail.com`.

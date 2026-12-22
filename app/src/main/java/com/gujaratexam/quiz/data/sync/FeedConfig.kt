@@ -5,6 +5,6 @@ package com.gujaratexam.quiz.data.sync
  * Example: "https://yourusername.github.io/gujarat-exam-quiz/"
  */
 object FeedConfig {
-    const val BASE_URL: String = ""
+    const val BASE_URL: String = "https://ramjidabhi.github.io/daily_gk/"
     val isConfigured: Boolean get() = BASE_URL.startsWith("https://")
 }

@@ -8,7 +8,7 @@ import com.gujaratexam.quiz.domain.model.Question
  * Put your real support email here before publishing to Google Play.
  */
 object ReportConfig {
-    const val SUPPORT_EMAIL = "support@example.com"
+    const val SUPPORT_EMAIL = "sooryavanshi598@gmail.com"
 
     fun buildReportEmailIntent(question: Question): Intent {
         val subject = "પ્રશ્ન રિપોર્ટ: ${question.id}"

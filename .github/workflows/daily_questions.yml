@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily-questions
@@ -18,6 +20,9 @@ concurrency:
 jobs:
   generate-and-publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Check out repository
@@ -52,15 +57,26 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 pipeline/main.py --config pipeline/config.json --site-dir site
 
-      - name: Commit and push updated JSON for GitHub Pages
+      - name: Commit and push updated JSON history
         if: steps.guard.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/
           if git diff --staged --quiet; then
-            echo "No changes to publish."
+            echo "No changes to commit."
             exit 0
           fi
           git commit -m "Update daily GK and current affairs JSON"
           git push
+
+      - name: Upload site artifact for GitHub Pages
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: steps.guard.outputs.should_run == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

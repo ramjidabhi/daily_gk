@@ -6,9 +6,9 @@ Written in simple English for a solo developer.
 
 ## Step 1: Update Two Placeholders First
 Before building your release bundle:
-1. Open [FeedConfig.kt](../app/src/main/java/com/gujaratexam/quiz/data/sync/FeedConfig.kt) and set `BASE_URL` to your real GitHub Pages URL (example: `"https://yourusername.github.io/your-repo/"`).
-2. Open [ReportConfig.kt](../app/src/main/java/com/gujaratexam/quiz/data/ReportConfig.kt) and replace `support@example.com` with your real support email.
-3. Update `YOUR_SUPPORT_EMAIL@example.com` in [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and host it on a public `https://` page (for example, GitHub Pages).
+1. Open [FeedConfig.kt](../app/src/main/java/com/gujaratexam/quiz/data/sync/FeedConfig.kt) — already set to `https://ramjidabhi.github.io/daily_gk/`.
+2. Open [ReportConfig.kt](../app/src/main/java/com/gujaratexam/quiz/data/ReportConfig.kt) — already set to `sooryavanshi598@gmail.com`.
+3. Privacy Policy is ready at [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and will be hosted live at `https://ramjidabhi.github.io/daily_gk/privacy.html` once GitHub Pages runs.
 
 ---
 
@@ -66,7 +66,7 @@ Every time you upload a new version to Play later, increase `versionCode` by 1 (
 3. In GitHub → **Settings → Secrets and variables → Actions → New repository secret**:
    - Name: `GEMINI_API_KEY`
    - Value: your Gemini API key (from Google AI Studio)
-4. Enable **GitHub Pages** serving the `site/` folder (using branch or a Pages deploy workflow).
+4. Enable **GitHub Pages**: go to **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 5. Run **Actions → Daily GK & Current Affairs → Run workflow** once manually to verify:
    - GitHub servers can reach `www.pib.gov.in` and `www.isro.gov.in`.
    - Gemini free-tier model (`gemini-3.5-flash-lite`) generates and verifies questions.
