@@ -1,148 +1,112 @@
 {
-  "date": "2026-12-23",
-  "last_updated_utc": "2026-12-23T06:38:10Z",
-  "last_updated_ist": "2026-12-23 12:08 IST",
-  "count": 8,
+  "date": "2026-12-24",
+  "last_updated_utc": "2026-12-24T06:49:05Z",
+  "last_updated_ist": "2026-12-24 12:19 IST",
+  "count": 6,
   "questions": [
     {
-      "id": "isro-2026-12-23-27b95aff34",
-      "subject": "GK",
-      "difficulty": "HARD",
-      "question": "ગગનયાન મિશન માટે સર્વિસ મોડ્યુલ પ્રોપલ્શન સિસ્ટમ (SMPS) ની ડિઝાઇન અને વિકાસ કોના દ્વારા કરવામાં આવ્યો છે?",
+      "id": "isro-2026-12-24-bfe92b0941",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "ISRO દ્વારા SSLV ના પ્રથમ સ્ટેજ (SS1) ના સુધારેલા સંસ્કરણની ગ્રાઉન્ડ સ્ટેટિક ટેસ્ટ કઈ તારીખે કરવામાં આવી હતી?",
       "options": [
-        "સ્પેસ એપ્લિકેશન સેન્ટર (SAC)",
-        "ઇસરો પ્રોપલ્શન કોમ્પ્લેક્સ (IPRC)",
-        "લિક્વિડ પ્રોપલ્શન સિસ્ટમ્સ સેન્ટર (LPSC)",
-        "વિક્રમ સારાભાઈ સ્પેસ સેન્ટર (VSSC)"
+        "30 જુલાઈ 2026",
+        "11 જુલાઈ 2025",
+        "11 ઓગસ્ટ 2026",
+        "23 ઓગસ્ટ 2026"
       ],
       "correct_index": 2,
-      "explanation": "ગગનયાન સર્વિસ મોડ્યુલ પ્રોપલ્શન સિસ્ટમની ડિઝાઇન અને વિકાસ લિક્વિડ પ્રોપલ્શન સિસ્ટમ્સ સેન્ટર (LPSC) દ્વારા કરવામાં આવ્યો છે.",
-      "question_date": "2025-07-11",
+      "explanation": "SSLV ના પ્રથમ સ્ટેજ (SS1) ની સુધારેલી ડિઝાઇન માટેની સ્ટેટિક ટેસ્ટ 11 ઓગસ્ટ 2026 ના રોજ હાથ ધરવામાં આવી હતી.",
+      "question_date": "2026-08-12",
       "source_name": "ISRO / DOS",
-      "source_url": "https://www.isro.gov.in/Successful_accomplishment_SMPS_Gaganyaan.html",
-      "source_quote": "The Gaganyaan Service Module Propulsion System is designed, developed, and realized by Liquid Propulsion Systems Centre (LPSC) and the tests were carried out at ISRO Propulsion Complex (IPRC), Mahendragiri."
+      "source_url": "https://www.isro.gov.in/first_stage_of_Small_Satellite_Launch_vehicle.html",
+      "source_quote": "The test was conducted on August 11, 2026 at the static test facility located at the Satish Dhawan Space Centre, Sriharikota."
     },
     {
-      "id": "isro-2026-12-23-3dca80c664",
-      "subject": "GK",
+      "id": "isro-2026-12-24-f995093e9a",
+      "subject": "CURRENT_AFFAIRS",
       "difficulty": "MEDIUM",
-      "question": "અવકાશમાં ટાર્ડીગ્રેડ્સ (Tardigrades) ના અભ્યાસમાં કઈ બાબતોનો સમાવેશ થાય છે?",
+      "question": "Axiom-4 મિશન અંતર્ગત ભારતીય ગગનયાત્રી શુભાંશુ શુક્લા દ્વારા આંતરરાષ્ટ્રીય અંતરિક્ષ સ્ટેશન (ISS) પર કુલ કેટલા માઇક્રોગ્રેવિટી પ્રયોગો પર સક્રિયપણે કામ કરવામાં આવી રહ્યું છે?",
       "options": [
-        "જીવન ટકાવી રાખવું, પુનરુત્થાન, પ્રજનન અને ટ્રાન્સક્રિપ્ટોમ",
-        "તેમની ગતિ અને ઉડ્ડયન ક્ષમતા",
-        "માત્ર અવકાશમાં તેમનું વજન",
-        "ફક્ત તેમનો ખોરાક અને ઊંઘ"
-      ],
-      "correct_index": 0,
-      "explanation": "ઇન્ડિયન સ્ટ્રેઈન ઓફ ટાર્ડીગ્રેડ્સમાં જીવન ટકાવી રાખવું, પુનરુત્થાન, પ્રજનન અને ટ્રાન્સક્રિપ્ટોમનો સમાવેશ થાય છે.",
-      "question_date": "2025-07-11",
-      "source_name": "ISRO / DOS",
-      "source_url": "https://www.isro.gov.in/Progress_Axiom-4_mission_tentative_schedule_undocking_ISS_to_earth.html",
-      "source_quote": "Four completed experiments include Indian strain of Tardigrades involving survival, revival, reproduction and transcriptome;"
-    },
-    {
-      "id": "isro-2026-12-23-96ac15338f",
-      "subject": "GK",
-      "difficulty": "MEDIUM",
-      "question": "ભારતના પ્રથમ અંતрикશ યાત્રી વિંગ કમાન્ડર (નિવૃત્ત) રાકેશ શર્માએ કયા વર્ષમાં પોતાની ઐતિહાસિક અંતરીક્ષ યાત્રા કરી હતી?",
-      "options": [
-        "1975",
-        "2001",
-        "1991",
-        "1984"
+        "અગિયાર",
+        "પાંચ",
+        "નવ",
+        "સાત"
       ],
       "correct_index": 3,
-      "explanation": "રાકેશ શર્માએ 1984 માં સહયોગી પ્રયાસ દ્વારા પોતાની ઐતિહાસિક અંતરીક્ષ યાત્રા પાર પાડી હતી.",
-      "question_date": "2025-04-28",
-      "source_name": "ISRO / DOS",
-      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
-      "source_quote": "The first Indian to travel to space, Wing Commander (Retd.) Rakesh Sharma undertook his iconic mission in 1984 through such a collaborative effort."
-    },
-    {
-      "id": "isro-2026-12-23-644a0730fe",
-      "subject": "CURRENT_AFFAIRS",
-      "difficulty": "MEDIUM",
-      "question": "ઇન્ડિયન સ્પેસ પોલિસી કયા વર્ષથી અમલમાં આવી અને સ્પેસ સેક્ટર સુધારાઓની શરૂઆત થઈ?",
-      "options": [
-        "વર્ષ 2019",
-        "વર્ષ 2020",
-        "વર્ષ 2023",
-        "વર્ષ 2024"
-      ],
-      "correct_index": 2,
-      "explanation": "સ્પેસ સેક્ટરના સુધારાઓ વર્ષ 2020 થી શરૂ થયા અને તેને ઇન્ડિયન સ્પેસ પોલિસી 2023 દ્વારા સંસ્થાકીય સ્વરૂપ આપવામાં આવ્યું.",
-      "question_date": "2026-09-06",
-      "source_name": "ISRO / DOS",
-      "source_url": "https://www.isro.gov.in/Clarification_regarding_media_reports.html",
-      "source_quote": "The space-sector reforms initiated since 2020 and institutionalised through the Indian Space Policy 2023, along with progressive liberalisation of FDI policy, aim to create a larger, stronger and globally competitive Indian space ecosystem."
-    },
-    {
-      "id": "isro-2026-12-23-941daeddf1",
-      "subject": "CURRENT_AFFAIRS",
-      "difficulty": "MEDIUM",
-      "question": "એક્સિઓમ-4 (Axiom-4) મિશન અંતર્ગત ગગનયાત્રી શુભાંશુ શુક્લા દ્વારા આંતરરાષ્ટ્રીય અવકાશ સ્ટેશન (ISS) પર કેટલા માઇક્રોગ્રેવિટી પ્રયોગો સક્રિયપણે આગળ વધારવામાં આવી રહ્યા છે?",
-      "options": [
-        "નવ",
-        "પાંચ",
-        "સાત",
-        "અગિયાર"
-      ],
-      "correct_index": 2,
-      "explanation": "ગગનયાત્રી શુભાંશુ શુક્લા દ્વારા ભારતની ભાગીદારી હેઠળ એક્સિઓમ-04 અવકાશ મિશનમાં સાત માઇક્રોગ્રેવિટી પ્રયોગો કરવામાં આવી રહ્યા છે.",
+      "explanation": "ગગનયાત્રી શુભાંશુ શુક્લા એક્ઝિયમ-04 અવકાશ મિશનના ભાગ રૂપે ભારતના સહભાગી તરીકે સાત માઇક્રોગ્રેવિટી પ્રયોગોની શ્રેણીને સક્રિયપણે આગળ વધારી રહ્યા છે.",
       "question_date": "2025-07-11",
       "source_name": "ISRO / DOS",
       "source_url": "https://www.isro.gov.in/Progress_Axiom-4_mission_tentative_schedule_undocking_ISS_to_earth.html",
       "source_quote": "Gaganyatri Shubhanshu Shukla is actively advancing a suite of seven microgravity experiments as part of India’s participation in the Axiom-04 space mission."
     },
     {
-      "id": "isro-2026-12-23-a6dff3eb1a",
+      "id": "isro-2026-12-24-942a74d822",
       "subject": "CURRENT_AFFAIRS",
-      "difficulty": "HARD",
-      "question": "એક્સિઓમ-4 મિશનના અવકાશયાનના સ્પ્લેશડાઉન (splashdown) પછી ગગનયાત્રી પૃથ્વીના ગુരുത്વાકર્ષણ સાથે અનુકૂલન સાધવા માટે ફ્લાઇટ સર્જનની દેખરેખ હેઠળ કેટલા દિવસના પુનર્વસન (rehabilitation) કાર્યક્રમમાંથી પસાર થશે?",
+      "difficulty": "EASY",
+      "question": "ISRO ના ગગનયાત્રી શુભાંશુ શુક્લાએ 3 જુલાઈ, 2025 ના રોજ કયા સ્થળોએથી વિદ્યાર્થીઓ સાથે વાર્તાલાપ કર્યો હતો?",
       "options": [
-        "અંદાજે 10 દિવસ",
-        "અંદાજે 3 દિવસ",
-        "અંદાજે 7 દિવસ",
-        "અંદાજે 5 દિવસ"
+        "હૈદરાબાદ અને ચેન્નઈ",
+        "ત્રિવેન્દ્રમ અને લખનૌ",
+        "અમદાવાદ અને મુંબઈ",
+        "બેંગલુરુ અને નવી દિલ્હી"
       ],
-      "correct_index": 2,
-      "explanation": "સ્પ્લેશડાઉન પછી, ગગનયાત્રી પૃથ્વીના ગુરુત્વાકર્ષણ સાથે અનુકૂલન સાધવા માટે ફ્લાઇટ સર્જનની દેખરેખ હેઠળ આશરે 7 દિવસના પુનર્વસન કાર્યક્રમમાંથી પસાર થશે.",
-      "question_date": "2025-07-11",
+      "correct_index": 1,
+      "explanation": "3 જુલાઈ, 2025 ના રોજ, ગગનયાત્રી શુભાંશુ શુક્લાએ ત્રિવેન્દ્રમ અને લખનૌમાં આયોજિત સત્રો દ્વારા વિદ્યાર્થીઓ સાથે વાર્તાલાપ કર્યો.",
+      "question_date": "2025-07-03",
       "source_name": "ISRO / DOS",
-      "source_url": "https://www.isro.gov.in/Progress_Axiom-4_mission_tentative_schedule_undocking_ISS_to_earth.html",
-      "source_quote": "Post splashdown, the Gaganyatri will undergo a rehabilitation program (about 7 days) under supervision of Flight Surgeons to adapt back to Earth’s gravity."
+      "source_url": "https://www.isro.gov.in/Student_interactions_with_Gaganyatri.html",
+      "source_quote": "On 3 rd July, 2025, Gaganyatri Shubhanshu Shukla interacted with the students through sessions organized in Trivandrum and Lucknow."
     },
     {
-      "id": "isro-2026-12-23-35f013d735",
+      "id": "isro-2026-12-24-213d19f2b9",
       "subject": "CURRENT_AFFAIRS",
-      "difficulty": "HARD",
-      "question": "ઇસરો (ISRO) દ્વારા અમૃત કાળમાં કયા વર્ષ સુધીમાં ભારતીય અંતરીક્ષ સ્ટેશન (Bharatiya Antariksh Station) ઊભું કરવાનું વિઝન રાખવામાં આવ્યું છે?",
+      "difficulty": "MEDIUM",
+      "question": "તારીખ 13 જૂન, 2025 ના અપડેટ મુજબ, મૂળ કઈ તારીખે નિર્ધારિત એક્ઝિયમ મિશન-04 (Ax-04) નું પ્રક્ષેપણ ક્રૂ ડ્રેગન મોડ્યુલમાં ઇલેક્ટ્રિકલ હાર્નેસમાં અવલોકનને કારણે સ્થગિત કરવામાં આવ્યું હતું?",
       "options": [
-        "2035",
-        "2030",
-        "2045",
-        "2040"
+        "25 મે, 2025",
+        "8 જૂન, 2025",
+        "29 મે, 2025",
+        "5 જૂન, 2025"
       ],
-      "correct_index": 0,
-      "explanation": "અમૃત કાળમાં સ્પેસ માટેના વિઝન મુજબ વર્ષ 2035 સુધીમાં ઓપરેશનલ ભારતીય અંતરીક્ષ સ્ટેશનનું નિર્માણ કરવાનું આયોજન છે.",
+      "correct_index": 2,
+      "explanation": "મૂળ 29 મે, 2025 ના રોજ લક્ષિત પ્રક્ષેપણ ક્રૂ ડ્રેગન મોડ્યુલમાં ઇલેક્ટ્રિકલ હાર્નેસમાં અવલોકનને કારણે મુલતવી રાખવામાં આવ્યું હતું.",
+      "question_date": "2025-06-13",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Ax-04_MissionUpdates_13062025.html",
+      "source_quote": "1. The launch originally targeted on May 29, 2025 was deferred due to observation in electrical harness in Crew Dragon Module, to June 8, 2025"
+    },
+    {
+      "id": "isro-2026-12-24-5859217b9c",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ભારત દ્વારા કયા વર્ષ સુધીમાં ઓપરેશનલ ભારતીય અંતરિક્ષ સ્ટેશન (Bharatiya Antariksh Station) બનાવવાનું લક્ષ્ય રાખવામાં આવ્યું છે?",
+      "options": [
+        "2045",
+        "2030",
+        "2040",
+        "2035"
+      ],
+      "correct_index": 3,
+      "explanation": "અમૃત કાળમાં અંતરિક્ષ માટેના વિઝન મુજબ વર્ષ 2035 સુધીમાં ઓપરેશનલ ભારતીય અંતરિક્ષ સ્ટેશનની રચના કરવાનું આયોજન છે.",
       "question_date": "2025-04-28",
       "source_name": "ISRO / DOS",
       "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
       "source_quote": "The vision for space in the Amrit kaal envisages including other things, creation of an operational Bharatiya Antariksh Station by 2035 and Indian Crewed Lunar Mission by 2040."
     },
     {
-      "id": "isro-2026-12-23-10667150fb",
+      "id": "isro-2026-12-24-63e4d85041",
       "subject": "CURRENT_AFFAIRS",
-      "difficulty": "MEDIUM",
-      "question": "તાજેતરમાં ઇસરો (ISRO) અને ડિપાર્ટમેન્ટ ઓફ સ્પેસ (DoS) દ્વારા કઈ સંસ્થા સાથે સ્પેસ મેડિસિન ક્ષેત્રે સહયોગ માટે ફ્રેમવર્ક એમઓયુ (MoU) પર હસ્તાક્ષર કરવામાં આવ્યા છે?",
+      "difficulty": "HARD",
+      "question": "ઇસરો (ISRO) સાથે કઈ સંસ્થાએ 'સ્પેસ મેડિસિન' (Space Medicine) ક્ષેત્રે સહયોગ માટે ફ્રેમવર્ક મેમોરેન્ડમ ઓફ અંડરસ્ટેન્ડિંગ (MoU) પર હસ્તાક્ષર કર્યા છે?",
       "options": [
-        "Sree Chitra Tirunal Institute for Medical Sciences & Technology",
-        "Tata Institute of Fundamental Research",
-        "Indian Institute of Science",
-        "All India Institute of Medical Sciences"
+        "All India Institute of Medical Sciences (AIIMS)",
+        "Indian Institute of Science (IISc)",
+        "Tata Institute of Fundamental Research (TIFR)",
+        "Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST)"
       ],
-      "correct_index": 0,
-      "explanation": "ઇસરો, ડીઓએસ અને શ્રી ચિત્રા તિરુનાલ ઇન્સ્ટિટ્યૂટ ફોર મેડિકલ સાયન્સિસ એન્ડ ટેક્નોલોજી વચ્ચે સ્પેસ મેડિસિનમાં સહયોગ માટે એમઓયુ થયા છે.",
+      "correct_index": 3,
+      "explanation": "ઇસરો, ડિપાર્ટમેન્ટ ઓફ સ્પેસ અને શ્રી ચિત્રા તિરુનાલ ઇન્સ્ટિટ્યૂટ ફોર મેડિકલ સાયન્સિસ એન્ડ ટેક્નોલોજી (SCTIMST) વચ્ચે સ્પેસ મેડિસિનમાં સહયોગ માટે એમઓયુ હસ્તાક્ષર થયા છે.",
       "question_date": "2025-04-25",
       "source_name": "ISRO / DOS",
       "source_url": "https://www.isro.gov.in/ISRO_Space_Medicine.html",
