@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-25",
+  "last_updated_utc": "2026-12-25T07:05:51Z",
+  "last_updated_ist": "2026-12-25 12:35 IST",
+  "count": 9,
+  "questions": [
+    {
+      "id": "isro-2026-12-25-2e4e10f8c1",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "આંતરરાષ્ટ્રીય અંતરિક્ષ સ્ટેશન (ISS) પર ટાર્ડિગ્રેડ્સ (Tardigrades) ના પ્રયોગમાં મુખ્યત્વે કઈ બાબતો પર ધ્યાન કેન્દ્રિત કરવામાં આવ્યું હતું?",
+      "options": [
+        "માત્ર તેમના શ્વસન તંત્ર પર ગુરુત્વાકર્ષણની અસર",
+        "અંતરિક્ષમાં તેમનું અસ્તિત્વ, પુનરુત્થાન (revival) અને પ્રજનન વર્તણૂક",
+        "તેમની ચાલવાની શક્તિ અને ગતિ",
+        "તેમના ખોરાક લેવાની પદ્ધતિઓ"
+      ],
+      "correct_index": 1,
+      "explanation": "ટાર્ડિગ્રેડ્સ સંબંધિત માઇક્રોગ્રેવિટી પ્રયોગ અંતરિક્ષમાં તેમના અસ્તિત્વ (survival), પુનરુત્થાન (revival) અને પ્રજનન વર્તણૂક (reproductive behaviour) પર કેન્દ્રિત હતો.",
+      "question_date": "2025-07-03",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Microgravity_Research_Experiments.html",
+      "source_quote": "The study focused on their survival, revival, and reproductive behaviour in space."
+    },
+    {
+      "id": "isro-2026-12-25-70de60bfd5",
+      "subject": "GK",
+      "difficulty": "EASY",
+      "question": "अंतरિક્ષમાં મુસાફરી કરનાર પ્રથમ ભારતીય કોણ હતા?",
+      "options": [
+        "રાકેશ શર્મા",
+        "રવીન્દ્ર મલ્હોત્રા",
+        "શ્રી નરેન્દ્ર મોદી",
+        "ડો. વી નારાયણન"
+      ],
+      "correct_index": 0,
+      "explanation": "વિંગ કમાન્ડર (નિવૃત્ત) રાકેશ શર્મા 1984માં સહયોગી પ્રયાસ દ્વારા અંતરિક્ષમાં મુસાફરી કરનાર પ્રથમ ભારતીય બન્યા હતા.",
+      "question_date": "2025-04-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "The first Indian to travel to space, Wing Commander (Retd.) Rakesh Sharma undertook his iconic mission in 1984 through such a collaborative effort."
+    },
+    {
+      "id": "isro-2026-12-25-84776bca53",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ઇસરો દ્વારા SSLV ના પ્રથમ સ્ટેજ (SS1) ના સુધારેલા સંસ્કરણનું ગ્રાઉન્ડ સ્ટેટિક ટેસ્ટ કઈ તારીખે હાથ ધરવામાં આવ્યું હતું?",
+      "options": [
+        "11 જુલાઈ 2025",
+        "11 ઓગસ્ટ 2026",
+        "23 ઓગસ્ટ 2026",
+        "30 જુલાઈ 2026"
+      ],
+      "correct_index": 1,
+      "explanation": "SSLV ના સોલિડ બૂસ્ટર સ્ટેજ (SS1) ના સુધારેલા સંસ્કરણનું ગ્રાઉન્ડ સ્ટેટિક ટેસ્ટ 11 ઓગસ્ટ 2026 ના રોજ હાથ ધરવામાં આવ્યું હતું.",
+      "question_date": "2026-08-12",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/first_stage_of_Small_Satellite_Launch_vehicle.html",
+      "source_quote": "The test was conducted on August 11, 2026 at the static test facility located at the Satish Dhawan Space Centre, Sriharikota."
+    },
+    {
+      "id": "isro-2026-12-25-25ad864881",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ભારતમાં અવકાશ ક્ષેત્રના સુધારાઓ (Space Sector Reforms) કયા વર્ષથી શરૂ કરવામાં આવ્યા હતા?",
+      "options": [
+        "2023",
+        "2020",
+        "2021",
+        "2022"
+      ],
+      "correct_index": 1,
+      "explanation": "અવકાશ ક્ષેત્રના સુધારાઓ વર્ષ 2020 થી શરૂ કરવામાં આવ્યા હતા.",
+      "question_date": "2026-09-06",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Clarification_regarding_media_reports.html",
+      "source_quote": "The space-sector reforms initiated since 2020 and institutionalised through the Indian Space Policy 2023, along with progressive liberalisation of FDI policy, aim to create a larger, stronger and globally competitive Indian space ecosystem."
+    },
+    {
+      "id": "isro-2026-12-25-1e43a36729",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "3 જુલાઈ 2025 ના રોજ ગગનયાત્રી શુભાંશુ શુક્લાએ કયા સ્થળોએથી વિદ્યાર્થીઓ સાથે વાતચીત કરી હતી?",
+      "options": [
+        "ત્રિવેન્દ્રમ અને લખનૌ",
+        "બેંગલુરુ અને નવી દિલ્હી",
+        "શ્રીહરિકોટા અને મુંબઈ",
+        "અમદાવાદ અને ગાંધીનગર"
+      ],
+      "correct_index": 0,
+      "explanation": "3 જુલાઈ, 2025 ના રોજ, ગગનયાત્રી શુભાંશુ શુક્લાએ ત્રિવેન્દ્રમ અને લખનૌમાં આયોજિત સત્રો દ્વારા વિદ્યાર્થીઓ સાથે વાતચીત કરી હતી.",
+      "question_date": "2025-07-03",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Student_interactions_with_Gaganyatri.html",
+      "source_quote": "On 3 rd July, 2025, Gaganyatri Shubhanshu Shukla interacted with the students through sessions organized in Trivandrum and Lucknow."
+    },
+    {
+      "id": "isro-2026-12-25-ac5fbe8f5e",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ઇસરો (ISRO) ના ગગનયાત્રી સાથેની વિદ્યાર્થીઓની વાતચીત દરમિયાન લખનૌમાં આયોજિત આઉટરીચ ઇવેન્ટનું સંકલન કઈ ટીમ દ્વારા કરવામાં આવ્યું હતું?",
+      "options": [
+        "વિક્રમ સારાભાઈ સ્પેસ સેન્ટર (VSSC) ટીમ",
+        "એક્સિઓમ સ્પેસ ટીમ",
+        "નાસા (NASA) ટીમ",
+        "ઇસ્રોની ટેલિમેટ્રી, ટ્રેકિંગ એન્ડ કમાન્ડ નેટવર્ક (ISTRAC) ટીમ"
+      ],
+      "correct_index": 3,
+      "explanation": "લખનૌમાં આઉટરીચ ઇવેન્ટનું સંકલન ઇસરોના ટેલિમેટ્રી, ટ્રેકિંગ એન્ડ કમાન્ડ નેટવર્ક (ISTRAC) ર્ટીમ દ્વારા કરવામાં આવ્યું હતું.",
+      "question_date": "2025-07-03",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Student_interactions_with_Gaganyatri.html",
+      "source_quote": "The outreach event in Lucknow was coordinated by ISRO’s Telemetry, Tracking and Command Network (ISTRAC) team."
+    },
+    {
+      "id": "isro-2026-12-25-46eb331125",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "જૂન 13, 2025 ના રોજ જાહેર કરાયેલ અપડેટ મુજબ, Falcon 9 લોન્ચ વાહનની હોટ ફાયર ટેસ્ટ તૈયારીઓ દરમિયાન એન્જિન બેમાં કઈ સમસ્યા જોવા મળી હતી?",
+      "options": [
+        "બળતણ ટાંકીમાં તિરાડ",
+        "એન્જિન એક્ટ્યુએટરનું પતન",
+        "ઇલેક્ટ્રિકલ હાર્નેસમાં ખામી",
+        "પ્રવાહી ઓક્સિજન લીકેજ (oxygen leakage)"
+      ],
+      "correct_index": 3,
+      "explanation": "જૂન 08, 2025 ના રોજ હાથ ધરવામાં આવેલી હોટ ફાયર ટેસ્ટની તૈયારીઓ દરમિયાન એન્જિન બેમાં ઓક્સિજન લીકેજની વધારાની અવલોકન નોંધવામાં આવી હતી.",
+      "question_date": "2025-06-13",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Ax-04_MissionUpdates_13062025.html",
+      "source_quote": "Additional observation of oxygen leakage in the engine bay was observed during the preparation for hot fire test conducted on June 08, 2025."
+    },
+    {
+      "id": "isro-2026-12-25-ebadcda019",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ISRO દ્વારા આગામી Axiom-4 મિશન માટે કેટલા માઈક્રોગ્રેવિટી રિસર્ચ પ્રયોગો શોર્ટલિસ્ટ કરવામાં આવ્યા છે?",
+      "options": [
+        "12",
+        "10",
+        "7",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "ISRO દ્વારા આગામી Axiom-4 મિશન માટે ભારતીય સંશોધકોના 7 માઈક્રોગ્રેવિટી રિસર્ચ પ્રયોગો શોર્ટલિસ્ટ કરવામાં આવ્યા છે.",
+      "question_date": "2025-04-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "ISRO has shortlisted seven microgravity research experiments proposed by Indian Principal Investigators (PIs) from various national R&D laboratories/ academic institutions for implementation on International Space Station (ISS) during the upcoming Axiom-4 mission with ISRO's Gaganyatri"
+    },
+    {
+      "id": "isro-2026-12-25-b6da6fd444",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ISRO અને Department of Space (DoS) એ કઈ સંસ્થા સાથે સ્પેસ મેડિસિન ક્ષેત્રે સહયોગ માટે ફ્રેમવર્ક MoU પર સહી કરી છે?",
+      "options": [
+        "Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST)",
+        "ISRO Space Application Centre",
+        "IIT Delhi",
+        "AIIMS New Delhi"
+      ],
+      "correct_index": 0,
+      "explanation": "ISRO અને DoS એ Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST) સાથે સ્પેસ મેડિસિન ક્ષેત્રે સહયોગ માટે MoU પર સહી કરી છે.",
+      "question_date": "2025-04-25",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/ISRO_Space_Medicine.html",
+      "source_quote": "Indian Space Research Organisation (ISRO), Department of Space (DoS) and Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST), Department of Science & Technology (DST) signed the ‘Framework Memorandum of Understanding on Cooperation in Space Medicine’."
+    }
+  ]
+}
