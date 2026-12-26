@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-26",
+  "last_updated_utc": "2026-12-26T06:47:04Z",
+  "last_updated_ist": "2026-12-26 12:17 IST",
+  "count": 4,
+  "questions": [
+    {
+      "id": "isro-2026-12-26-4364c32719",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "ઇસરો દ્વારા SSLV ના સોલિડ બૂસ્ટર સ્ટેજ (SS1) ના સુધારેલા સંસ્કરણનું ગ્રાઉન્ડ સ્ટેટિક પરીક્ષણ ક્યારે કરવામાં આવ્યું?",
+      "options": [
+        "July 30, 2026",
+        "August 11, 2026",
+        "August 23, 2026",
+        "July 11, 2025"
+      ],
+      "correct_index": 1,
+      "explanation": "SSLV ના SS1 સ્ટેજનું પરીક્ષણ 11 ઓગસ્ટ 2026ના રોજ સતીશ ધવન સ્પેસ સેન્ટર, શ્રીહરિકોટા ખાતે કરવામાં આવ્યું હતું.",
+      "question_date": "2026-08-12",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/first_stage_of_Small_Satellite_Launch_vehicle.html",
+      "source_quote": "The test was conducted on August 11, 2026 at the static test facility located at the Satish Dhawan Space Centre, Sriharikota."
+    },
+    {
+      "id": "isro-2026-12-26-7a13b4f0c0",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ISRO દ્વારા અમૃત કાળના વિઝન હેઠળ કયા વર્ષ સુધીમાં ઓપરેશનલ 'ભારતીય અંતરિક્ષ સ્ટેશન' (Bharatiya Antariksh Station) બનાવવાનું આયોજન છે?",
+      "options": [
+        "2035",
+        "2040",
+        "2030",
+        "2047"
+      ],
+      "correct_index": 0,
+      "explanation": "અમૃત કાળના વિઝન મુજબ ISRO દ્વારા 2035 સુધીમાં ભારતીય અંતરિક્ષ સ્ટેશન સ્થાપવાનું આયોજન છે.",
+      "question_date": "2025-04-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "The vision for space in the Amrit kaal envisages including other things, creation of an operational Bharatiya Antariksh Station by 2035 and Indian Crewed Lunar Mission by 2040."
+    },
+    {
+      "id": "isro-2026-12-26-793d34e4f8",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "અંતરિક્ષમાં જનાર સૌપ્રથમ ભારતીય કોણ હતા?",
+      "options": [
+        "રાકેશ શર્મા",
+        "ડો. વી. નારાયણન",
+        "શ્રી નરેન્દ્ર મોદી",
+        "ડો. ક્રિસ ગોપાલકૃષ્ણન"
+      ],
+      "correct_index": 0,
+      "explanation": "રિટાયર્ડ વિંગ કમાન્ડર રાકેશ શર્મા 1984માં અંતરિક્ષની યાત્રા કરનાર પ્રથમ ભારતીય હતા.",
+      "question_date": "2025-04-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "The first Indian to travel to space, Wing Commander (Retd.) Rakesh Sharma undertook his iconic mission in 1984 through such a collaborative effort."
+    },
+    {
+      "id": "isro-2026-12-26-7320f32a76",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ISRO (DoS) અને SCTIMST (DST) વચ્ચે તાજેતરમાં કયા ક્ષેત્રે સહયોગ માટે 'ફ્રેમવર્ક મેમોરેન્ડમ ઓફ અંડરસ્ટેન્ડિંગ' (MoU) પર હસ્તાક્ષર કરવામાં આવ્યા છે?",
+      "options": [
+        "સ્પેસ મેડિસિન (Space Medicine)",
+        "એગ્રીકલ્ચર સેટેલાઇટ્સ (Agriculture Satellites)",
+        "ઓસિયોનોગ્રાફી (Oceanography)",
+        "સોલાર એનર્જી (Solar Energy)"
+      ],
+      "correct_index": 0,
+      "explanation": "ISRO અને SCTIMST વચ્ચે 'સ્પેસ મેડિસિન' ક્ષેત્રે સહયોગ માટે ફ્રેમવર્ક MoU પર હસ્તાક્ષર થયા છે.",
+      "question_date": "2025-04-25",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/ISRO_Space_Medicine.html",
+      "source_quote": "Indian Space Research Organisation (ISRO), Department of Space (DoS) and Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST), Department of Science & Technology (DST) signed the ‘Framework Memorandum of Understanding on Cooperation in Space Medicine’."
+    }
+  ]
+}
