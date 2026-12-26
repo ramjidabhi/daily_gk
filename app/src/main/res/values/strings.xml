@@ -1,180 +1,340 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ગુજરાત પરીક્ષા ક્વિઝ</string>
+    <string name="app_name">ExamMitra Gujarat</string>
 
-    <!-- Navigation -->
-    <string name="nav_home">હોમ</string>
-    <string name="nav_revision">પુનરાવર્તન</string>
-    <string name="nav_settings">સેટિંગ્સ</string>
+    <!-- Language Picker -->
+    <string name="lang_picker_title">Choose Language / ભાષા પસંદ કરો</string>
+    <string name="lang_picker_subtitle">You can switch languages anytime in Settings.</string>
+    <string name="lang_gujarati">ગુજરાતી</string>
+    <string name="lang_gujarati_sub">Gujarati</string>
+    <string name="lang_english">English</string>
+    <string name="lang_english_sub">અંગ્રેજી</string>
+    <string name="lang_continue">Continue</string>
+    <string name="settings_language_section">App Language</string>
+
+    <!-- Navigation (4 tabs) -->
+    <string name="nav_home">Home</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_revision">Revision</string>
+    <string name="nav_settings">Settings</string>
 
     <!-- Common -->
-    <string name="back">પાછા</string>
-    <string name="loading">લોડ થઈ રહ્યું છે…</string>
-    <string name="start">શરૂ કરો</string>
-    <string name="retry">ફરી પ્રયાસ કરો</string>
-    <string name="done">પૂર્ણ</string>
-    <string name="cancel">રદ કરો</string>
-    <string name="save">સાચવો</string>
-    <string name="offline_sample_badge">ઓફલાઇન નમૂના પ્રશ્નો</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading…</string>
+    <string name="start">Start</string>
+    <string name="retry">Retry</string>
+    <string name="done">Done</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="offline_sample_badge">Offline sample questions</string>
 
     <!-- Subjects -->
-    <string name="subject_math">ગણિત અને તર્ક</string>
-    <string name="subject_gk">સામાન્ય જ્ઞાન</string>
-    <string name="subject_ca">ચાલુ ઘટનાઓ</string>
+    <string name="subject_math">Maths &amp; Reasoning</string>
+    <string name="subject_gk">General Knowledge</string>
+    <string name="subject_ca">Current Affairs</string>
 
     <!-- Difficulty -->
-    <string name="difficulty_easy">સરળ</string>
-    <string name="difficulty_medium">મધ્યમ</string>
-    <string name="difficulty_hard">કઠિન</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
 
     <!-- Home -->
-    <string name="home_subtitle">દરરોજ 100 પ્રશ્નો · 4 સેટ (25 પ્રશ્નો)</string>
-    <string name="streak_title">દૈનિક સ્ટ્રીક</string>
-    <string name="streak_days">%1$d દિવસ</string>
-    <string name="streak_best">શ્રેષ્ઠ: %1$d દિવસ</string>
-    <string name="streak_today_done">આજનો સ્ટ્રીક સુરક્ષિત છે</string>
-    <string name="streak_today_pending">આજે 1 સેટ પૂરો કરો અને સ્ટ્રીક ચાલુ રાખો</string>
-    <string name="daily_progress">આજની પ્રગતિ: %1$d / 4 સેટ</string>
-    <string name="today_mix_summary">70 ગણિત/તર્ક · 20 સામાન્ય જ્ઞાન · 10 ચાલુ ઘટનાઓ</string>
-    <string name="set_title">સેટ %1$d</string>
-    <string name="set_count">25 પ્રશ્નો</string>
-    <string name="set_completed">પૂર્ણ · ગુણ: %1$d / 25</string>
-    <string name="set_not_started">શરૂ કરવા બાકી</string>
-    <string name="last_updated_offline">છેલ્લે અપડેટ: ઓફલાઇન નમૂના ડેટા</string>
-    <string name="last_updated_value">છેલ્લે અપડેટ: %1$s</string>
-    <string name="refresh_questions">તાજા પ્રશ્નો લાવો</string>
-    <string name="question_date_label">તારીખ: %1$s</string>
-    <string name="source_label">સ્રોત: %1$s</string>
-    <string name="open_source_link">મૂળ સ્રોત જુઓ</string>
-    <string name="due_review_banner">આજે પુનરાવર્તન માટે %1$d પ્રશ્નો બાકી છે</string>
+    <string name="home_subtitle">100 daily questions · Topic-wise practice</string>
+    <string name="daily_progress">Today\'s progress: %1$d / %2$d topics</string>
+    <string name="home_topic_count">%1$d questions</string>
+    <string name="home_topic_done">Completed today</string>
+    <string name="home_topic_done_score">Completed · Score: %1$s</string>
+    <string name="home_topic_start">Tap to start</string>
+    <string name="home_topic_arithmetic">Arithmetic</string>
+    <string name="home_topic_arithmetic_sub">Daily Maths Practice</string>
+    <string name="home_topic_percent">Percentage &amp; Interest</string>
+    <string name="home_topic_percent_sub">Maths · Daily Practice</string>
+    <string name="home_topic_ratio_area">Ratio, Work &amp; Area</string>
+    <string name="home_topic_ratio_area_sub">Maths · Daily Practice</string>
+    <string name="home_topic_reasoning">Reasoning</string>
+    <string name="home_topic_reasoning_sub">Daily Reasoning Practice</string>
+    <string name="home_topic_gk">General Knowledge</string>
+    <string name="home_topic_gk_sub">Gujarat &amp; India GK</string>
+    <string name="home_topic_ca">Current Affairs</string>
+    <string name="home_topic_ca_sub">Verified Daily Updates</string>
+    <string name="streak_title">Daily Streak</string>
+    <string name="streak_days">%1$d days</string>
+    <string name="streak_best">Best: %1$d days</string>
+    <string name="streak_today_done">Today\'s streak is safe</string>
+    <string name="streak_today_pending">Finish 1 set today to keep your streak</string>
+    <string name="daily_progress_legacy">Today\'s progress: %1$d / 4 sets</string>
+    <string name="today_mix_summary">70 Maths/Reasoning · 20 GK · 10 Current Affairs</string>
+    <string name="set_title">Set %1$d</string>
+    <string name="set_count">25 questions</string>
+    <string name="set_completed">Completed · Score: %1$d / 25</string>
+    <string name="set_not_started">Not started yet</string>
+    <string name="last_updated_offline">Last updated: Offline sample data</string>
+    <string name="last_updated_value">Last updated: %1$s</string>
+    <string name="refresh_questions">Refresh questions</string>
+    <string name="question_date_label">Date: %1$s</string>
+    <string name="source_label">Source: %1$s</string>
+    <string name="open_source_link">Open original source</string>
+    <string name="due_review_banner">%1$d wrong questions due for revision today</string>
 
     <!-- Quiz -->
     <string name="question_progress">%1$d / %2$d</string>
-    <string name="correct_answer">સાચો જવાબ!</string>
-    <string name="wrong_answer">ખોટો જવાબ</string>
-    <string name="correct_option_is">સાચો વિકલ્પ: %1$s</string>
-    <string name="explanation_title">સમજૂતી</string>
-    <string name="next_question">આગળનો પ્રશ્ન</string>
-    <string name="finish_quiz">પરિણામ જુઓ</string>
-    <string name="bookmark_add">બુકમાર્ક કરો</string>
-    <string name="bookmark_remove">બુકમાર્ક દૂર કરો</string>
-    <string name="sample_tag">નમૂના પ્રશ્ન</string>
-    <string name="empty_quiz_message">આ વિભાગમાં હાલ કોઈ પ્રશ્નો ઉપલબ્ધ નથી.</string>
+    <string name="correct_answer">Correct Answer!</string>
+    <string name="wrong_answer">Wrong Answer</string>
+    <string name="correct_option_is">Correct option: %1$s</string>
+    <string name="explanation_title">Explanation</string>
+    <string name="next_question">Next question</string>
+    <string name="finish_quiz">View result</string>
+    <string name="bookmark_add">Add bookmark</string>
+    <string name="bookmark_remove">Remove bookmark</string>
+    <string name="sample_tag">Sample question</string>
+    <string name="empty_quiz_message">No questions available in this section yet.</string>
 
     <!-- Result -->
-    <string name="result_title">ક્વિઝ પૂર્ણ થઈ!</string>
+    <string name="result_title">Quiz Completed!</string>
     <string name="result_score">%1$d / %2$d</string>
-    <string name="result_percentage">%1$d%% સાચા</string>
-    <string name="result_correct">સાચા: %1$d</string>
-    <string name="result_wrong">ખોટા: %1$d</string>
-    <string name="result_streak_kept">શાબાશ! આજની સ્ટ્રીક ચાલુ છે (%1$d દિવસ).</string>
-    <string name="result_review_rule_note">ખોટા પ્રશ્નો 1 દિવસ, પછી 7 દિવસ અને પછી 30 દિવસ પછી ફરી પૂછાશે.</string>
-    <string name="result_go_home">હોમ પર જાઓ</string>
-    <string name="result_practice_wrong">ખોટા પ્રશ્નોનું પુનરાવર્તન કરો</string>
+    <string name="result_percentage">%1$d%% correct</string>
+    <string name="result_correct">Correct: %1$d</string>
+    <string name="result_wrong">Wrong: %1$d</string>
+    <string name="result_streak_kept">Great! Daily streak active (%1$d days).</string>
+    <string name="result_review_rule_note">Wrong questions repeat after 1 day, then 7 days, then 30 days.</string>
+    <string name="result_go_home">Go Home</string>
+    <string name="result_practice_wrong">Practice wrong questions</string>
 
     <!-- Revision -->
-    <string name="revision_title">પુનરાવર્તન</string>
-    <string name="rev_due_title">આજે બાકી પુનરાવર્તન</string>
-    <string name="rev_due_subtitle">1 → 7 → 30 દિવસના નિયમ મુજબ %1$d પ્રશ્નો</string>
-    <string name="rev_wrong_title">બધા ખોટા પ્રશ્નો</string>
-    <string name="rev_wrong_subtitle">કુલ %1$d પ્રશ્નો</string>
-    <string name="rev_bookmarks_title">બુકમાર્ક કરેલા પ્રશ્નો</string>
-    <string name="rev_bookmarks_subtitle">સાચવેલા %1$d પ્રશ્નો</string>
-    <string name="rev_quick_title">ઝડપી ક્વિઝ</string>
-    <string name="rev_quick_10">ઝડપી 10</string>
-    <string name="rev_quick_25">ઝડપી 25</string>
-    <string name="rev_quick_50">ઝડપી 50</string>
-    <string name="rev_by_subject_title">વિષય મુજબ</string>
-    <string name="rev_by_date_title">તારીખ મુજબ</string>
-    <string name="rev_question_count">%1$d પ્રશ્નો</string>
-    <string name="rev_no_dates">હજુ સુધી કોઈ તારીખનો ડેટા નથી.</string>
+    <string name="revision_title">Revision</string>
+    <string name="rev_due_title">Due for revision today</string>
+    <string name="rev_due_subtitle">%1$d questions on 1 → 7 → 30 day rule</string>
+    <string name="rev_wrong_title">Mistake Vault</string>
+    <string name="rev_wrong_subtitle">%1$d wrong questions saved · Answer right to remove</string>
+    <string name="rev_bookmarks_title">Bookmarked questions</string>
+    <string name="rev_bookmarks_subtitle">%1$d saved questions</string>
+    <string name="rev_quick_title">Quick Quiz</string>
+    <string name="rev_quick_10">Quick 10</string>
+    <string name="rev_quick_25">Quick 25</string>
+    <string name="rev_quick_50">Quick 50</string>
+    <string name="rev_by_subject_title">By Subject</string>
+    <string name="rev_previous_title">Previous Questions</string>
+    <string name="rev_yesterday">Yesterday\'s questions</string>
+    <string name="rev_yesterday_desc">Saved offline from yesterday</string>
+    <string name="rev_yesterday_empty">Available from tomorrow once yesterday\'s questions are saved</string>
+    <string name="rev_last_7_days">Last 7 days</string>
+    <string name="rev_last_7_days_desc">Newest first revision</string>
+    <string name="rev_by_date_title">By Date</string>
+    <string name="rev_question_count">%1$d questions</string>
+    <string name="rev_no_dates">No saved dates yet.</string>
 
     <!-- Settings -->
-    <string name="settings_title">સેટિંગ્સ</string>
-    <string name="settings_appearance">દેખાવ</string>
-    <string name="settings_theme">થીમ</string>
-    <string name="theme_system">સિસ્ટમ મુજબ</string>
-    <string name="theme_light">લાઇટ મોડ</string>
-    <string name="theme_dark">ડાર્ક મોડ</string>
-    <string name="settings_large_text">મોટા અક્ષરો</string>
-    <string name="settings_large_text_desc">પ્રશ્નો અને વિકલ્પો વાંચવામાં સરળ બનાવવા મોટું ફોન્ટ રાખો</string>
-    <string name="settings_reminder">દૈનિક રીમાઇન્ડર</string>
-    <string name="settings_reminder_enable">દરરોજ યાદ અપાવો</string>
-    <string name="settings_reminder_time">રીમાઇન્ડર સમય: %1$s</string>
-    <string name="settings_pick_time">સમય બદલો</string>
-    <string name="settings_reminder_note">બેટરી બચત માટે Android ક્યારેક થોડી મિનિટ આગળ-પાછળ નોટિફિકેશન બતાવી શકે છે.</string>
-    <string name="settings_permission_denied">નોટિફિકેશન પરવાનગી આપેલી નથી. ફોન સેટિંગ્સમાંથી મંજૂરી આપો.</string>
-    <string name="settings_backup_title">ઓટો બેકઅપ</string>
-    <string name="settings_backup_desc">Android Auto Backup ચાલુ છે. તમારા પ્રશ્નો, જવાબો, બુકમાર્ક અને સેટિંગ્સ તમારા Google ખાતામાં બેકઅપ થાય છે.</string>
-    <string name="settings_about_title">એપ વિશે</string>
-    <string name="settings_about_desc">કોઈ લોગિન નથી. કોઈ જાહેરાત નથી. આવૃત્તિ 0.1.0</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="settings_large_text">Large Text</string>
+    <string name="settings_large_text_desc">Make questions and options larger for easier reading</string>
+    <string name="settings_reminder">Daily Reminder</string>
+    <string name="settings_reminder_enable">Remind me daily</string>
+    <string name="settings_reminder_time">Reminder time: %1$s</string>
+    <string name="settings_pick_time">Change time</string>
+    <string name="settings_reminder_note">Android may shift alerts slightly to save battery.</string>
+    <string name="settings_permission_denied">Notification permission is denied. Enable it in phone Settings.</string>
+    <string name="settings_backup_title">Auto Backup</string>
+    <string name="settings_backup_desc">Android Auto Backup is enabled for your local progress and settings.</string>
+    <string name="settings_about_title">About App</string>
+    <string name="settings_about_desc">No login. No ads. Version 0.2.0</string>
 
     <!-- Stage 4: Disclaimers & Report -->
-    <string name="disclaimer_not_gov">આ સરકારી એપ નથી (બિન-સત્તાવાર અભ્યાસ એપ).</string>
-    <string name="disclaimer_ai_generated">AI દ્વારા બનાવેલ છે, ભૂલો હોઈ શકે છે.</string>
-    <string name="disclaimer_both">આ સરકારી એપ નથી · AI દ્વારા બનાવેલ છે, ભૂલો હોઈ શકે છે.</string>
-    <string name="report_question">પ્રશ્ન વિશે જાણ કરો</string>
-    <string name="report_no_email_app">ઈમેઈલ એપ મળી નથી.</string>
-    <string name="notices_title">મહત્વની સૂચનાઓ અને સ્રોતો</string>
-    <string name="notices_sources_intro">સામાન્ય જ્ઞાન અને ચાલુ ઘટનાઓના પ્રશ્નો નીચેના સત્તાવાર સ્રોતો પરથી બનાવવામાં આવે છે:</string>
+    <string name="disclaimer_not_gov">Not a government app (unofficial study app).</string>
+    <string name="disclaimer_ai_generated">AI generated, may contain errors.</string>
+    <string name="disclaimer_both">Not a government app · AI generated, may contain errors.</string>
+    <string name="report_question">Report question</string>
+    <string name="report_no_email_app">No email app found.</string>
+    <string name="notices_title">Important Notices &amp; Sources</string>
+    <string name="notices_sources_intro">GK and current affairs questions are created from these official sources:</string>
     <string name="source_pib_label">PIB (Press Information Bureau)</string>
     <string name="source_isro_label">ISRO (Department of Space)</string>
+    <string name="source_tdb_label">TDB / DST (Govt of India)</string>
 
     <!-- Sync feedback -->
-    <string name="sync_loading">તાજા પ્રશ્નો લાવી રહ્યા છીએ…</string>
-    <string name="sync_success">અપડેટ થયું! %1$d ચકાસાયેલા પ્રશ્નો મળ્યા.</string>
-    <string name="sync_offline">ઓફલાઇન છો અથવા સર્વર ઉપલબ્ધ નથી. કેશ્ડ પ્રશ્નો ચાલુ છે.</string>
+    <string name="sync_loading">Fetching latest questions…</string>
+    <string name="sync_success">Updated! %1$d new questions saved.</string>
+    <string name="sync_up_to_date">All latest questions are already saved offline.</string>
+    <string name="sync_offline">Offline or server unavailable. Using saved questions.</string>
 
     <!-- Resume quiz -->
-    <string name="resume_title">અધૂરી ક્વિઝ ચાલુ રાખો</string>
-    <string name="resume_subtitle">%1$s · પ્રશ્ન %2$d / %3$d</string>
-    <string name="resume_action">ચાલુ રાખો</string>
-    <string name="resume_discard">કાઢી નાખો</string>
+    <string name="resume_title">Resume unfinished quiz</string>
+    <string name="resume_subtitle">%1$s · Question %2$d / %3$d</string>
+    <string name="resume_action">Resume</string>
+    <string name="resume_discard">Discard</string>
 
     <!-- Exit dialog -->
-    <string name="exit_quiz_title">ક્વિઝમાંથી બહાર નીકળવું છે?</string>
-    <string name="exit_quiz_body">તમારી અત્યારની પ્રગતિ સાચવવામાં આવશે અને તમે પછીથી ચાલુ રાખી શકશો.</string>
-    <string name="exit_quiz_keep">ચાલુ રાખો</string>
-    <string name="exit_quiz_leave">સાચવીને બહાર નીકળો</string>
+    <string name="exit_quiz_title">Leave this quiz?</string>
+    <string name="exit_quiz_body">Your current progress will be saved so you can resume later.</string>
+    <string name="exit_quiz_keep">Continue</string>
+    <string name="exit_quiz_leave">Save &amp; Exit</string>
+    <string name="finish_dialog_title">Finish test now?</string>
+    <string name="finish_dialog_body">You have answered %1$d of %2$d questions. Submit now?</string>
+    <string name="finish_dialog_confirm">Submit Test</string>
 
     <!-- Quote viewer & nav -->
-    <string name="show_source_quote">મૂળ અવતરણ જુઓ</string>
-    <string name="hide_source_quote">અવતરણ છુપાવો</string>
-    <string name="prev_question">પાછલો</string>
-    <string name="skip_question">આગળ (છોડો)</string>
-    <string name="mock_mode_badge">મોક ટેસ્ટ મોડ</string>
-    <string name="mock_selected_note">જવાબ પસંદ થયો — અંતે પરિણામ દેખાશે.</string>
+    <string name="show_source_quote">Show original quote</string>
+    <string name="hide_source_quote">Hide quote</string>
+    <string name="prev_question">Previous</string>
+    <string name="skip_question">Next (Skip)</string>
+    <string name="mock_mode_badge">Mock Test Mode</string>
+    <string name="mock_selected_note">Answer saved — results shown at the end.</string>
 
     <!-- Result extras -->
-    <string name="result_net_score">નેટ ગુણ (નેગેટિવ માર્કિંગ સાથે): %1$s</string>
-    <string name="result_time_taken">લાગેલો સમય: %1$s</string>
-    <string name="result_skipped">છોડેલા: %1$d</string>
-    <string name="result_share">સ્કોર શેર કરો</string>
-    <string name="share_score_template">મેં ગુજરાત પરીક્ષા ક્વિઝ (%1$s) માં %2$d / %3$d (%4$d%%) ગુણ મેળવ્યા! દૈનિક સ્ટ્રીક: %5$d દિવસ.</string>
+    <string name="result_net_score">Net score (with negative marking): %1$s</string>
+    <string name="result_time_taken">Time taken: %1$s</string>
+    <string name="result_skipped">Skipped: %1$d</string>
+    <string name="result_review_all_show">Review Answers &amp; Explanations (%1$d)</string>
+    <string name="result_review_all_hide">Hide Explanations</string>
+    <string name="result_mode_one_by_one">One by One</string>
+    <string name="result_mode_all">All (%1$d)</string>
+    <string name="result_your_choice">Your answer: %1$s</string>
+    <string name="result_not_attempted">Not attempted (E)</string>
+    <string name="result_share">Share Score</string>
+    <string name="share_score_template">I scored %2$d / %3$d (%4$d%%) on Gujarat Exam Quiz (%1$s)! Streak: %5$d days.</string>
 
     <!-- Topic-wise Maths -->
-    <string name="rev_math_topics_title">ગણિત અને તર્ક — વિષયવાર પ્રેક્ટિસ</string>
-    <string name="topic_arithmetic">અંકગણિત અને BODMAS</string>
-    <string name="topic_percent_interest">ટકાવારી, વ્યાજ, નફો-ખોટ</string>
-    <string name="topic_avg_ratio_work">સરેરાશ, ગુણોત્તર, કામ-સમય, ઝડપ</string>
-    <string name="topic_mensuration">પરિમિતિ અને ક્ષેત્રફળ</string>
-    <string name="topic_reasoning">તર્ક, શ્રેણી, ઘડિયાળ, કેલેન્ડર</string>
-    <string name="topic_count_note">15 નવા પ્રશ્નો</string>
+    <string name="rev_math_topics_title">Maths &amp; Reasoning — Topic Practice</string>
+    <string name="topic_arithmetic">Arithmetic &amp; BODMAS</string>
+    <string name="topic_percent_interest">Percentage, Interest, Profit &amp; Loss</string>
+    <string name="topic_avg_ratio_work">Average, Ratio, Work &amp; Speed</string>
+    <string name="topic_mensuration">Perimeter &amp; Area</string>
+    <string name="topic_reasoning">Reasoning, Series, Clock &amp; Calendar</string>
+    <string name="topic_count_note">15 fresh questions</string>
 
     <!-- Exam Mode Settings -->
-    <string name="settings_exam_mode">પરીક્ષા મોડ (GPSC / PSI / Talati)</string>
-    <string name="settings_mock_mode">મોક ટેસ્ટ મોડ</string>
-    <string name="settings_mock_mode_desc">જવાબ અને સમજૂતી અંતે પરિણામમાં બતાવો</string>
-    <string name="settings_timer">ટાઇમર બતાવો</string>
-    <string name="settings_timer_desc">ક્વિઝ દરમિયાન લાગેલો સમય બતાવો</string>
-    <string name="settings_negative_marking">નેગેટિવ માર્કિંગ</string>
-    <string name="neg_none">નહીં (0)</string>
+    <string name="settings_exam_mode">Exam Mode (GPSC / PSI / Talati)</string>
+    <string name="settings_mock_mode">Mock Test Mode</string>
+    <string name="settings_mock_mode_desc">Show answers and explanations at the end</string>
+    <string name="settings_timer">Show Timer</string>
+    <string name="settings_timer_desc">Track elapsed time during quizzes</string>
+    <string name="settings_negative_marking">Negative Marking</string>
+    <string name="neg_none">None (0)</string>
     <string name="neg_quarter">-0.25</string>
     <string name="neg_third">-0.33</string>
 
+    <!-- Redesign: Quiz Option E, Hints, Audio, Palette -->
+    <string name="quiz_header_progress">Question %1$d/%2$d</string>
+    <string name="listen_audio">Listen</string>
+    <string name="stop_audio">Stop</string>
+    <string name="step_hint_label">Step Hint (%1$d/3)</string>
+    <string name="step_hint_1">First hint: Read carefully and eliminate clearly wrong options.</string>
+    <string name="step_hint_2">Source/Date: %1$s (%2$s)</string>
+    <string name="option_e_text">Not attempted (0 negative mark)</string>
+    <string name="option_e_selected">Skipped (0 negative mark)</string>
+    <string name="btn_prev_short">← Back</string>
+    <string name="btn_finish_test">Finish Test</string>
+    <string name="btn_next_short">Next →</string>
+    <string name="palette_title">Jump to Question</string>
+    <string name="palette_answered">Answered</string>
+    <string name="palette_skipped">Skipped (E)</string>
+    <string name="palette_remaining">Remaining</string>
+
+    <!-- Redesign: Practice Tab -->
+    <string name="practice_title">Practice</string>
+    <string name="practice_subtitle">Quick quizzes, Maths/Reasoning topics, and subjects</string>
+
+    <!-- Redesign: Settings Screen -->
+    <string name="settings_profile_title">Settings &amp; Profile</string>
+    <string name="settings_theme_section">Theme &amp; Display</string>
+    <string name="settings_light_sub">Light</string>
+    <string name="settings_dark_sub">Dark</string>
+    <string name="tts_section_title">Audio Reader &amp; Voice (TTS)</string>
+    <string name="tts_engine_name">Speech Engine</string>
+    <string name="tts_engine_sub">Google Speech Services (EN / GU)</string>
+    <string name="tts_ready">Ready</string>
+    <string name="tts_check">Check</string>
+    <string name="tts_desc">Questions and options can be read aloud during quizzes. Great while traveling or revising.</string>
+    <string name="tts_test_btn">Test Voice</string>
+    <string name="tts_settings_btn">Voice Settings</string>
+    <string name="tts_sample_phrase">Welcome to Gujarat Exam Quiz! Ready to practice?</string>
+    <string name="tts_missing_toast">Open Voice Settings to install the speech voice pack.</string>
+    <string name="alerts_section_title">Daily Study Reminders</string>
+    <string name="alerts_master_title">All Study Reminders</string>
+    <string name="alerts_master_on">Notifications ON (edit times below)</string>
+    <string name="alerts_master_off">Notifications OFF — toggle to enable</string>
+    <string name="alerts_hint">Set up to 3 separate daily study alerts:</string>
+    <string name="alert_tap_to_change">Tap to change time</string>
+    <string name="alert_1_title">1. Morning Study &amp; Reading</string>
+    <string name="alert_1_sub">Fresh morning Maths &amp; Reasoning warm-up</string>
+    <string name="alert_2_title">2. Afternoon Daily Quiz Practice</string>
+    <string name="alert_2_sub">Complete at least 1 set of 25 questions today</string>
+    <string name="alert_3_title">3. Night Revision &amp; Error Review</string>
+    <string name="alert_3_sub">Review wrong answers from the day</string>
+    <string name="notif_morning_title">Time for morning practice!</string>
+    <string name="notif_morning_body">Today\'s Maths and Reasoning questions are ready.</string>
+    <string name="notif_night_title">Night revision time!</string>
+    <string name="notif_night_body">Review the questions you missed today.</string>
+    <string name="rules_section_title">Exam Rules &amp; App Info</string>
+    <string name="rules_scoring_title">Scoring System</string>
+    <string name="rules_scoring_desc">Correct +1.00, Wrong -%1$s, E/Skipped 0.00</string>
+    <string name="rules_bank_title">Offline Question Bank</string>
+    <string name="rules_bank_desc">%1$d questions stored offline on device</string>
+    <string name="rules_version_title">App Version</string>
+    <string name="rules_version_desc">v0.2.0 (No login · No ads)</string>
+    <string name="rules_privacy_title">Privacy Policy (Tap to read)</string>
+    <string name="rules_privacy_desc">Offline study · Android Auto Backup · Unofficial app</string>
+    <string name="live_ca_lang_note">Note: Live Current Affairs &amp; GK from GitHub are currently delivered in Gujarati.</string>
+
     <!-- Notification -->
-    <string name="notif_channel_name">દૈનિક અભ્યાસ રીમાઇન્ડર</string>
-    <string name="notif_channel_desc">દરરોજની ક્વિઝ માટે યાદ અપાવતી નોટિફિકેશન</string>
-    <string name="notif_title">આજની ગુજરાત પરીક્ષા ક્વિઝ તૈયાર છે!</string>
-    <string name="notif_body">ઓછામાં ઓછો 1 સેટ (25 પ્રશ્નો) પૂરો કરો અને તમારી સ્ટ્રીક ચાલુ રાખો.</string>
+    <string name="notif_channel_name">Daily Study Reminders</string>
+    <string name="notif_channel_desc">Notifications reminding you to take your daily quiz</string>
+    <string name="notif_title">Today\'s Gujarat Exam Quiz is ready!</string>
+    <string name="notif_body">Finish at least 1 set (25 questions) to keep your daily streak.</string>
+
+    <!-- Redesign v2 Dashboard & Navigation Strings -->
+    <string name="greeting_morning">Good Morning, Aspirant</string>
+    <string name="greeting_afternoon">Good Afternoon, Aspirant</string>
+    <string name="greeting_evening">Good Evening, Aspirant</string>
+    <string name="hero_challenge_title">Your Daily Learning Challenge</string>
+    <string name="hero_total_q">Total</string>
+    <string name="hero_attempted_q">Completed</string>
+    <string name="hero_remaining_q">Remaining</string>
+    <string name="hero_start_quiz">Start Today\'s Quiz</string>
+    <string name="hero_continue_quiz">Continue Quiz</string>
+    <string name="hero_all_done">All Topics Done! Practice Again</string>
+    <string name="home_section_subjects">Daily Subject Practice</string>
+    <string name="home_group_math_reasoning">Mathematics &amp; Reasoning</string>
+    <string name="home_group_gk">General Knowledge (GK)</string>
+    <string name="home_group_ca">Current Affairs</string>
+    <string name="home_sync_cached">Cached offline ready</string>
+    <string name="result_accuracy_label">Accuracy</string>
+    <string name="result_total_label">Total</string>
+    <string name="result_practice_again">Practice Again</string>
+    <string name="revision_subtitle">Spaced repetition, mistakes &amp; past archives</string>
+    <string name="rev_by_subject_quick">Revision by Subject</string>
+
+    <!-- Profile & Dashboard v3 -->
+    <string name="profile_section_title">Student Profile (Optional)</string>
+    <string name="profile_name_label">Student Name</string>
+    <string name="profile_mobile_label">Mobile Number (Optional)</string>
+    <string name="profile_mobile_hint">10-digit number (optional)</string>
+    <string name="profile_privacy_note">Stored offline on your device only. No OTP or login required.</string>
+    <string name="profile_edit_btn">Edit Profile</string>
+    <string name="profile_save_btn">Save</string>
+    <string name="profile_skip_btn">Skip</string>
+    <string name="profile_not_set">Tap Edit to add your name (optional)</string>
+    <string name="profile_saved_toast">Profile saved locally</string>
+    <string name="home_todays_goal">Today\'s Goal</string>
+    <string name="lang_bilingual">Bilingual (Both)</string>
+    <string name="lang_bilingual_sub">Gujarati + English together</string>
+    <string name="lang_short_gu">GU</string>
+    <string name="lang_short_en">EN</string>
+    <string name="lang_short_both">GU+EN</string>
+    <string name="home_quick_actions">Quick Start</string>
+    <string name="home_daily_quiz">Daily Quiz</string>
+    <string name="home_shortcut_gk">GK</string>
+    <string name="home_shortcut_math">Maths</string>
+    <string name="home_shortcut_reasoning">Reasoning</string>
+    <string name="home_shortcut_ca">Current</string>
+    <string name="greeting_named_morning">Good Morning, %1$s</string>
+    <string name="greeting_named_afternoon">Good Afternoon, %1$s</string>
+    <string name="greeting_named_evening">Good Evening, %1$s</string>
+    <string name="practice_mixed_random">Quick &amp; Mixed Practice</string>
+    <string name="practice_subject_groups">Subject Categories</string>
+    <string name="result_subject_breakdown">Subject Performance</string>
 </resources>

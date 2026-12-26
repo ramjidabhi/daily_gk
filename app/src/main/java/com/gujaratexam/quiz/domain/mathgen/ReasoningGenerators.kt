@@ -9,6 +9,10 @@ internal object ReasoningGenerators {
         "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર", "રવિવાર"
     )
 
+    private val englishDays = listOf(
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+    )
+
     private val codeWords = listOf(
         "CAT", "DOG", "SUN", "PEN", "MAP", "BUS", "CAR", "BOX",
         "BOOK", "HAND", "ROAD", "STAR", "BIRD", "GOLD", "TIME", "WIND"
@@ -25,7 +29,13 @@ internal object ReasoningGenerators {
         Triple(7, 24, 25)
     )
 
-    fun generate(type: MathQuestionType, id: String, date: String, rng: Random): Question {
+    fun generate(
+        type: MathQuestionType,
+        id: String,
+        date: String,
+        rng: Random,
+        en: Boolean = false
+    ): Question {
         return when (type) {
             MathQuestionType.NUMBER_SERIES_ARITHMETIC -> {
                 val start = rng.nextInt(3, 40)
@@ -34,9 +44,9 @@ internal object ReasoningGenerators {
                 val ans = start + 4 * step
                 makeQuestion(
                     id, date, type,
-                    "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?",
+                    bi(en, "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?", "Complete the series: ${terms.joinToString(", ")}, ?"),
                     MathOptionBuilder.fromInts(ans, listOf(ans + step, ans - step, ans + 2, ans - 2), rng),
-                    "દરેક પદમાં $step ઉમેરાય છે: ${terms.last()} + $step = $ans."
+                    bi(en, "દરેક પદમાં $step ઉમેરાય છે: ${terms.last()} + $step = $ans.", "Add $step each step: ${terms.last()} + $step = $ans.")
                 )
             }
 
@@ -48,9 +58,9 @@ internal object ReasoningGenerators {
                 val ans = terms.last() * ratio
                 makeQuestion(
                     id, date, type,
-                    "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?",
+                    bi(en, "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?", "Complete the series: ${terms.joinToString(", ")}, ?"),
                     MathOptionBuilder.fromInts(ans, listOf(ans + terms.last(), ans - terms.last(), terms.last() + ratio, ans + 4), rng),
-                    "દરેક પદને $ratio વડે ગુણાય છે: ${terms.last()} × $ratio = $ans."
+                    bi(en, "દરેક પદને $ratio વડે ગુણાય છે: ${terms.last()} × $ratio = $ans.", "Multiply by $ratio each step: ${terms.last()} × $ratio = $ans.")
                 )
             }
 
@@ -64,13 +74,13 @@ internal object ReasoningGenerators {
                 val nextN = start + 4
                 val ans = nextN * nextN + offset
                 val explain = if (offset == 0) {
-                    "આ ક્રમિક સંખ્યાઓના વર્ગ છે: $nextN² = $ans."
+                    bi(en, "આ ક્રમિક સંખ્યાઓના વર્ગ છે: $nextN² = $ans.", "These are consecutive squares: $nextN² = $ans.")
                 } else {
-                    "દરેક પદ n² + $offset છે: $nextN² + $offset = $ans."
+                    bi(en, "દરેક પદ n² + $offset છે: $nextN² + $offset = $ans.", "Each term follows n² + $offset: $nextN² + $offset = $ans.")
                 }
                 makeQuestion(
                     id, date, type,
-                    "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?",
+                    bi(en, "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?", "Complete the series: ${terms.joinToString(", ")}, ?"),
                     MathOptionBuilder.fromInts(ans, listOf(ans + nextN, ans - nextN, ans + 2, ans - 1), rng),
                     explain
                 )
@@ -90,9 +100,9 @@ internal object ReasoningGenerators {
                 val usedDiff = diff - stepInc
                 makeQuestion(
                     id, date, type,
-                    "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?",
+                    bi(en, "શ્રેણી પૂર્ણ કરો: ${terms.joinToString(", ")}, ?", "Complete the series: ${terms.joinToString(", ")}, ?"),
                     MathOptionBuilder.fromInts(ans, listOf(ans + stepInc, ans - stepInc, ans + 2, ans - 2), rng),
-                    "તફાવત દર વખતે $stepInc વધે છે; છેલ્લો ઉમેરો +$usedDiff = $ans."
+                    bi(en, "તફાવત દર વખતે $stepInc વધે છે; છેલ્લો ઉમેરો +$usedDiff = $ans.", "The gap increases by $stepInc each step; last step +$usedDiff = $ans.")
                 )
             }
 
@@ -107,9 +117,9 @@ internal object ReasoningGenerators {
                 val fallback = ('A'..'Z').map { it.toString() }
                 makeQuestion(
                     id, date, type,
-                    "મૂળાક્ષર શ્રેણી પૂર્ણ કરો: ${letters.joinToString(", ")}, ?",
+                    bi(en, "મૂળાક્ષર શ્રેણી પૂર્ણ કરો: ${letters.joinToString(", ")}, ?", "Complete the letter series: ${letters.joinToString(", ")}, ?"),
                     MathOptionBuilder.fromStrings(ansChar.toString(), candidates, fallback, rng),
-                    "દરેક અક્ષર પછી $step અક્ષર આગળ વધે છે, તેથી સાચો અક્ષર $ansChar છે."
+                    bi(en, "દરેક અક્ષર પછી $step અક્ષર આગળ વધે છે, તેથી સાચો અક્ષર $ansChar છે.", "Each letter shifts +$step forward, so the answer is $ansChar.")
                 )
             }
 
@@ -133,9 +143,13 @@ internal object ReasoningGenerators {
                 )
                 makeQuestion(
                     id, date, type,
-                    "જો સાંકેતિક ભાષામાં દરેક અક્ષરને $shift સ્થાન આગળ ખસેડવામાં આવે, તો $word નો કોડ શું થશે?",
+                    bi(
+                        en,
+                        "જો સાંકેતિક ભાષામાં દરેક અક્ષરને $shift સ્થાન આગળ ખસેડવામાં આવે, તો $word નો કોડ શું થશે?",
+                        "If each letter is shifted forward by $shift places, what is the code for $word?"
+                    ),
                     MathOptionBuilder.fromStrings(correct, candidates, fallback, rng),
-                    "દરેક અક્ષરમાં +$shift કરતાં $word → $correct થાય છે."
+                    bi(en, "દરેક અક્ષરમાં +$shift કરતાં $word → $correct થાય છે.", "Shifting each letter by +$shift turns $word into $correct.")
                 )
             }
 
@@ -150,7 +164,7 @@ internal object ReasoningGenerators {
                     id, date, type,
                     "$a : $fa :: $b : ?",
                     MathOptionBuilder.fromInts(fb, listOf(fb + k, fb - k, b * k, fb + add), rng),
-                    "નિયમ: (સંખ્યા × $k) + $add; તેથી ($b × $k) + $add = $fb."
+                    bi(en, "નિયમ: (સંખ્યા × $k) + $add; તેથી ($b × $k) + $add = $fb.", "Rule: (n × $k) + $add; so ($b × $k) + $add = $fb.")
                 )
             }
 
@@ -165,29 +179,46 @@ internal object ReasoningGenerators {
                 val minText = if (isHalf) "30" else "00"
                 makeQuestion(
                     id, date, type,
-                    "ઘડિયાળમાં $hour:$minText વાગ્યે કલાક કાંટા અને મિનિટ કાંટા વચ્ચેનો નાનો ખૂણો કેટલા અંશનો હોય?",
+                    bi(
+                        en,
+                        "ઘડિયાળમાં $hour:$minText વાગ્યે કલાક કાંટા અને મિનિટ કાંટા વચ્ચેનો નાનો ખૂણો કેટલા અંશનો હોય?",
+                        "What is the smaller angle between the hour and minute hands at $hour:$minText?"
+                    ),
                     MathOptionBuilder.fromDoubles(ans, listOf(ans + 15.0, ans - 15.0, ans + 30.0, 180.0 - ans), rng, decimals = 0, suffix = "°"),
-                    "કલાક કાંટો = ${hourAngle.toInt()}°, મિનિટ કાંટો = ${minuteAngle.toInt()}°, નાનો તફાવત = ${ans.toInt()}°."
+                    bi(
+                        en,
+                        "કલાક કાંટો = ${hourAngle.toInt()}°, મિનિટ કાંટો = ${minuteAngle.toInt()}°, નાનો તફાવત = ${ans.toInt()}°.",
+                        "Hour hand = ${hourAngle.toInt()}°, Minute hand = ${minuteAngle.toInt()}°, smaller angle = ${ans.toInt()}°."
+                    )
                 )
             }
 
             MathQuestionType.CALENDAR_DAY_OFFSET -> {
+                val days = if (en) englishDays else gujaratiDays
                 val startDay = rng.nextInt(0, 7)
                 val offset = rng.nextInt(10, 95)
                 val rem = offset % 7
                 val ansIdx = (startDay + rem) % 7
-                val ansDay = gujaratiDays[ansIdx]
+                val ansDay = days[ansIdx]
                 val candidates = listOf(
-                    gujaratiDays[(ansIdx + 1) % 7],
-                    gujaratiDays[(ansIdx + 6) % 7],
-                    gujaratiDays[(ansIdx + 2) % 7],
-                    gujaratiDays[(ansIdx + 3) % 7]
+                    days[(ansIdx + 1) % 7],
+                    days[(ansIdx + 6) % 7],
+                    days[(ansIdx + 2) % 7],
+                    days[(ansIdx + 3) % 7]
                 )
                 makeQuestion(
                     id, date, type,
-                    "જો આજે ${gujaratiDays[startDay]} હોય, તો $offset દિવસ પછી કયો વાર આવશે?",
-                    MathOptionBuilder.fromStrings(ansDay, candidates, gujaratiDays, rng),
-                    "$offset ÷ 7 કરતાં શેષ $rem વધે. ${gujaratiDays[startDay]} + $rem દિવસ = $ansDay."
+                    bi(
+                        en,
+                        "જો આજે ${days[startDay]} હોય, તો $offset દિવસ પછી કયો વાર આવશે?",
+                        "If today is ${days[startDay]}, what day will it be after $offset days?"
+                    ),
+                    MathOptionBuilder.fromStrings(ansDay, candidates, days, rng),
+                    bi(
+                        en,
+                        "$offset ÷ 7 કરતાં શેષ $rem વધે. ${days[startDay]} + $rem દિવસ = $ansDay.",
+                        "$offset ÷ 7 leaves remainder $rem. ${days[startDay]} + $rem days = $ansDay."
+                    )
                 )
             }
 
@@ -195,9 +226,17 @@ internal object ReasoningGenerators {
                 val (a, b, c) = pythagoreanTriples[rng.nextInt(pythagoreanTriples.size)]
                 makeQuestion(
                     id, date, type,
-                    "એક વ્યક્તિ ઉત્તર દિશામાં $a કિ.મી. ચાલીને જમણી બાજુ વળીને પૂર્વમાં $b કિ.મી. ચાલે છે. તે મૂળ સ્થાનથી સીધા અંતરે કેટલો દૂર છે?",
-                    MathOptionBuilder.fromInts(c, listOf(a + b, c + 1, c + 2, maxOf(1, c - 1)), rng, suffix = "કિ.મી."),
-                    "પાયથાગોરસ પ્રમેય: √($a² + $b²) = √(${a * a + b * b}) = $c કિ.મી."
+                    bi(
+                        en,
+                        "એક વ્યક્તિ ઉત્તર દિશામાં $a કિ.મી. ચાલીને જમણી બાજુ વળીને પૂર્વમાં $b કિ.મી. ચાલે છે. તે મૂળ સ્થાનથી સીધા અંતરે કેટલો દૂર છે?",
+                        "A person walks $a km North, turns right and walks $b km East. What is the straight-line distance from the start?"
+                    ),
+                    MathOptionBuilder.fromInts(c, listOf(a + b, c + 1, c + 2, maxOf(1, c - 1)), rng, suffix = bi(en, "કિ.મી.", "km")),
+                    bi(
+                        en,
+                        "પાયથાગોરસ પ્રમેય: √($a² + $b²) = √(${a * a + b * b}) = $c કિ.મી.",
+                        "Pythagoras theorem: √($a² + $b²) = √(${a * a + b * b}) = $c km."
+                    )
                 )
             }
 

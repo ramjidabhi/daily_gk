@@ -145,22 +145,36 @@ def test_source_fetcher_continues_when_one_source_fails_and_skips_disabled(monke
     def working_isro(cfg, max_items=12):
         return [_sample_article()]
 
+    def working_tdb(cfg, max_items=12):
+        return [
+            SourceArticle(
+                source_key="tdb",
+                source_name="TDB / DST (Govt of India)",
+                title="TDB Innovation Grant",
+                url="https://tdb.gov.in/sample-release",
+                published_date="2026-12-22",
+                text="TDB signed an agreement to develop indigenous launch technology in India.",
+            )
+        ]
+
     monkeypatch.setitem(fetcher_mod.FETCHERS, "pib", failing_pib)
     monkeypatch.setitem(fetcher_mod.FETCHERS, "isro", working_isro)
+    monkeypatch.setitem(fetcher_mod.FETCHERS, "tdb", working_tdb)
 
     config = {
         "max_articles_per_source": 5,
         "sources": {
             "pib": {"enabled": True, "name": "PIB"},
             "isro": {"enabled": True, "name": "ISRO"},
+            "tdb": {"enabled": True, "name": "TDB / DST"},
             "rbi": {"enabled": False, "name": "RBI"},
             "gujarat_info": {"enabled": False, "name": "Gujarat Information Department"},
         },
     }
 
     articles, errors = fetch_all_enabled(config)
-    assert len(articles) == 1
-    assert articles[0].source_key == "isro"
+    assert len(articles) == 2
+    assert {a.source_key for a in articles} == {"isro", "tdb"}
     assert len(errors) == 1
     assert "pib failed" in errors[0]
 
@@ -193,8 +207,9 @@ def test_default_config_keeps_rbi_and_gujarat_info_disabled_and_no_air():
     cfg_path = PIPELINE_DIR / "config.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     sources = cfg["sources"]
-    assert sources["pib"]["enabled"] is True
+    assert sources["pib"]["enabled"] is False
     assert sources["isro"]["enabled"] is True
+    assert sources["tdb"]["enabled"] is True
     assert sources["rbi"]["enabled"] is False
     assert sources["gujarat_info"]["enabled"] is False
     for key, val in sources.items():
@@ -211,9 +226,12 @@ def test_shuffle_options_preserves_correct_answer_and_removes_bias():
     seen_indices = set()
     for _ in range(30):
         item = _valid_candidate()
+        item["options_en"] = ["Sriharikota", "Thumba", "Bengaluru", "Ahmedabad"]
         correct_text = item["options"][item["correct_index"]]
+        correct_en = item["options_en"][item["correct_index"]]
         shuffled = shuffle_question_options(item, rng=rng)
         assert shuffled["options"][shuffled["correct_index"]] == correct_text
+        assert shuffled["options_en"][shuffled["correct_index"]] == correct_en
         assert len(set(shuffled["options"])) == 4
         seen_indices.add(shuffled["correct_index"])
     assert seen_indices == {0, 1, 2, 3}

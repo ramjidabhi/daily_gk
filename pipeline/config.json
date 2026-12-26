@@ -4,22 +4,30 @@
   "request_delay_seconds": 4,
   "target_gk": 20,
   "target_ca": 10,
-  "max_articles_per_source": 12,
+  "questions_per_article": 4,
+  "max_articles_per_source": 15,
   "retention_days": 30,
   "similarity_threshold": 0.75,
   "min_quote_length": 15,
   "sources": {
     "pib": {
-      "enabled": true,
+      "enabled": false,
       "name": "Press Information Bureau (PIB)",
       "rss_url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-      "attribution": "Press Information Bureau / Government of India"
+      "attribution": "Press Information Bureau / Government of India",
+      "note": "Disabled because pib.gov.in returns HTTP 403 Forbidden from GitHub Actions cloud IPs."
     },
     "isro": {
       "enabled": true,
       "name": "ISRO / DOS",
       "press_url": "https://www.isro.gov.in/Press.html",
       "attribution": "ISRO / Department of Space"
+    },
+    "tdb": {
+      "enabled": true,
+      "name": "TDB / DST (Govt of India)",
+      "press_url": "https://tdb.gov.in/press-release/",
+      "attribution": "Technology Development Board / Department of Science & Technology, Government of India"
     },
     "rbi": {
       "enabled": false,

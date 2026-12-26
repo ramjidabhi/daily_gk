@@ -26,7 +26,13 @@ data class QuestionEntity(
     val sourceName: String? = null,
     val sourceUrl: String? = null,
     val sourceQuote: String? = null,
-    val isSample: Boolean = false
+    val isSample: Boolean = false,
+    val questionTextEn: String? = null,
+    val optionAEn: String? = null,
+    val optionBEn: String? = null,
+    val optionCEn: String? = null,
+    val optionDEn: String? = null,
+    val explanationEn: String? = null
 )
 
 @Entity(

@@ -9,6 +9,8 @@ import com.gujaratexam.quiz.data.sample.SampleQuestionBank
 import com.gujaratexam.quiz.data.sync.RemoteFeedSync
 import com.gujaratexam.quiz.domain.logic.CurrentAffairsSelector
 import com.gujaratexam.quiz.domain.logic.DailySetBuilder
+import com.gujaratexam.quiz.domain.logic.HomeTopicBucket
+import com.gujaratexam.quiz.domain.logic.HomeTopicBuilder
 import com.gujaratexam.quiz.domain.logic.SpacedRepetition
 import com.gujaratexam.quiz.domain.logic.StreakCalculator
 import com.gujaratexam.quiz.domain.mathgen.MathReasoningEngine
@@ -34,12 +36,12 @@ class QuizRepository(private val db: QuizDatabase) {
     private val attemptDao = db.attemptDao()
     private val stateDao = db.questionStateDao()
 
-    suspend fun ensureTodaySeeded(today: LocalDate = LocalDate.now()) {
+    suspend fun ensureTodaySeeded(today: LocalDate = LocalDate.now(), isEnglish: Boolean = false) {
         val dateStr = today.toString()
         val existingSet1 = dailySetDao.getSet(dateStr, 1)
         if (existingSet1 != null) return
 
-        val mathQuestions = MathReasoningEngine.generateForDate(today)
+        val mathQuestions = MathReasoningEngine.generateForDate(today, isEnglish = isEnglish)
         val fallback = SampleQuestionBank.buildGkAndCaSamples(dateStr)
 
         val storedGk = questionDao.getBySubject(Subject.GK.name).map { it.toDomain(null) }
@@ -73,31 +75,56 @@ class QuizRepository(private val db: QuizDatabase) {
     }
 
     /**
-     * Fetches the latest verified GK & Current Affairs JSON from GitHub Pages.
-     * Saves them into Room and refreshes any of TODAY's UNSTARTED daily sets
-     * so students immediately see fresh live questions instead of offline samples.
+     * Download-once sync:
+     * Fetches the tiny `index.json`, downloads ONLY new/updated day JSON files
+     * not already stored in Room, saves them permanently offline, and refreshes
+     * today's unstarted daily sets.
      */
-    suspend fun syncLatestFromRemote(today: LocalDate = LocalDate.now()): Pair<String?, Int> {
-        val result = RemoteFeedSync.fetchLatest()
-        if (!result.synced) return null to -1
-        if (result.fetchedQuestions.isNotEmpty()) {
+    suspend fun syncLatestFromRemote(
+        today: LocalDate = LocalDate.now(),
+        alreadySyncedDates: Set<String> = emptySet(),
+        localLastUpdatedIst: String? = null,
+        isEnglish: Boolean = false
+    ): com.gujaratexam.quiz.data.sync.SyncResult {
+        val result = RemoteFeedSync.fetchLatest(
+            alreadySyncedDates = alreadySyncedDates,
+            localLastUpdatedIst = localLastUpdatedIst
+        )
+        if (result.synced && result.fetchedQuestions.isNotEmpty()) {
             questionDao.upsertAll(result.fetchedQuestions.map { it.toEntity() })
-            rebuildUnstartedDailySets(today)
+            rebuildUnstartedDailySets(today, isEnglish = isEnglish)
         }
-        return result.lastUpdatedIst to result.fetchedQuestions.size
+        return result
     }
 
-    suspend fun rebuildUnstartedDailySets(today: LocalDate = LocalDate.now()) {
+    suspend fun getRecentDaysQuestions(days: Int = 7, today: LocalDate = LocalDate.now()): List<Question> {
+        val cutoff = today.minusDays(days.toLong()).toString()
+        val recent = questionDao.getAll().filter { it.questionDate >= cutoff }
+        return attachStates(recent)
+    }
+
+    suspend fun getYesterdayQuestions(today: LocalDate = LocalDate.now()): List<Question> {
+        val yesterday = today.minusDays(1).toString()
+        return attachStates(questionDao.getByDate(yesterday))
+    }
+
+    suspend fun rebuildUnstartedDailySets(
+        today: LocalDate = LocalDate.now(),
+        isEnglish: Boolean = false,
+        forceMathLanguageRefresh: Boolean = false
+    ) {
         val dateStr = today.toString()
         val existingSets = (1..DailySetBuilder.SET_COUNT).mapNotNull { dailySetDao.getSet(dateStr, it) }
         if (existingSets.isEmpty()) {
-            ensureTodaySeeded(today)
+            ensureTodaySeeded(today, isEnglish = isEnglish)
             return
         }
-        // Only rebuild if NO set has been completed yet so student history stays untouched
-        if (existingSets.any { it.completedAtMillis != null }) return
+        val anyCompleted = existingSets.any { it.completedAtMillis != null }
+        if (anyCompleted && !forceMathLanguageRefresh) return
 
-        val mathQuestions = MathReasoningEngine.generateForDate(today)
+        val mathQuestions = MathReasoningEngine.generateForDate(today, isEnglish = isEnglish)
+        questionDao.upsertAll(mathQuestions.map { it.toEntity() })
+        if (anyCompleted) return
         val fallback = SampleQuestionBank.buildGkAndCaSamples(dateStr)
         val storedGk = questionDao.getBySubject(Subject.GK.name).map { it.toDomain(null) }
         val storedCa = questionDao.getBySubject(Subject.CURRENT_AFFAIRS.name).map { it.toDomain(null) }
@@ -116,7 +143,8 @@ class QuizRepository(private val db: QuizDatabase) {
         )
 
         val allToday = mathQuestions + chosenGk + chosenCa
-        questionDao.insertAllIgnore(allToday.map { it.toEntity() })
+        questionDao.upsertAll(mathQuestions.map { it.toEntity() })
+        questionDao.insertAllIgnore((chosenGk + chosenCa).map { it.toEntity() })
         val sets = DailySetBuilder.buildSets(allToday)
         val entities = sets.mapIndexed { index, list ->
             DailySetEntity(
@@ -128,10 +156,36 @@ class QuizRepository(private val db: QuizDatabase) {
         entities.forEach { dailySetDao.upsert(it) }
     }
 
-    suspend fun getMathTopicQuestions(topic: MathTopic, today: LocalDate = LocalDate.now(), count: Int = 15): List<Question> {
-        val generated = MathReasoningEngine.generateByTopic(topic, today, count)
-        questionDao.insertAllIgnore(generated.map { it.toEntity() })
+    suspend fun getMathTopicQuestions(
+        topic: MathTopic,
+        today: LocalDate = LocalDate.now(),
+        count: Int = 15,
+        isEnglish: Boolean = false
+    ): List<Question> {
+        val generated = MathReasoningEngine.generateByTopic(topic, today, count, isEnglish = isEnglish)
+        questionDao.upsertAll(generated.map { it.toEntity() })
         return attachStates(generated.map { it.toEntity() })
+    }
+
+    suspend fun getHomeTopicBuckets(today: LocalDate = LocalDate.now()): List<HomeTopicBucket> {
+        val dateStr = today.toString()
+        val ids = (1..DailySetBuilder.SET_COUNT)
+            .mapNotNull { dailySetDao.getSet(dateStr, it) }
+            .flatMap { it.questionIdsCsv.split(",") }
+            .filter { it.isNotBlank() }
+            .distinct()
+        val questions = loadOrderedQuestions(ids)
+        return HomeTopicBuilder.buildBuckets(questions)
+    }
+
+    suspend fun getAllDailyQuestions(today: LocalDate = LocalDate.now()): List<Question> {
+        val dateStr = today.toString()
+        val ids = (1..DailySetBuilder.SET_COUNT)
+            .mapNotNull { dailySetDao.getSet(dateStr, it) }
+            .flatMap { it.questionIdsCsv.split(",") }
+            .filter { it.isNotBlank() }
+            .distinct()
+        return loadOrderedQuestions(ids)
     }
 
     suspend fun getQuestionsByOrderedIds(ids: List<String>): List<Question> = loadOrderedQuestions(ids)
@@ -224,8 +278,9 @@ class QuizRepository(private val db: QuizDatabase) {
         return attachStates(questionDao.getByDate(date))
     }
 
-    suspend fun getQuestionsBySubject(subject: Subject): List<Question> {
-        return attachStates(questionDao.getBySubject(subject.name))
+    suspend fun getQuestionsBySubject(subject: Subject, limit: Int = 50): List<Question> {
+        val rows = questionDao.getBySubject(subject.name).shuffled().take(limit)
+        return attachStates(rows)
     }
 
     suspend fun recordAnswer(
@@ -323,24 +378,40 @@ class QuizRepository(private val db: QuizDatabase) {
         sourceName = sourceName,
         sourceUrl = sourceUrl,
         sourceQuote = sourceQuote,
-        isSample = isSample
+        isSample = isSample,
+        questionTextEn = questionTextEn,
+        optionAEn = optionsEn?.getOrNull(0),
+        optionBEn = optionsEn?.getOrNull(1),
+        optionCEn = optionsEn?.getOrNull(2),
+        optionDEn = optionsEn?.getOrNull(3),
+        explanationEn = explanationEn
     )
 
-    private fun QuestionEntity.toDomain(state: QuestionStateEntity?): Question = Question(
-        id = id,
-        subject = runCatching { Subject.valueOf(subject) }.getOrDefault(Subject.GK),
-        difficulty = runCatching { Difficulty.valueOf(difficulty) }.getOrDefault(Difficulty.EASY),
-        questionText = questionText,
-        options = listOf(optionA, optionB, optionC, optionD),
-        correctIndex = correctIndex,
-        explanation = explanation,
-        questionDate = questionDate,
-        sourceName = sourceName,
-        sourceUrl = sourceUrl,
-        sourceQuote = sourceQuote,
-        isSample = isSample,
-        isBookmarked = state?.isBookmarked ?: false,
-        reviewStage = state?.reviewStage ?: 0,
-        nextReviewDate = state?.nextReviewDate
-    )
+    private fun QuestionEntity.toDomain(state: QuestionStateEntity?): Question {
+        val enOpts = if (optionAEn != null && optionBEn != null && optionCEn != null && optionDEn != null) {
+            listOf(optionAEn, optionBEn, optionCEn, optionDEn)
+        } else {
+            null
+        }
+        return Question(
+            id = id,
+            subject = runCatching { Subject.valueOf(subject) }.getOrDefault(Subject.GK),
+            difficulty = runCatching { Difficulty.valueOf(difficulty) }.getOrDefault(Difficulty.EASY),
+            questionText = questionText,
+            options = listOf(optionA, optionB, optionC, optionD),
+            correctIndex = correctIndex,
+            explanation = explanation,
+            questionDate = questionDate,
+            sourceName = sourceName,
+            sourceUrl = sourceUrl,
+            sourceQuote = sourceQuote,
+            isSample = isSample,
+            isBookmarked = state?.isBookmarked ?: false,
+            reviewStage = state?.reviewStage ?: 0,
+            nextReviewDate = state?.nextReviewDate,
+            questionTextEn = questionTextEn,
+            optionsEn = enOpts,
+            explanationEn = explanationEn
+        )
+    }
 }

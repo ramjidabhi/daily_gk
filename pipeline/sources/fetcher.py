@@ -5,10 +5,12 @@ from __future__ import annotations
 from .base import SourceArticle
 from .isro import fetch_isro
 from .pib import fetch_pib
+from .tdb import fetch_tdb
 
 FETCHERS = {
     "pib": fetch_pib,
     "isro": fetch_isro,
+    "tdb": fetch_tdb,
 }
 
 
@@ -17,9 +19,10 @@ def fetch_all_enabled(config: dict) -> tuple[list[SourceArticle], list[str]]:
     Returns (articles, errors).
     Disabled sources (such as RBI and Gujarat Info until approved) are strictly skipped.
     All India Radio is never implemented or allowed.
+    If one source fails (e.g. PIB returns 403 on GitHub runners), others still run cleanly.
     """
     sources_cfg = config.get("sources", {})
-    max_items = int(config.get("max_articles_per_source", 12))
+    max_items = int(config.get("max_articles_per_source", 15))
 
     all_articles: list[SourceArticle] = []
     errors: list[str] = []

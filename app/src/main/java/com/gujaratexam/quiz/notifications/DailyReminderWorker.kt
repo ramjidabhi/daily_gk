@@ -18,6 +18,7 @@ import com.gujaratexam.quiz.R
 import com.gujaratexam.quiz.data.db.QuizDatabase
 import com.gujaratexam.quiz.data.prefs.UserPreferences
 import com.gujaratexam.quiz.data.repository.QuizRepository
+import com.gujaratexam.quiz.ui.LocaleContextWrapper
 
 class DailyReminderWorker(
     appContext: Context,
@@ -31,23 +32,48 @@ class DailyReminderWorker(
             return Result.success()
         }
 
-        val repo = QuizRepository(QuizDatabase.getInstance(applicationContext))
-        val todayDone = repo.isTodayAnySetCompleted()
-        if (!todayDone) {
-            showNotification()
+        val slot = inputData.getInt(ReminderScheduler.KEY_SLOT, ReminderScheduler.SLOT_AFTERNOON)
+        val slotEnabled = when (slot) {
+            ReminderScheduler.SLOT_MORNING -> settings.morningReminderEnabled
+            ReminderScheduler.SLOT_NIGHT -> settings.nightReminderEnabled
+            else -> settings.afternoonReminderEnabled
+        }
+        val hour = when (slot) {
+            ReminderScheduler.SLOT_MORNING -> settings.morningHour
+            ReminderScheduler.SLOT_NIGHT -> settings.nightHour
+            else -> settings.reminderHour
+        }
+        val minute = when (slot) {
+            ReminderScheduler.SLOT_MORNING -> settings.morningMinute
+            ReminderScheduler.SLOT_NIGHT -> settings.nightMinute
+            else -> settings.reminderMinute
+        }
+        if (!slotEnabled) return Result.success()
+
+        val (titleRes, bodyRes) = when (slot) {
+            ReminderScheduler.SLOT_MORNING -> R.string.notif_morning_title to R.string.notif_morning_body
+            ReminderScheduler.SLOT_NIGHT -> R.string.notif_night_title to R.string.notif_night_body
+            else -> R.string.notif_title to R.string.notif_body
         }
 
-        // Schedule the next day's reminder at the exact chosen hour:minute
-        ReminderScheduler.schedule(
-            applicationContext,
-            settings.reminderHour,
-            settings.reminderMinute
-        )
+        val repo = QuizRepository(QuizDatabase.getInstance(applicationContext))
+        val shouldNotify = if (slot == ReminderScheduler.SLOT_AFTERNOON) {
+            !repo.isTodayAnySetCompleted()
+        } else {
+            true
+        }
+
+        if (shouldNotify) {
+            showNotification(slot, titleRes, bodyRes, settings.appLanguage.tag)
+        }
+
+        ReminderScheduler.scheduleSlot(applicationContext, slot, hour, minute)
         return Result.success()
     }
 
-    private fun showNotification() {
-        createChannel()
+    private fun showNotification(slot: Int, titleRes: Int, bodyRes: Int, languageTag: String) {
+        val localizedCtx = LocaleContextWrapper(applicationContext, languageTag)
+        createChannel(localizedCtx)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
@@ -62,37 +88,37 @@ class DailyReminderWorker(
         }
         val pendingIntent = PendingIntent.getActivity(
             applicationContext,
-            0,
+            slot,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_quiz)
-            .setContentTitle(applicationContext.getString(R.string.notif_title))
-            .setContentText(applicationContext.getString(R.string.notif_body))
+            .setContentTitle(localizedCtx.getString(titleRes))
+            .setContentText(localizedCtx.getString(bodyRes))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(applicationContext).notify(NOTIFICATION_ID, notification)
+        NotificationManagerCompat.from(applicationContext).notify(NOTIFICATION_BASE_ID + slot, notification)
     }
 
-    private fun createChannel() {
+    private fun createChannel(localizedCtx: Context) {
         val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channel = NotificationChannel(
             CHANNEL_ID,
-            applicationContext.getString(R.string.notif_channel_name),
+            localizedCtx.getString(R.string.notif_channel_name),
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = applicationContext.getString(R.string.notif_channel_desc)
+            description = localizedCtx.getString(R.string.notif_channel_desc)
         }
         manager.createNotificationChannel(channel)
     }
 
     companion object {
         const val CHANNEL_ID = "daily_study_reminder"
-        const val NOTIFICATION_ID = 1001
+        const val NOTIFICATION_BASE_ID = 1000
     }
 }

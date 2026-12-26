@@ -2,203 +2,183 @@ package com.gujaratexam.quiz.ui.screens.revision
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Newspaper
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gujaratexam.quiz.R
-import com.gujaratexam.quiz.domain.model.MathTopic
 import com.gujaratexam.quiz.domain.model.RevisionOverview
 import com.gujaratexam.quiz.domain.model.Subject
+import com.gujaratexam.quiz.ui.components.RevisionActionCard
+import com.gujaratexam.quiz.ui.components.SectionHeader
+import com.gujaratexam.quiz.ui.theme.BrandBlue
+import com.gujaratexam.quiz.ui.theme.BrandBlueLight
+import java.time.LocalDate
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RevisionScreen(
     overview: RevisionOverview,
     onOpenDueReview: () -> Unit,
     onOpenWrong: () -> Unit,
     onOpenBookmarks: () -> Unit,
-    onStartQuick: (Int) -> Unit,
-    onStartMathTopic: (MathTopic) -> Unit,
-    onOpenSubject: (Subject) -> Unit,
+    onOpenYesterday: () -> Unit,
+    onOpenLastSevenDays: () -> Unit,
     onOpenDate: (String) -> Unit,
+    onOpenSubject: (Subject) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.revision_title),
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-
-        RevisionActionCard(
-            title = stringResource(R.string.rev_due_title),
-            subtitle = stringResource(R.string.rev_due_subtitle, overview.dueReviewCount),
-            onClick = onOpenDueReview
-        )
-
-        RevisionActionCard(
-            title = stringResource(R.string.rev_wrong_title),
-            subtitle = stringResource(R.string.rev_wrong_subtitle, overview.wrongCount),
-            onClick = onOpenWrong
-        )
-
-        RevisionActionCard(
-            title = stringResource(R.string.rev_bookmarks_title),
-            subtitle = stringResource(R.string.rev_bookmarks_subtitle, overview.bookmarkCount),
-            onClick = onOpenBookmarks
-        )
-
-        Text(
-            text = stringResource(R.string.rev_quick_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 6.dp)
-        )
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Button(onClick = { onStartQuick(10) }) {
-                Text(stringResource(R.string.rev_quick_10))
-            }
-            Button(onClick = { onStartQuick(25) }) {
-                Text(stringResource(R.string.rev_quick_25))
-            }
-            Button(onClick = { onStartQuick(50) }) {
-                Text(stringResource(R.string.rev_quick_50))
-            }
-        }
-
-        // Topic-wise Maths practice for beginners
-        Text(
-            text = stringResource(R.string.rev_math_topics_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 6.dp)
-        )
-        val topicCount = stringResource(R.string.topic_count_note)
-        RevisionActionCard(stringResource(R.string.topic_arithmetic), topicCount) {
-            onStartMathTopic(MathTopic.ARITHMETIC)
-        }
-        RevisionActionCard(stringResource(R.string.topic_percent_interest), topicCount) {
-            onStartMathTopic(MathTopic.PERCENTAGE_INTEREST)
-        }
-        RevisionActionCard(stringResource(R.string.topic_avg_ratio_work), topicCount) {
-            onStartMathTopic(MathTopic.AVERAGE_RATIO_WORK)
-        }
-        RevisionActionCard(stringResource(R.string.topic_mensuration), topicCount) {
-            onStartMathTopic(MathTopic.MENSURATION)
-        }
-        RevisionActionCard(stringResource(R.string.topic_reasoning), topicCount) {
-            onStartMathTopic(MathTopic.REASONING)
-        }
-
-        Text(
-            text = stringResource(R.string.rev_by_subject_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 6.dp)
-        )
-        RevisionActionCard(
-            title = stringResource(R.string.subject_math),
-            subtitle = stringResource(R.string.rev_question_count, overview.mathCount),
-            onClick = { onOpenSubject(Subject.MATH_REASONING) }
-        )
-        RevisionActionCard(
-            title = stringResource(R.string.subject_gk),
-            subtitle = stringResource(R.string.rev_question_count, overview.gkCount),
-            onClick = { onOpenSubject(Subject.GK) }
-        )
-        RevisionActionCard(
-            title = stringResource(R.string.subject_ca),
-            subtitle = stringResource(R.string.rev_question_count, overview.caCount),
-            onClick = { onOpenSubject(Subject.CURRENT_AFFAIRS) }
-        )
-
-        Text(
-            text = stringResource(R.string.rev_by_date_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 6.dp)
-        )
-        if (overview.availableDates.isEmpty()) {
-            Text(
-                text = stringResource(R.string.rev_no_dates),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = BrandBlue,
+                    titleContentColor = Color.White
+                ),
+                title = {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.revision_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = stringResource(R.string.revision_subtitle),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White.copy(alpha = 0.85f)
+                        )
+                    }
+                }
             )
-        } else {
-            overview.availableDates.forEach { row ->
-                RevisionActionCard(
-                    title = row.date,
-                    subtitle = stringResource(R.string.rev_question_count, row.count),
-                    onClick = { onOpenDate(row.date) }
-                )
-            }
         }
-    }
-}
-
-@Composable
-private fun RevisionActionCard(
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
+    ) { padding ->
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
+            RevisionActionCard(
+                title = stringResource(R.string.rev_due_title),
+                subtitle = stringResource(R.string.rev_due_subtitle, overview.dueReviewCount),
+                enabled = overview.dueReviewCount > 0,
+                icon = Icons.Default.NotificationsActive,
+                onClick = onOpenDueReview
+            )
+
+            RevisionActionCard(
+                title = stringResource(R.string.rev_wrong_title),
+                subtitle = stringResource(R.string.rev_wrong_subtitle, overview.wrongCount),
+                enabled = overview.wrongCount > 0,
+                icon = Icons.Default.ErrorOutline,
+                onClick = onOpenWrong
+            )
+
+            RevisionActionCard(
+                title = stringResource(R.string.rev_bookmarks_title),
+                subtitle = stringResource(R.string.rev_bookmarks_subtitle, overview.bookmarkCount),
+                enabled = overview.bookmarkCount > 0,
+                icon = Icons.Default.Bookmark,
+                onClick = onOpenBookmarks
+            )
+
+            val yesterdayStr = LocalDate.now().minusDays(1).toString()
+            val hasYesterday = overview.availableDates.any { it.date == yesterdayStr && it.count > 0 }
+            val hasAnyDates = overview.availableDates.isNotEmpty()
+
+            SectionHeader(
+                icon = Icons.Default.History,
+                title = stringResource(R.string.rev_previous_title),
+                iconTint = BrandBlueLight
+            )
+            RevisionActionCard(
+                title = stringResource(R.string.rev_yesterday),
+                subtitle = stringResource(if (hasYesterday) R.string.rev_yesterday_desc else R.string.rev_yesterday_empty),
+                enabled = hasYesterday,
+                icon = Icons.Default.CalendarToday,
+                onClick = onOpenYesterday
+            )
+            RevisionActionCard(
+                title = stringResource(R.string.rev_last_7_days),
+                subtitle = stringResource(R.string.rev_last_7_days_desc),
+                enabled = hasAnyDates,
+                icon = Icons.Default.History,
+                onClick = onOpenLastSevenDays
+            )
+
+            SectionHeader(
+                icon = Icons.AutoMirrored.Filled.MenuBook,
+                title = stringResource(R.string.rev_by_subject_quick),
+                iconTint = BrandBlueLight
+            )
+            RevisionActionCard(
+                title = stringResource(R.string.subject_math),
+                subtitle = stringResource(R.string.rev_question_count, overview.mathCount),
+                enabled = overview.mathCount > 0,
+                icon = Icons.Default.Calculate,
+                onClick = { onOpenSubject(Subject.MATH_REASONING) }
+            )
+            RevisionActionCard(
+                title = stringResource(R.string.subject_gk),
+                subtitle = stringResource(R.string.rev_question_count, overview.gkCount),
+                enabled = overview.gkCount > 0,
+                icon = Icons.Default.Public,
+                onClick = { onOpenSubject(Subject.GK) }
+            )
+            RevisionActionCard(
+                title = stringResource(R.string.subject_ca),
+                subtitle = stringResource(R.string.rev_question_count, overview.caCount),
+                enabled = overview.caCount > 0,
+                icon = Icons.Default.Newspaper,
+                onClick = { onOpenSubject(Subject.CURRENT_AFFAIRS) }
+            )
+
+            SectionHeader(
+                icon = Icons.Default.CalendarToday,
+                title = stringResource(R.string.rev_by_date_title),
+                iconTint = BrandBlueLight
+            )
+            if (overview.availableDates.isEmpty()) {
                 Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
+                    text = stringResource(R.string.rev_no_dates),
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            } else {
+                overview.availableDates.forEach { row ->
+                    RevisionActionCard(
+                        title = row.date,
+                        subtitle = stringResource(R.string.rev_question_count, row.count),
+                        icon = Icons.Default.CalendarToday,
+                        onClick = { onOpenDate(row.date) }
+                    )
+                }
             }
-            Text(
-                text = stringResource(R.string.start),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 8.dp)
-            )
         }
     }
 }

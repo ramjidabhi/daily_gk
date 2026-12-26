@@ -86,7 +86,7 @@ interface QuestionStateDao {
     @Query("SELECT * FROM question_state WHERE isBookmarked = 1")
     suspend fun getBookmarked(): List<QuestionStateEntity>
 
-    @Query("SELECT * FROM question_state WHERE wrongCount > 0 OR reviewStage IN (1, 2, 3)")
+    @Query("SELECT * FROM question_state WHERE lastAnsweredCorrect = 0")
     suspend fun getWrongHistory(): List<QuestionStateEntity>
 
     @Query("SELECT * FROM question_state WHERE nextReviewDate IS NOT NULL AND nextReviewDate <= :today ORDER BY nextReviewDate ASC")
@@ -95,7 +95,7 @@ interface QuestionStateDao {
     @Query("SELECT COUNT(*) FROM question_state WHERE isBookmarked = 1")
     fun observeBookmarkCount(): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM question_state WHERE wrongCount > 0 OR reviewStage IN (1, 2, 3)")
+    @Query("SELECT COUNT(*) FROM question_state WHERE lastAnsweredCorrect = 0")
     fun observeWrongCount(): Flow<Int>
 
     @Query("SELECT COUNT(*) FROM question_state WHERE nextReviewDate IS NOT NULL AND nextReviewDate <= :today")

@@ -6,7 +6,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.gujaratexam.quiz.data.prefs.UserPreferences
 import com.gujaratexam.quiz.data.repository.QuizRepository
+import com.gujaratexam.quiz.domain.logic.HomeTopicBucket
 import com.gujaratexam.quiz.domain.logic.QuizScorer
+import com.gujaratexam.quiz.domain.model.AppLanguage
 import com.gujaratexam.quiz.domain.model.DailySetSummary
 import com.gujaratexam.quiz.domain.model.MathTopic
 import com.gujaratexam.quiz.domain.model.Question
@@ -69,6 +71,9 @@ class AppViewModel(
     private val activeDate = MutableStateFlow(LocalDate.now())
     private val today: LocalDate get() = LocalDate.now()
 
+    private val _settingsLoaded = MutableStateFlow(false)
+    val settingsLoaded: StateFlow<Boolean> = _settingsLoaded.asStateFlow()
+
     val settings: StateFlow<UserSettings> = preferences.settings.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -105,6 +110,17 @@ class AppViewModel(
         initialValue = RevisionOverview(0, 0, 0, 0, 0, 0, emptyList())
     )
 
+    val completedHomeTopics: StateFlow<Map<String, String>> = activeDate.flatMapLatest { d ->
+        preferences.observeCompletedTopicsForDate(d.toString())
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = emptyMap()
+    )
+
+    private val _homeTopics = MutableStateFlow<List<HomeTopicBucket>>(emptyList())
+    val homeTopics: StateFlow<List<HomeTopicBucket>> = _homeTopics.asStateFlow()
+
     private val _syncState = MutableStateFlow(SyncUiState())
     val syncState: StateFlow<SyncUiState> = _syncState.asStateFlow()
 
@@ -113,9 +129,16 @@ class AppViewModel(
 
     private var timerJob: Job? = null
 
+    private suspend fun reloadHomeTopics() {
+        _homeTopics.value = repository.getHomeTopicBuckets(activeDate.value)
+    }
+
     init {
         viewModelScope.launch {
-            repository.ensureTodaySeeded(today)
+            val snap = preferences.getSettingsSnapshot() // wait for first real DataStore emission
+            _settingsLoaded.value = true
+            repository.ensureTodaySeeded(today, isEnglish = snap.appLanguage == AppLanguage.ENGLISH)
+            reloadHomeTopics()
             refreshRemoteFeed()
         }
     }
@@ -129,7 +152,8 @@ class AppViewModel(
         if (now != activeDate.value) {
             activeDate.value = now
             viewModelScope.launch {
-                repository.ensureTodaySeeded(now)
+                repository.ensureTodaySeeded(now, isEnglish = settings.value.appLanguage == AppLanguage.ENGLISH)
+                reloadHomeTopics()
             }
         }
     }
@@ -140,12 +164,26 @@ class AppViewModel(
 
         _syncState.value = SyncUiState(status = SyncStatus.LOADING)
         viewModelScope.launch {
-            val (updated, count) = repository.syncLatestFromRemote(activeDate.value)
-            if (count >= 0) {
-                if (!updated.isNullOrBlank()) {
-                    preferences.setLastUpdatedIst(updated)
+            val alreadySynced = preferences.getSyncedDates()
+            val localUpdated = settings.value.lastUpdatedIst
+            val result = repository.syncLatestFromRemote(
+                today = activeDate.value,
+                alreadySyncedDates = alreadySynced,
+                localLastUpdatedIst = localUpdated,
+                isEnglish = settings.value.appLanguage == AppLanguage.ENGLISH
+            )
+            if (result.synced) {
+                if (result.downloadedDates.isNotEmpty()) {
+                    preferences.addSyncedDates(result.downloadedDates)
                 }
-                _syncState.value = SyncUiState(status = SyncStatus.SUCCESS, syncedCount = count)
+                if (!result.lastUpdatedIst.isNullOrBlank()) {
+                    preferences.setLastUpdatedIst(result.lastUpdatedIst)
+                }
+                _syncState.value = SyncUiState(
+                    status = SyncStatus.SUCCESS,
+                    syncedCount = result.fetchedQuestions.size
+                )
+                reloadHomeTopics()
             } else {
                 _syncState.value = SyncUiState(status = SyncStatus.ERROR)
             }
@@ -154,6 +192,28 @@ class AppViewModel(
 
     fun dismissSyncMessage() {
         _syncState.value = SyncUiState(status = SyncStatus.IDLE)
+    }
+
+    fun startHomeTopic(bucket: HomeTopicBucket, title: String, onReady: () -> Unit) {
+        launchQuiz(
+            title = title,
+            type = SessionType.DAILY_SET,
+            sessionDate = activeDate.value.toString(),
+            setNumber = bucket.id.ordinal + 100, // track topic completion & daily streak
+            loader = { repository.getQuestionsByOrderedIds(bucket.questionIds) },
+            onReady = onReady
+        )
+    }
+
+    fun startAllTodayQuestions(title: String, onReady: () -> Unit) {
+        launchQuiz(
+            title = title,
+            type = SessionType.DAILY_SET,
+            sessionDate = activeDate.value.toString(),
+            setNumber = 1,
+            loader = { repository.getAllDailyQuestions(activeDate.value) },
+            onReady = onReady
+        )
     }
 
     fun startDailySet(date: String, setNumber: Int, title: String, onReady: () -> Unit) {
@@ -189,7 +249,14 @@ class AppViewModel(
             type = SessionType.MATH_TOPIC,
             sessionDate = activeDate.value.toString(),
             setNumber = null,
-            loader = { repository.getMathTopicQuestions(topic, activeDate.value, count = 15) },
+            loader = {
+                repository.getMathTopicQuestions(
+                    topic,
+                    activeDate.value,
+                    count = 15,
+                    isEnglish = settings.value.appLanguage == AppLanguage.ENGLISH
+                )
+            },
             onReady = onReady
         )
     }
@@ -234,6 +301,29 @@ class AppViewModel(
             sessionDate = date,
             setNumber = null,
             loader = { repository.getQuestionsByDate(date) },
+            onReady = onReady
+        )
+    }
+
+    fun startYesterdayQuestions(title: String, onReady: () -> Unit) {
+        val yesterday = activeDate.value.minusDays(1).toString()
+        launchQuiz(
+            title = title,
+            type = SessionType.BY_DATE,
+            sessionDate = yesterday,
+            setNumber = null,
+            loader = { repository.getYesterdayQuestions(activeDate.value) },
+            onReady = onReady
+        )
+    }
+
+    fun startLastSevenDaysQuestions(title: String, onReady: () -> Unit) {
+        launchQuiz(
+            title = title,
+            type = SessionType.BY_DATE,
+            sessionDate = activeDate.value.toString(),
+            setNumber = null,
+            loader = { repository.getRecentDaysQuestions(days = 7, today = activeDate.value) },
             onReady = onReady
         )
     }
@@ -337,8 +427,21 @@ class AppViewModel(
     fun selectOption(optionIndex: Int) {
         val state = _quizState.value
         val question = state.currentQuestion ?: return
-        // In mock mode, allow changing answer before finishing; in practice mode lock after 1 tap
-        if (!state.mockMode && state.isAnswered) return
+        // In mock mode OR when currently marked Option E (not attempted), allow picking an option
+        val currentSel = state.selectedOption
+        if (!state.mockMode && currentSel != null && currentSel != OPTION_NOT_ATTEMPTED) return
+
+        // Option E (index == -1 / OPTION_NOT_ATTEMPTED): explicitly skipped -> 0 negative mark
+        if (optionIndex == OPTION_NOT_ATTEMPTED) {
+            _quizState.update {
+                it.copy(
+                    selectedOptions = it.selectedOptions + (it.currentIndex to OPTION_NOT_ATTEMPTED),
+                    answersCorrect = it.answersCorrect - it.currentIndex
+                )
+            }
+            persistCurrentProgress()
+            return
+        }
 
         val isCorrect = optionIndex == question.correctIndex
         _quizState.update {
@@ -360,6 +463,13 @@ class AppViewModel(
                 )
             }
         }
+    }
+
+    fun jumpToQuestion(targetIndex: Int) {
+        val state = _quizState.value
+        if (targetIndex !in state.questions.indices) return
+        _quizState.update { it.copy(currentIndex = targetIndex) }
+        persistCurrentProgress()
     }
 
     fun previousQuestion() {
@@ -409,6 +519,19 @@ class AppViewModel(
         viewModelScope.launch { preferences.saveQuizProgress(progress) }
     }
 
+    private suspend fun syncHomeTopicScoresFromRun(state: QuizSessionState) {
+        val indexById = state.questions.mapIndexed { idx, q -> q.id to idx }.toMap()
+        val buckets = com.gujaratexam.quiz.domain.logic.HomeTopicBuilder.buildBuckets(state.questions)
+        buckets.forEach { bucket ->
+            val indices = bucket.questionIds.mapNotNull { indexById[it] }
+            val attempted = indices.count { it in state.answersCorrect }
+            if (attempted > 0) {
+                val correct = indices.count { state.answersCorrect[it] == true }
+                preferences.markHomeTopicCompleted(state.sessionDate, bucket.id.name, correct, bucket.count)
+            }
+        }
+    }
+
     fun nextOrFinish(onFinish: () -> Unit) {
         val state = _quizState.value
         if (state.questions.isEmpty()) return
@@ -424,9 +547,10 @@ class AppViewModel(
         val score = QuizScorer.score(state.questions.size, state.answersCorrect, negMark)
 
         viewModelScope.launch {
-            // In mock mode, record all answers in Room when submitting the test
+            // In mock mode, record all attempted answers (skip Option E == -1)
             if (state.mockMode) {
                 state.selectedOptions.forEach { (idx, sel) ->
+                    if (sel == OPTION_NOT_ATTEMPTED) return@forEach
                     val q = state.questions.getOrNull(idx) ?: return@forEach
                     repository.recordAnswer(
                         questionId = q.id,
@@ -439,11 +563,23 @@ class AppViewModel(
             }
 
             if (state.sessionType == SessionType.DAILY_SET && state.setNumber != null) {
-                repository.markDailySetCompleted(
-                    date = state.sessionDate,
-                    setNumber = state.setNumber,
-                    score = score.correct
-                )
+                if (state.setNumber >= 100) {
+                    val topicId = com.gujaratexam.quiz.domain.logic.HomeTopicId.entries.getOrNull(state.setNumber - 100)
+                    if (topicId != null) {
+                        preferences.markHomeTopicCompleted(state.sessionDate, topicId.name, score.correct, score.total)
+                    }
+                    // Completing ANY daily topic keeps the student's daily streak alive
+                    repository.markDailySetCompleted(state.sessionDate, setNumber = 1, score = score.correct)
+                } else {
+                    if (state.setNumber == 1 && state.questions.size > 25) {
+                        syncHomeTopicScoresFromRun(state)
+                    }
+                    repository.markDailySetCompleted(
+                        date = state.sessionDate,
+                        setNumber = state.setNumber,
+                        score = score.correct
+                    )
+                }
             }
             preferences.clearQuizProgress()
             val updatedStreak = repository.getStreakSnapshot(activeDate.value)
@@ -456,7 +592,9 @@ class AppViewModel(
                         score = score,
                         updatedStreak = updatedStreak,
                         elapsedSeconds = state.elapsedSeconds,
-                        wasMockMode = state.mockMode
+                        wasMockMode = state.mockMode,
+                        reviewedQuestions = state.questions,
+                        selectedOptions = state.selectedOptions
                     )
                 )
             }
@@ -466,6 +604,18 @@ class AppViewModel(
 
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { preferences.setThemeMode(mode) }
+    }
+
+    fun setAppLanguage(language: AppLanguage) {
+        viewModelScope.launch {
+            preferences.setAppLanguage(language)
+            repository.rebuildUnstartedDailySets(
+                activeDate.value,
+                isEnglish = language == AppLanguage.ENGLISH,
+                forceMathLanguageRefresh = true
+            )
+            reloadHomeTopics()
+        }
     }
 
     fun setLargeText(enabled: Boolean) {
@@ -484,12 +634,77 @@ class AppViewModel(
         viewModelScope.launch { preferences.setTimerEnabled(enabled) }
     }
 
+    fun saveProfile(name: String, mobile: String) {
+        viewModelScope.launch { preferences.saveProfile(name, mobile) }
+    }
+
+    fun finishQuizNow(onFinish: () -> Unit) {
+        val state = _quizState.value
+        if (state.questions.isEmpty()) return
+        stopTimer()
+        val negMark = settings.value.negativeMarking
+        val score = QuizScorer.score(state.questions.size, state.answersCorrect, negMark)
+
+        viewModelScope.launch {
+            if (state.mockMode) {
+                state.selectedOptions.forEach { (idx, sel) ->
+                    if (sel == OPTION_NOT_ATTEMPTED) return@forEach
+                    val q = state.questions.getOrNull(idx) ?: return@forEach
+                    repository.recordAnswer(
+                        questionId = q.id,
+                        selectedIndex = sel,
+                        isCorrect = sel == q.correctIndex,
+                        sessionType = state.sessionType,
+                        today = activeDate.value
+                    )
+                }
+            }
+            if (state.sessionType == SessionType.DAILY_SET && state.setNumber != null) {
+                if (state.setNumber >= 100) {
+                    val topicId = com.gujaratexam.quiz.domain.logic.HomeTopicId.entries.getOrNull(state.setNumber - 100)
+                    if (topicId != null) {
+                        preferences.markHomeTopicCompleted(state.sessionDate, topicId.name, score.correct, score.total)
+                    }
+                    // Completing ANY daily topic keeps the student's daily streak alive
+                    repository.markDailySetCompleted(state.sessionDate, setNumber = 1, score = score.correct)
+                } else {
+                    if (state.setNumber == 1 && state.questions.size > 25) {
+                        syncHomeTopicScoresFromRun(state)
+                    }
+                    repository.markDailySetCompleted(
+                        date = state.sessionDate,
+                        setNumber = state.setNumber,
+                        score = score.correct
+                    )
+                }
+            }
+            preferences.clearQuizProgress()
+            val updatedStreak = repository.getStreakSnapshot(activeDate.value)
+            _quizState.update {
+                it.copy(
+                    lastResult = QuizResultSummary(
+                        sessionType = state.sessionType,
+                        title = state.title,
+                        setNumber = state.setNumber,
+                        score = score,
+                        updatedStreak = updatedStreak,
+                        elapsedSeconds = state.elapsedSeconds,
+                        wasMockMode = state.mockMode,
+                        reviewedQuestions = state.questions,
+                        selectedOptions = state.selectedOptions
+                    )
+                )
+            }
+            onFinish()
+        }
+    }
+
     fun setReminderEnabled(enabled: Boolean) {
         viewModelScope.launch {
             preferences.setReminderEnabled(enabled)
             val current = preferences.getSettingsSnapshot()
             if (enabled) {
-                ReminderScheduler.schedule(appContext, current.reminderHour, current.reminderMinute)
+                syncAllReminderSchedules(current)
             } else {
                 ReminderScheduler.cancel(appContext)
             }
@@ -497,13 +712,52 @@ class AppViewModel(
     }
 
     fun setReminderTime(hour: Int, minute: Int) {
+        setSlotReminderTime(ReminderScheduler.SLOT_AFTERNOON, hour, minute)
+    }
+
+    fun setSlotReminderEnabled(slot: Int, enabled: Boolean) {
         viewModelScope.launch {
-            preferences.setReminderTime(hour, minute)
+            preferences.setSlotReminderEnabled(slot, enabled)
             val current = preferences.getSettingsSnapshot()
-            if (current.reminderEnabled) {
-                ReminderScheduler.schedule(appContext, hour, minute)
+            if (current.reminderEnabled && enabled) {
+                val (h, m) = timeForSlot(current, slot)
+                ReminderScheduler.scheduleSlot(appContext, slot, h, m)
+            } else {
+                ReminderScheduler.cancelSlot(appContext, slot)
             }
         }
+    }
+
+    fun setSlotReminderTime(slot: Int, hour: Int, minute: Int) {
+        viewModelScope.launch {
+            preferences.setSlotReminderTime(slot, hour, minute)
+            val current = preferences.getSettingsSnapshot()
+            val slotEnabled = when (slot) {
+                ReminderScheduler.SLOT_MORNING -> current.morningReminderEnabled
+                ReminderScheduler.SLOT_NIGHT -> current.nightReminderEnabled
+                else -> current.afternoonReminderEnabled
+            }
+            if (current.reminderEnabled && slotEnabled) {
+                ReminderScheduler.scheduleSlot(appContext, slot, hour, minute)
+            }
+        }
+    }
+
+    private fun syncAllReminderSchedules(s: UserSettings) {
+        if (s.morningReminderEnabled) ReminderScheduler.scheduleSlot(appContext, ReminderScheduler.SLOT_MORNING, s.morningHour, s.morningMinute)
+        else ReminderScheduler.cancelSlot(appContext, ReminderScheduler.SLOT_MORNING)
+
+        if (s.afternoonReminderEnabled) ReminderScheduler.scheduleSlot(appContext, ReminderScheduler.SLOT_AFTERNOON, s.reminderHour, s.reminderMinute)
+        else ReminderScheduler.cancelSlot(appContext, ReminderScheduler.SLOT_AFTERNOON)
+
+        if (s.nightReminderEnabled) ReminderScheduler.scheduleSlot(appContext, ReminderScheduler.SLOT_NIGHT, s.nightHour, s.nightMinute)
+        else ReminderScheduler.cancelSlot(appContext, ReminderScheduler.SLOT_NIGHT)
+    }
+
+    private fun timeForSlot(s: UserSettings, slot: Int): Pair<Int, Int> = when (slot) {
+        ReminderScheduler.SLOT_MORNING -> s.morningHour to s.morningMinute
+        ReminderScheduler.SLOT_NIGHT -> s.nightHour to s.nightMinute
+        else -> s.reminderHour to s.reminderMinute
     }
 
     override fun onCleared() {
@@ -512,6 +766,8 @@ class AppViewModel(
     }
 
     companion object {
+        const val OPTION_NOT_ATTEMPTED = -1
+
         fun factory(
             appContext: Context,
             repository: QuizRepository,

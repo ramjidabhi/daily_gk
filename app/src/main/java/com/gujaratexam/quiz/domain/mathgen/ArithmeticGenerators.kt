@@ -83,9 +83,17 @@ internal fun makeQuestion(
     isSample = false
 )
 
+internal fun bi(en: Boolean, guText: String, enText: String): String = if (en) enText else guText
+
 internal object ArithmeticGenerators {
 
-    fun generate(type: MathQuestionType, id: String, date: String, rng: Random): Question {
+    fun generate(
+        type: MathQuestionType,
+        id: String,
+        date: String,
+        rng: Random,
+        en: Boolean = false
+    ): Question {
         return when (type) {
             MathQuestionType.ADDITION_2_DIGIT -> {
                 val a = rng.nextInt(15, 99)
@@ -107,7 +115,7 @@ internal object ArithmeticGenerators {
                     id, date, type,
                     "$a + $b = ?",
                     MathOptionBuilder.fromInts(ans, listOf(ans + 10, ans - 10, ans + 100, ans - 20), rng),
-                    "$a અને $b નો સરવાળો $ans થાય છે."
+                    bi(en, "$a અને $b નો સરવાળો $ans થાય છે.", "The sum of $a and $b is $ans.")
                 )
             }
 
@@ -119,7 +127,7 @@ internal object ArithmeticGenerators {
                     id, date, type,
                     "$a - $b = ?",
                     MathOptionBuilder.fromInts(ans, listOf(ans + 10, ans - 10, ans + 5, ans - 5), rng),
-                    "$a માંથી $b બાદ કરતાં $ans મળે."
+                    bi(en, "$a માંથી $b બાદ કરતાં $ans મળે.", "$a minus $b equals $ans.")
                 )
             }
 
@@ -155,7 +163,11 @@ internal object ArithmeticGenerators {
                     id, date, type,
                     "$dividend ÷ $divisor = ?",
                     MathOptionBuilder.fromInts(quotient, listOf(quotient + 2, quotient - 2, quotient + 4, quotient - 1), rng),
-                    "$dividend ÷ $divisor = $quotient કારણ કે $divisor × $quotient = $dividend."
+                    bi(
+                        en,
+                        "$dividend ÷ $divisor = $quotient કારણ કે $divisor × $quotient = $dividend.",
+                        "$dividend ÷ $divisor = $quotient because $divisor × $quotient = $dividend."
+                    )
                 )
             }
 
@@ -167,9 +179,13 @@ internal object ArithmeticGenerators {
                 val trap = (a + b) * c
                 makeQuestion(
                     id, date, type,
-                    "સાદું રૂપ આપો: $a + $b × $c = ?",
+                    bi(en, "સાદું રૂપ આપો: $a + $b × $c = ?", "Simplify: $a + $b × $c = ?"),
                     MathOptionBuilder.fromInts(ans, listOf(trap, ans + c, ans - b, ans + 10), rng),
-                    "BODMAS મુજબ પહેલા ગુણાકાર: $b × $c = ${b * c}, પછી સરવાળો: $a + ${b * c} = $ans."
+                    bi(
+                        en,
+                        "BODMAS મુજબ પહેલા ગુણાકાર: $b × $c = ${b * c}, પછી સરવાળો: $a + ${b * c} = $ans.",
+                        "By BODMAS, multiply first: $b × $c = ${b * c}, then add: $a + ${b * c} = $ans."
+                    )
                 )
             }
 
@@ -182,9 +198,13 @@ internal object ArithmeticGenerators {
                 val trap = a + b * c - d
                 makeQuestion(
                     id, date, type,
-                    "સાદું રૂપ આપો: ($a + $b) × $c - $d = ?",
+                    bi(en, "સાદું રૂપ આપો: ($a + $b) × $c - $d = ?", "Simplify: ($a + $b) × $c - $d = ?"),
                     MathOptionBuilder.fromInts(ans, listOf(trap, ans + d, ans + c, ans - c), rng),
-                    "પહેલા કૌંસ: ${a + b}, પછી ગુણાકાર: ${(a + b) * c}, પછી બાદબાકી: ${(a + b) * c} - $d = $ans."
+                    bi(
+                        en,
+                        "પહેલા કૌંસ: ${a + b}, પછી ગુણાકાર: ${(a + b) * c}, પછી બાદબાકી: ${(a + b) * c} - $d = $ans.",
+                        "Brackets first: ${a + b}, then multiply: ${(a + b) * c}, then subtract $d = $ans."
+                    )
                 )
             }
 
@@ -193,7 +213,7 @@ internal object ArithmeticGenerators {
                 val ans = n * n
                 makeQuestion(
                     id, date, type,
-                    "$n નો વર્ગ ($n²) કેટલો થાય?",
+                    bi(en, "$n નો વર્ગ ($n²) કેટલો થાય?", "What is the square of $n ($n²)?"),
                     MathOptionBuilder.fromInts(ans, listOf(n * 2, ans + n, ans - n, ans + 10), rng),
                     "$n × $n = $ans."
                 )
@@ -206,7 +226,7 @@ internal object ArithmeticGenerators {
                     id, date, type,
                     "√$sq = ?",
                     MathOptionBuilder.fromInts(root, listOf(root + 2, root - 2, root + 4, root - 1), rng),
-                    "$root × $root = $sq, તેથી √$sq = $root."
+                    bi(en, "$root × $root = $sq, તેથી √$sq = $root.", "$root × $root = $sq, so √$sq = $root.")
                 )
             }
 
@@ -215,7 +235,7 @@ internal object ArithmeticGenerators {
                 val ans = n * n * n
                 makeQuestion(
                     id, date, type,
-                    "$n નો ઘન ($n³) કેટલો થાય?",
+                    bi(en, "$n નો ઘન ($n³) કેટલો થાય?", "What is the cube of $n ($n³)?"),
                     MathOptionBuilder.fromInts(ans, listOf(n * n, ans + n * n, ans - n * n, ans + n), rng),
                     "$n × $n × $n = $ans."
                 )
@@ -228,7 +248,7 @@ internal object ArithmeticGenerators {
                     id, date, type,
                     "∛$cube = ?",
                     MathOptionBuilder.fromInts(root, listOf(root + 1, root - 1, root + 2, root + 3), rng),
-                    "$root × $root × $root = $cube, તેથી ∛$cube = $root."
+                    bi(en, "$root × $root × $root = $cube, તેથી ∛$cube = $root.", "$root × $root × $root = $cube, so ∛$cube = $root.")
                 )
             }
 
@@ -240,9 +260,9 @@ internal object ArithmeticGenerators {
                 val g = MathOptionBuilder.gcd(a, b)
                 makeQuestion(
                     id, date, type,
-                    "$a અને $b નો લ.સા.અ. (LCM) કેટલો થાય?",
+                    bi(en, "$a અને $b નો લ.સા.અ. (LCM) કેટલો થાય?", "What is the LCM of $a and $b?"),
                     MathOptionBuilder.fromInts(ans, listOf(a * b, g, ans + a, ans + b), rng),
-                    "($a × $b) ÷ ગુ.સા.અ.($g) = $ans."
+                    bi(en, "($a × $b) ÷ ગુ.સા.અ.($g) = $ans.", "($a × $b) ÷ HCF($g) = $ans.")
                 )
             }
 
@@ -257,9 +277,13 @@ internal object ArithmeticGenerators {
                 val b = g * m2
                 makeQuestion(
                     id, date, type,
-                    "$a અને $b નો ગુ.સા.અ. (HCF) કેટલો થાય?",
+                    bi(en, "$a અને $b નો ગુ.સા.અ. (HCF) કેટલો થાય?", "What is the HCF of $a and $b?"),
                     MathOptionBuilder.fromInts(g, listOf(g * 2, g + 1, g - 1, m1), rng),
-                    "$a = $g × $m1 અને $b = $g × $m2, તેથી સામાન્ય મોટો અવયવ $g છે."
+                    bi(
+                        en,
+                        "$a = $g × $m1 અને $b = $g × $m2, તેથી સામાન્ય મોટો અવયવ $g છે.",
+                        "$a = $g × $m1 and $b = $g × $m2, so the highest common factor is $g."
+                    )
                 )
             }
 
@@ -270,9 +294,17 @@ internal object ArithmeticGenerators {
                 val dividend = divisor * q + rem
                 makeQuestion(
                     id, date, type,
-                    "$dividend ને $divisor વડે ભાગતાં શેષ કેટલી વધે?",
+                    bi(
+                        en,
+                        "$dividend ને $divisor વડે ભાગતાં શેષ કેટલી વધે?",
+                        "What is the remainder when $dividend is divided by $divisor?"
+                    ),
                     MathOptionBuilder.fromInts(rem, listOf(0, rem + 1, rem - 1, rem + 2), rng),
-                    "$dividend = $divisor × $q + $rem, તેથી શેષ $rem વધે."
+                    bi(
+                        en,
+                        "$dividend = $divisor × $q + $rem, તેથી શેષ $rem વધે.",
+                        "$dividend = $divisor × $q + $rem, so the remainder is $rem."
+                    )
                 )
             }
 
@@ -284,7 +316,7 @@ internal object ArithmeticGenerators {
                 val ans = num * mult
                 makeQuestion(
                     id, date, type,
-                    "$total નો $num/$den ભાગ કેટલો થાય?",
+                    bi(en, "$total નો $num/$den ભાગ કેટલો થાય?", "What is $num/$den of $total?"),
                     MathOptionBuilder.fromInts(ans, listOf(ans + mult, ans - mult, mult, ans + den), rng),
                     "($total ÷ $den) × $num = $mult × $num = $ans."
                 )

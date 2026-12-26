@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -12,7 +14,7 @@ import androidx.room.RoomDatabase
         AttemptEntity::class,
         QuestionStateEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class QuizDatabase : RoomDatabase() {
@@ -24,6 +26,17 @@ abstract class QuizDatabase : RoomDatabase() {
     companion object {
         const val DB_NAME = "quiz_app.db"
 
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE questions ADD COLUMN questionTextEn TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN optionAEn TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN optionBEn TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN optionCEn TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN optionDEn TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN explanationEn TEXT")
+            }
+        }
+
         @Volatile
         private var instance: QuizDatabase? = null
 
@@ -33,7 +46,10 @@ abstract class QuizDatabase : RoomDatabase() {
                     context.applicationContext,
                     QuizDatabase::class.java,
                     DB_NAME
-                ).build().also { instance = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
+                    .also { instance = it }
             }
         }
     }

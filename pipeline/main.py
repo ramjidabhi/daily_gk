@@ -51,6 +51,7 @@ def run_pipeline(
     min_quote_length = int(config.get("min_quote_length", 15))
     target_gk = int(config.get("target_gk", 20))
     target_ca = int(config.get("target_ca", 10))
+    questions_per_article = int(config.get("questions_per_article", 4))
 
     print(f"[RUN] Date (IST): {today_ist} | Model: {model}")
 
@@ -74,7 +75,7 @@ def run_pipeline(
         if start > 0 and delay_seconds > 0:
             time.sleep(delay_seconds)
         try:
-            generated = generate_questions_batch(client, model, batch, questions_per_article=3)
+            generated = generate_questions_batch(client, model, batch, questions_per_article=questions_per_article)
             print(f"[GEN] Batch {start // batch_size + 1}: produced {len(generated)} candidates")
             raw_candidates.extend(generated)
         except Exception as exc:
@@ -131,6 +132,9 @@ def run_pipeline(
             "question": normalize_gujarati_digits(item["question"].strip()),
             "options": [normalize_gujarati_digits(o.strip()) for o in item["options"]],
             "explanation": normalize_gujarati_digits(item["explanation"].strip()),
+            "question_en": str(item.get("question_en") or "").strip(),
+            "options_en": [str(o).strip() for o in (item.get("options_en") or [])] if isinstance(item.get("options_en"), list) else [],
+            "explanation_en": str(item.get("explanation_en") or "").strip(),
         }
         shuffled = shuffle_question_options(normalized, rng=rng)
         formatted.append(
@@ -140,8 +144,11 @@ def run_pipeline(
                 "difficulty": shuffled.get("difficulty", "MEDIUM"),
                 "question": shuffled["question"],
                 "options": shuffled["options"],
+                "question_en": shuffled.get("question_en", ""),
+                "options_en": shuffled.get("options_en", []),
                 "correct_index": int(shuffled["correct_index"]),
                 "explanation": shuffled["explanation"],
+                "explanation_en": shuffled.get("explanation_en", ""),
                 # Use the article's REAL publication date so older news is never stamped as today!
                 "question_date": art.published_date or today_ist,
                 "source_name": art.source_name,

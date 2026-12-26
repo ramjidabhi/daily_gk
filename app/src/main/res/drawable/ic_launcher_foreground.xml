@@ -4,13 +4,24 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Left open book page (White) -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M34,34h40c3.3,0 6,2.7 6,6v28c0,3.3 -2.7,6 -6,6H34c-3.3,0 -6,-2.7 -6,-6V40c0,-3.3 2.7,-6 6,-6z" />
+        android:pathData="M29,42 C29,39.5 31,38 33.5,38 L52,41 L52,70 L33.5,67 C31,66.5 29,64.8 29,62.3 Z" />
+    <!-- Right open book page (White) -->
     <path
-        android:fillColor="#1565C0"
-        android:pathData="M41,47h26v5H41zM41,57h18v5H41z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M79,42 C79,39.5 77,38 74.5,38 L56,41 L56,70 L74.5,67 C77,66.5 79,64.8 79,62.3 Z" />
+    <!-- Book spine & page lines (Deep Navy) -->
     <path
-        android:fillColor="#2E7D32"
-        android:pathData="M62,56l4,4 8,-8 -3,-3 -5,5 -2,-2z" />
+        android:fillColor="#173B73"
+        android:pathData="M35,47 L48,49 L48,51.5 L35,49.5 Z M35,54 L48,56 L48,58.5 L35,56.5 Z M60,49 L73,47 L73,49.5 L60,51.5 Z M60,56 L73,54 L73,56.5 L60,58.5 Z" />
+    <!-- Orange achievement spark / rising progress diamond above book -->
+    <path
+        android:fillColor="#F2A541"
+        android:pathData="M54,23 L57.5,30.5 L65,34 L57.5,37.5 L54,45 L50.5,37.5 L43,34 L50.5,30.5 Z" />
+    <!-- Orange progress arc below book -->
+    <path
+        android:fillColor="#F2A541"
+        android:pathData="M38,74 C48,78.5 60,78.5 70,74 L68.5,77.5 C59.5,81.5 48.5,81.5 39.5,77.5 Z" />
 </vector>

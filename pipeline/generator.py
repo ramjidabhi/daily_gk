@@ -35,8 +35,16 @@ GENERATION_SCHEMA = {
                         "minItems": 4,
                         "maxItems": 4,
                     },
+                    "question_en": {"type": "string"},
+                    "options_en": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "minItems": 4,
+                        "maxItems": 4,
+                    },
                     "correct_index": {"type": "integer"},
                     "explanation": {"type": "string"},
+                    "explanation_en": {"type": "string"},
                     "source_url": {"type": "string"},
                     "source_quote": {"type": "string"},
                 },
@@ -45,8 +53,11 @@ GENERATION_SCHEMA = {
                     "difficulty",
                     "question",
                     "options",
+                    "question_en",
+                    "options_en",
                     "correct_index",
                     "explanation",
+                    "explanation_en",
                     "source_url",
                     "source_quote",
                 ],
@@ -82,20 +93,27 @@ def normalize_gujarati_digits(text: str) -> str:
 
 def shuffle_question_options(item: dict, rng: random.Random | None = None) -> dict:
     """
-    Shuffle the 4 options and update `correct_index` accordingly so Gemini's
-    option-position bias (e.g., always picking B / index 1) cannot leak to students.
+    Shuffle the 4 options using the SAME permutation for both Gujarati (`options`)
+    and English (`options_en` if present), updating `correct_index` accordingly.
     """
     options = list(item["options"])
     correct_idx = int(item["correct_index"])
-    correct_text = options[correct_idx]
 
     r = rng or random.Random()
-    r.shuffle(options)
-    new_idx = options.index(correct_text)
+    perm = list(range(4))
+    r.shuffle(perm)
+
+    new_options = [options[i] for i in perm]
+    new_idx = perm.index(correct_idx)
 
     updated = dict(item)
-    updated["options"] = options
+    updated["options"] = new_options
     updated["correct_index"] = new_idx
+
+    opts_en = item.get("options_en")
+    if isinstance(opts_en, list) and len(opts_en) == 4:
+        updated["options_en"] = [opts_en[i] for i in perm]
+
     return updated
 
 
@@ -180,13 +198,14 @@ def generate_questions_batch(
         f"Generate up to {questions_per_article} factual questions per article below.\n\n"
         "STRICT RULES:\n"
         "1. Write `question`, all 4 `options`, and short `explanation` in clear, natural GUJARATI.\n"
-        "2. Always use standard digits (0-9) instead of Gujarati digits (૦-૯) for numbers, dates, and percentages.\n"
-        "3. All 4 options must be distinct and plausible; vary `correct_index` evenly across 0, 1, 2, 3.\n"
-        "4. `subject` must be `CURRENT_AFFAIRS` for recent events/launches/MoUs/schemes, or `GK` for factual/background science & institution facts.\n"
-        "5. `source_url` must match one of the exact URLs given below.\n"
-        "6. `source_quote` MUST be copied VERBATIM (character-for-character, do NOT translate it!) "
+        "2. Also write `question_en`, `options_en` (in the exact same option order!), and `explanation_en` in clear, simple ENGLISH.\n"
+        "3. Always use standard digits (0-9) instead of Gujarati digits (૦-૯) for numbers, dates, and percentages.\n"
+        "4. All 4 options must be distinct and plausible; vary `correct_index` evenly across 0, 1, 2, 3.\n"
+        "5. `subject` must be `CURRENT_AFFAIRS` for recent events/launches/MoUs/schemes, or `GK` for factual/background science & institution facts.\n"
+        "6. `source_url` must match one of the exact URLs given below.\n"
+        "7. `source_quote` MUST be copied VERBATIM (character-for-character, do NOT translate it!) "
         "from the corresponding article `text` below and must directly prove the correct answer.\n"
-        "7. Only create questions whose facts are explicitly stated in the article text.\n\n"
+        "8. Only create questions whose facts are explicitly stated in the article text.\n\n"
         + "\n---\n".join(docs_block)
     )
 

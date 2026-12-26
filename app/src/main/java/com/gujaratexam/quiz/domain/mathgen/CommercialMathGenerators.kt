@@ -12,7 +12,13 @@ internal object CommercialMathGenerators {
         14 to 14, 18 to 18, 24 to 24, 36 to 12, 60 to 15
     )
 
-    fun generate(type: MathQuestionType, id: String, date: String, rng: Random): Question {
+    fun generate(
+        type: MathQuestionType,
+        id: String,
+        date: String,
+        rng: Random,
+        en: Boolean = false
+    ): Question {
         return when (type) {
             MathQuestionType.PERCENTAGE_OF_NUMBER -> {
                 val pct = listOf(5, 10, 15, 20, 25, 30, 40, 50, 75)[rng.nextInt(9)]
@@ -20,7 +26,7 @@ internal object CommercialMathGenerators {
                 val ans = (base * pct) / 100
                 makeQuestion(
                     id, date, type,
-                    "$base ના $pct% કેટલા થાય?",
+                    bi(en, "$base ના $pct% કેટલા થાય?", "What is $pct% of $base?"),
                     MathOptionBuilder.fromInts(ans, listOf(ans + 20, ans - 20, ans + 50, ans / 2), rng),
                     "($base × $pct) ÷ 100 = $ans."
                 )
@@ -33,9 +39,9 @@ internal object CommercialMathGenerators {
                 val ans = base + inc
                 makeQuestion(
                     id, date, type,
-                    "$base માં $pct% વધારો કરતાં નવી કિંમત કેટલી થાય?",
+                    bi(en, "$base માં $pct% વધારો કરતાં નવી કિંમત કેટલી થાય?", "What is $base after a $pct% increase?"),
                     MathOptionBuilder.fromInts(ans, listOf(inc, base - inc, ans + 50, ans - 50), rng),
-                    "વધારો = $inc, તેથી નવી કિંમત = $base + $inc = $ans."
+                    bi(en, "વધારો = $inc, તેથી નવી કિંમત = $base + $inc = $ans.", "Increase = $inc, so new value = $base + $inc = $ans.")
                 )
             }
 
@@ -46,9 +52,9 @@ internal object CommercialMathGenerators {
                 val ans = base - dec
                 makeQuestion(
                     id, date, type,
-                    "$base માં $pct% ઘટાડો કરતાં નવી કિંમત કેટલી થાય?",
+                    bi(en, "$base માં $pct% ઘટાડો કરતાં નવી કિંમત કેટલી થાય?", "What is $base after a $pct% decrease?"),
                     MathOptionBuilder.fromInts(ans, listOf(dec, base + dec, ans + 40, ans - 40), rng),
-                    "ઘટાડો = $dec, તેથી નવી કિંમત = $base - $dec = $ans."
+                    bi(en, "ઘટાડો = $dec, તેથી નવી કિંમત = $base - $dec = $ans.", "Decrease = $dec, so new value = $base - $dec = $ans.")
                 )
             }
 
@@ -58,7 +64,7 @@ internal object CommercialMathGenerators {
                 val part = (total * pct) / 100
                 makeQuestion(
                     id, date, type,
-                    "$part એ $total ના કેટલા ટકા થાય?",
+                    bi(en, "$part એ $total ના કેટલા ટકા થાય?", "$part is what percent of $total?"),
                     MathOptionBuilder.fromInts(pct, listOf(pct + 5, pct - 5, pct + 10, pct - 10), rng, suffix = "%"),
                     "($part ÷ $total) × 100 = $pct%."
                 )
@@ -71,9 +77,13 @@ internal object CommercialMathGenerators {
                 val si = (p * r * t) / 100
                 makeQuestion(
                     id, date, type,
-                    "₹$p નું $r% લેખે $t વર્ષનું સાદું વ્યાજ કેટલું થાય?",
+                    bi(
+                        en,
+                        "₹$p નું $r% લેખે $t વર્ષનું સાદું વ્યાજ કેટલું થાય?",
+                        "What is the simple interest on ₹$p at $r% per year for $t years?"
+                    ),
                     MathOptionBuilder.fromInts(si, listOf(si + 100, si - 100, (p * r) / 100, si + r * 10), rng, suffix = "₹"),
-                    "સાદું વ્યાજ = (P × R × T) ÷ 100 = ($p × $r × $t) ÷ 100 = ₹$si."
+                    bi(en, "સાદું વ્યાજ = (P × R × T) ÷ 100 = ($p × $r × $t) ÷ 100 = ₹$si.", "SI = (P × R × T) ÷ 100 = ($p × $r × $t) ÷ 100 = ₹$si.")
                 )
             }
 
@@ -85,9 +95,13 @@ internal object CommercialMathGenerators {
                 val total = p + si
                 makeQuestion(
                     id, date, type,
-                    "₹$p નું $r% લેખે $t વર્ષમાં કુલ વ્યાજમુદ્દલ કેટલું થશે?",
+                    bi(
+                        en,
+                        "₹$p નું $r% લેખે $t વર્ષમાં કુલ વ્યાજમુદ્દલ કેટલું થશે?",
+                        "What is the total amount for ₹$p at $r% simple interest after $t years?"
+                    ),
                     MathOptionBuilder.fromInts(total, listOf(si, total + 100, total - 100, total + 200), rng, suffix = "₹"),
-                    "સાદું વ્યાજ = ₹$si, તેથી વ્યાજમુદ્દલ = ₹$p + ₹$si = ₹$total."
+                    bi(en, "સાદું વ્યાજ = ₹$si, તેથી વ્યાજમુદ્દલ = ₹$p + ₹$si = ₹$total.", "SI = ₹$si, so total amount = ₹$p + ₹$si = ₹$total.")
                 )
             }
 
@@ -100,9 +114,13 @@ internal object CommercialMathGenerators {
                 val si = year1 * 2
                 makeQuestion(
                     id, date, type,
-                    "₹$p નું $r% વાર્ષિક ચક્રવૃદ્ધિ વ્યાજે 2 વર્ષનું ચક્રવૃદ્ધિ વ્યાજ કેટલું થાય?",
+                    bi(
+                        en,
+                        "₹$p નું $r% વાર્ષિક ચક્રવૃદ્ધિ વ્યાજે 2 વર્ષનું ચક્રવૃદ્ધિ વ્યાજ કેટલું થાય?",
+                        "What is the compound interest on ₹$p at $r% per year for 2 years?"
+                    ),
                     MathOptionBuilder.fromInts(ci, listOf(si, ci + 50, ci - 50, p + ci), rng, suffix = "₹"),
-                    "પ્રથમ વર્ષનું વ્યાજ ₹$year1; બીજા વર્ષનું વ્યાજ ₹$year2; કુલ = ₹$ci."
+                    bi(en, "પ્રથમ વર્ષનું વ્યાજ ₹$year1; બીજા વર્ષનું વ્યાજ ₹$year2; કુલ = ₹$ci.", "Year 1 interest ₹$year1; Year 2 interest ₹$year2; Total = ₹$ci.")
                 )
             }
 
@@ -112,9 +130,13 @@ internal object CommercialMathGenerators {
                 val sp = cp + profit
                 makeQuestion(
                     id, date, type,
-                    "એક વસ્તુ ₹$cp માં ખરીદી ₹$sp માં વેચવામાં આવે તો કેટલો નફો થાય?",
+                    bi(
+                        en,
+                        "એક વસ્તુ ₹$cp માં ખરીદી ₹$sp માં વેચવામાં આવે તો કેટલો નફો થાય?",
+                        "An item bought for ₹$cp is sold for ₹$sp. What is the profit?"
+                    ),
                     MathOptionBuilder.fromInts(profit, listOf(profit + 20, profit - 20, profit + 50, profit + 10), rng, suffix = "₹"),
-                    "નફો = વેચાણકિંમત - ખરીદકિંમત = ₹$sp - ₹$cp = ₹$profit."
+                    bi(en, "નફો = વેચાણકિંમત - ખરીદકિંમત = ₹$sp - ₹$cp = ₹$profit.", "Profit = SP - CP = ₹$sp - ₹$cp = ₹$profit.")
                 )
             }
 
@@ -125,9 +147,13 @@ internal object CommercialMathGenerators {
                 val sp = cp + profit
                 makeQuestion(
                     id, date, type,
-                    "₹$cp ની વસ્તુ ₹$sp માં વેચતાં કેટલા ટકા નફો થાય?",
+                    bi(
+                        en,
+                        "₹$cp ની વસ્તુ ₹$sp માં વેચતાં કેટલા ટકા નફો થાય?",
+                        "An item costing ₹$cp is sold for ₹$sp. What is the profit percentage?"
+                    ),
                     MathOptionBuilder.fromInts(pct, listOf(pct + 5, pct - 5, pct + 10, pct + 2), rng, suffix = "%"),
-                    "નફો = ₹$profit, નફા% = ($profit ÷ $cp) × 100 = $pct%."
+                    bi(en, "નફો = ₹$profit, નફા% = ($profit ÷ $cp) × 100 = $pct%.", "Profit = ₹$profit, Profit% = ($profit ÷ $cp) × 100 = $pct%.")
                 )
             }
 
@@ -138,9 +164,13 @@ internal object CommercialMathGenerators {
                 val sp = mp - disc
                 makeQuestion(
                     id, date, type,
-                    "₹$mp છાપેલી કિંમત પર $discPct% વળતર આપ્યા બાદ વેચાણકિંમત કેટલી થશે?",
+                    bi(
+                        en,
+                        "₹$mp છાપેલી કિંમત પર $discPct% વળતર આપ્યા બાદ વેચાણકિંમત કેટલી થશે?",
+                        "What is the selling price of an item marked ₹$mp after a $discPct% discount?"
+                    ),
                     MathOptionBuilder.fromInts(sp, listOf(disc, mp + disc, sp + 50, sp - 50), rng, suffix = "₹"),
-                    "વળતર = ₹$disc, વેચાણકિંમત = ₹$mp - ₹$disc = ₹$sp."
+                    bi(en, "વળતર = ₹$disc, વેચાણકિંમત = ₹$mp - ₹$disc = ₹$sp.", "Discount = ₹$disc, SP = ₹$mp - ₹$disc = ₹$sp.")
                 )
             }
 
@@ -159,9 +189,9 @@ internal object CommercialMathGenerators {
                 val sum = nums.sum()
                 makeQuestion(
                     id, date, type,
-                    "${nums.joinToString(", ")} ની સરેરાશ કેટલી થાય?",
+                    bi(en, "${nums.joinToString(", ")} ની સરેરાશ કેટલી થાય?", "What is the average of ${nums.joinToString(", ")}?"),
                     MathOptionBuilder.fromInts(avg, listOf(avg + 2, avg - 2, avg + 4, avg - 3), rng),
-                    "સરવાળો = $sum, સરેરાશ = $sum ÷ $count = $avg."
+                    bi(en, "સરવાળો = $sum, સરેરાશ = $sum ÷ $count = $avg.", "Sum = $sum, Average = $sum ÷ $count = $avg.")
                 )
             }
 
@@ -174,9 +204,17 @@ internal object CommercialMathGenerators {
                 val d = totalNeeded - (a + b + c)
                 makeQuestion(
                     id, date, type,
-                    "ચાર સંખ્યાઓ $a, $b, $c અને x ની સરેરાશ $targetAvg છે, તો x = ?",
+                    bi(
+                        en,
+                        "ચાર સંખ્યાઓ $a, $b, $c અને x ની સરેરાશ $targetAvg છે, તો x = ?",
+                        "The average of $a, $b, $c, and x is $targetAvg. Find x."
+                    ),
                     MathOptionBuilder.fromInts(d, listOf(d + 3, d - 3, d + 6, targetAvg), rng),
-                    "કુલ સરવાળો = $targetAvg × 4 = $totalNeeded, તેથી x = $totalNeeded - ${a + b + c} = $d."
+                    bi(
+                        en,
+                        "કુલ સરવાળો = $targetAvg × 4 = $totalNeeded, તેથી x = $totalNeeded - ${a + b + c} = $d.",
+                        "Total sum = $targetAvg × 4 = $totalNeeded, so x = $totalNeeded - ${a + b + c} = $d."
+                    )
                 )
             }
 
@@ -188,12 +226,16 @@ internal object CommercialMathGenerators {
                 val total = (r1 + r2) * partValue
                 val askFirst = rng.nextBoolean()
                 val ans = if (askFirst) r1 * partValue else r2 * partValue
-                val label = if (askFirst) "પ્રથમ" else "બીજો"
+                val label = if (askFirst) bi(en, "પ્રથમ", "first") else bi(en, "બીજો", "second")
                 makeQuestion(
                     id, date, type,
-                    "₹$total ને $r1:$r2 ના ગુણોત્તરમાં વહેંચતાં $label ભાગ કેટલો થશે?",
+                    bi(
+                        en,
+                        "₹$total ને $r1:$r2 ના ગુણોત્તરમાં વહેંચતાં $label ભાગ કેટલો થશે?",
+                        "Divide ₹$total in the ratio $r1:$r2. What is the $label share?"
+                    ),
                     MathOptionBuilder.fromInts(ans, listOf((if (askFirst) r2 else r1) * partValue, partValue, ans + 100, ans - 100), rng, suffix = "₹"),
-                    "એક ભાગ = ₹$total ÷ ${r1 + r2} = ₹$partValue, તેથી $label ભાગ = ₹$ans."
+                    bi(en, "એક ભાગ = ₹$total ÷ ${r1 + r2} = ₹$partValue, તેથી $label ભાગ = ₹$ans.", "1 part = ₹$total ÷ ${r1 + r2} = ₹$partValue, so $label share = ₹$ans.")
                 )
             }
 
@@ -203,9 +245,13 @@ internal object CommercialMathGenerators {
                 val dist = speed * time
                 makeQuestion(
                     id, date, type,
-                    "એક ગાડી $speed કિ.મી./કલાકની ઝડપે $time કલાકમાં કેટલું અંતર કાપશે?",
-                    MathOptionBuilder.fromInts(dist, listOf(dist + speed, dist - speed, dist + 20, dist - 20), rng, suffix = "કિ.મી."),
-                    "અંતર = ઝડપ × સમય = $speed × $time = $dist કિ.મી."
+                    bi(
+                        en,
+                        "એક ગાડી $speed કિ.મી./કલાકની ઝડપે $time કલાકમાં કેટલું અંતર કાપશે?",
+                        "How far will a car travel in $time hours at a speed of $speed km/h?"
+                    ),
+                    MathOptionBuilder.fromInts(dist, listOf(dist + speed, dist - speed, dist + 20, dist - 20), rng, suffix = bi(en, "કિ.મી.", "km")),
+                    bi(en, "અંતર = ઝડપ × સમય = $speed × $time = $dist કિ.મી.", "Distance = Speed × Time = $speed × $time = $dist km.")
                 )
             }
 
@@ -215,9 +261,13 @@ internal object CommercialMathGenerators {
                 val dist = speed * time
                 makeQuestion(
                     id, date, type,
-                    "$speed કિ.મી./કલાકની ઝડપે $dist કિ.મી. અંતર કાપવા કેટલા કલાક લાગશે?",
-                    MathOptionBuilder.fromInts(time, listOf(time + 1, time - 1, time + 2, time + 3), rng, suffix = "કલાક"),
-                    "સમય = અંતર ÷ ઝડપ = $dist ÷ $speed = $time કલાક."
+                    bi(
+                        en,
+                        "$speed કિ.મી./કલાકની ઝડપે $dist કિ.મી. અંતર કાપવા કેટલા કલાક લાગશે?",
+                        "How many hours does it take to travel $dist km at $speed km/h?"
+                    ),
+                    MathOptionBuilder.fromInts(time, listOf(time + 1, time - 1, time + 2, time + 3), rng, suffix = bi(en, "કલાક", "hrs")),
+                    bi(en, "સમય = અંતર ÷ ઝડપ = $dist ÷ $speed = $time કલાક.", "Time = Distance ÷ Speed = $dist ÷ $speed = $time hours.")
                 )
             }
 
@@ -226,9 +276,13 @@ internal object CommercialMathGenerators {
                 val together = (a * b) / (a + b)
                 makeQuestion(
                     id, date, type,
-                    "A એક કામ $a દિવસમાં અને B તે જ કામ $b દિવસમાં પૂરું કરે છે. બંને મળીને તે કામ કેટલા દિવસમાં પૂરું કરશે?",
-                    MathOptionBuilder.fromInts(together, listOf(together + 1, together + 2, a + b, maxOf(1, together - 1)), rng, suffix = "દિવસ"),
-                    "સૂત્ર: (A × B) ÷ (A + B) = ($a × $b) ÷ (${a + b}) = $together દિવસ."
+                    bi(
+                        en,
+                        "A એક કામ $a દિવસમાં અને B તે જ કામ $b દિવસમાં પૂરું કરે છે. બંને મળીને તે કામ કેટલા દિવસમાં પૂરું કરશે?",
+                        "A finishes a job in $a days and B in $b days. Together, in how many days will they finish it?"
+                    ),
+                    MathOptionBuilder.fromInts(together, listOf(together + 1, together + 2, a + b, maxOf(1, together - 1)), rng, suffix = bi(en, "દિવસ", "days")),
+                    bi(en, "સૂત્ર: (A × B) ÷ (A + B) = ($a × $b) ÷ (${a + b}) = $together દિવસ.", "Formula: (A × B) ÷ (A + B) = ($a × $b) ÷ (${a + b}) = $together days.")
                 )
             }
 
@@ -240,9 +294,9 @@ internal object CommercialMathGenerators {
                 val costK = unitPrice * k
                 makeQuestion(
                     id, date, type,
-                    "જો $m પેનની કિંમત ₹$costM હોય, તો $k પેનની કિંમત કેટલી થશે?",
+                    bi(en, "જો $m પેનની કિંમત ₹$costM હોય, તો $k પેનની કિંમત કેટલી થશે?", "If $m pens cost ₹$costM, what is the cost of $k pens?"),
                     MathOptionBuilder.fromInts(costK, listOf(costK + unitPrice, costK - unitPrice, costK + 10, unitPrice), rng, suffix = "₹"),
-                    "1 પેનની કિંમત = ₹$unitPrice, તેથી $k પેન = ₹$unitPrice × $k = ₹$costK."
+                    bi(en, "1 પેનની કિંમત = ₹$unitPrice, તેથી $k પેન = ₹$unitPrice × $k = ₹$costK.", "Cost of 1 pen = ₹$unitPrice, so $k pens = ₹$unitPrice × $k = ₹$costK.")
                 )
             }
 
@@ -254,9 +308,13 @@ internal object CommercialMathGenerators {
                 val sumLater = (father + yearsLater) + (son + yearsLater)
                 makeQuestion(
                     id, date, type,
-                    "પિતાની હાલની ઉંમર પુત્રની ઉંમર કરતાં $k ગણી છે. બંનેની હાલની ઉંમરનો સરવાળો ${father + son} વર્ષ છે. $yearsLater વર્ષ પછી બંનેની ઉંમરનો સરવાળો કેટલો થશે?",
-                    MathOptionBuilder.fromInts(sumLater, listOf(father + son + yearsLater, sumLater + 2, sumLater - 2, father), rng, suffix = "વર્ષ"),
-                    "હાલનો સરવાળો ${father + son} + (2 × $yearsLater) = $sumLater વર્ષ."
+                    bi(
+                        en,
+                        "પિતાની હાલની ઉંમર પુત્રની ઉંમર કરતાં $k ગણી છે. બંનેની હાલની ઉંમરનો સરવાળો ${father + son} વર્ષ છે. $yearsLater વર્ષ પછી બંનેની ઉંમરનો સરવાળો કેટલો થશે?",
+                        "A father is $k times as old as his son. Their current ages sum to ${father + son} years. What will the sum of their ages be after $yearsLater years?"
+                    ),
+                    MathOptionBuilder.fromInts(sumLater, listOf(father + son + yearsLater, sumLater + 2, sumLater - 2, father), rng, suffix = bi(en, "વર્ષ", "yrs")),
+                    bi(en, "હાલનો સરવાળો ${father + son} + (2 × $yearsLater) = $sumLater વર્ષ.", "Current sum ${father + son} + (2 × $yearsLater) = $sumLater years.")
                 )
             }
 
@@ -266,9 +324,9 @@ internal object CommercialMathGenerators {
                 val p = 2 * (l + b)
                 makeQuestion(
                     id, date, type,
-                    "$l મી. લંબાઈ અને $b મી. પહોળાઈ ધરાવતા લંબચોરસની પરિમિતિ કેટલી થાય?",
-                    MathOptionBuilder.fromInts(p, listOf(l + b, l * b, p + 4, p - 4), rng, suffix = "મી."),
-                    "પરિમિતિ = 2 × (લંબાઈ + પહોળાઈ) = 2 × ($l + $b) = $p મી."
+                    bi(en, "$l મી. લંબાઈ અને $b મી. પહોળાઈ ધરાવતા લંબચોરસની પરિમિતિ કેટલી થાય?", "What is the perimeter of a rectangle with length $l m and width $b m?"),
+                    MathOptionBuilder.fromInts(p, listOf(l + b, l * b, p + 4, p - 4), rng, suffix = bi(en, "મી.", "m")),
+                    bi(en, "પરિમિતિ = 2 × (લંબાઈ + પહોળાઈ) = 2 × ($l + $b) = $p મી.", "Perimeter = 2 × (L + W) = 2 × ($l + $b) = $p m.")
                 )
             }
 
@@ -278,9 +336,9 @@ internal object CommercialMathGenerators {
                 val area = l * b
                 makeQuestion(
                     id, date, type,
-                    "$l સે.મી. લંબાઈ અને $b સે.મી. પહોળાઈ ધરાવતા લંબચોરસનું ક્ષેત્રફળ કેટલું થાય?",
-                    MathOptionBuilder.fromInts(area, listOf(2 * (l + b), area + l, area - b, area + 10), rng, suffix = "ચો.સે.મી."),
-                    "ક્ષેત્રફળ = લંબાઈ × પહોળાઈ = $l × $b = $area ચો.સે.મી."
+                    bi(en, "$l સે.મી. લંબાઈ અને $b સે.મી. પહોળાઈ ધરાવતા લંબચોરસનું ક્ષેત્રફળ કેટલું થાય?", "What is the area of a rectangle with length $l cm and width $b cm?"),
+                    MathOptionBuilder.fromInts(area, listOf(2 * (l + b), area + l, area - b, area + 10), rng, suffix = bi(en, "ચો.સે.મી.", "cm²")),
+                    bi(en, "ક્ષેત્રફળ = લંબાઈ × પહોળાઈ = $l × $b = $area ચો.સે.મી.", "Area = L × W = $l × $b = $area cm².")
                 )
             }
 
@@ -290,9 +348,9 @@ internal object CommercialMathGenerators {
                 val area = (base * height) / 2
                 makeQuestion(
                     id, date, type,
-                    "પાયો $base સે.મી. અને ઊંચાઈ $height સે.મી. ધરાવતા ત્રિકોણનું ક્ષેત્રફળ કેટલું થાય?",
-                    MathOptionBuilder.fromInts(area, listOf(base * height, area + base, area + 10, area - 5), rng, suffix = "ચો.સે.મી."),
-                    "ક્ષેત્રફળ = ½ × પાયો × ઊંચાઈ = ½ × $base × $height = $area ચો.સે.મી."
+                    bi(en, "પાયો $base સે.મી. અને ઊંચાઈ $height સે.મી. ધરાવતા ત્રિકોણનું ક્ષેત્રફળ કેટલું થાય?", "What is the area of a triangle with base $base cm and height $height cm?"),
+                    MathOptionBuilder.fromInts(area, listOf(base * height, area + base, area + 10, area - 5), rng, suffix = bi(en, "ચો.સે.મી.", "cm²")),
+                    bi(en, "ક્ષેત્રફળ = ½ × પાયો × ઊંચાઈ = ½ × $base × $height = $area ચો.સે.મી.", "Area = ½ × base × height = ½ × $base × $height = $area cm².")
                 )
             }
 
@@ -302,9 +360,9 @@ internal object CommercialMathGenerators {
                 val area = side * side
                 makeQuestion(
                     id, date, type,
-                    "એક ચોરસની પરિમિતિ $perimeter સે.મી. છે, તો તેનું ક્ષેત્રફળ કેટલું થાય?",
-                    MathOptionBuilder.fromInts(area, listOf(perimeter, area + side, area - side, side * 2), rng, suffix = "ચો.સે.મી."),
-                    "બાજુ = $perimeter ÷ 4 = $side સે.મી.; ક્ષેત્રફળ = $side × $side = $area ચો.સે.મી."
+                    bi(en, "એક ચોરસની પરિમિતિ $perimeter સે.મી. છે, તો તેનું ક્ષેત્રફળ કેટલું થાય?", "The perimeter of a square is $perimeter cm. What is its area?"),
+                    MathOptionBuilder.fromInts(area, listOf(perimeter, area + side, area - side, side * 2), rng, suffix = bi(en, "ચો.સે.મી.", "cm²")),
+                    bi(en, "બાજુ = $perimeter ÷ 4 = $side સે.મી.; ક્ષેત્રફળ = $side × $side = $area ચો.સે.મી.", "Side = $perimeter ÷ 4 = $side cm; Area = $side × $side = $area cm².")
                 )
             }
 

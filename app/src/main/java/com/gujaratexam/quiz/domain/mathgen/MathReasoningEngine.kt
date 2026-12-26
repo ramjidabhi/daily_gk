@@ -70,7 +70,11 @@ object MathReasoningEngine {
         return compact * 6364136223846793005L + 1442695040888963407L
     }
 
-    fun generateForDate(date: LocalDate, count: Int = DAILY_COUNT): List<Question> {
+    fun generateForDate(
+        date: LocalDate,
+        count: Int = DAILY_COUNT,
+        isEnglish: Boolean = false
+    ): List<Question> {
         val dateStr = date.toString()
         val rng = Random(seedForDate(date))
 
@@ -85,7 +89,7 @@ object MathReasoningEngine {
 
             var question: Question? = null
             for (attempt in 0 until 20) {
-                val candidate = generateSingle(type, id, dateStr, rng)
+                val candidate = generateBilingual(type, id, dateStr, rng, isEnglish)
                 if (usedTexts.add(candidate.questionText)) {
                     question = candidate
                     break
@@ -93,7 +97,7 @@ object MathReasoningEngine {
             }
             if (question == null) {
                 // Fallback keeps determinism and guarantees exact count even on tiny domains
-                question = generateSingle(MathQuestionType.ADDITION_3_DIGIT, id, dateStr, rng)
+                question = generateBilingual(MathQuestionType.ADDITION_3_DIGIT, id, dateStr, rng, isEnglish)
                 usedTexts.add(question.questionText)
             }
             result.add(question)
@@ -139,7 +143,8 @@ object MathReasoningEngine {
     fun generateByTopic(
         topic: MathTopic,
         date: LocalDate = LocalDate.now(),
-        count: Int = 15
+        count: Int = 15,
+        isEnglish: Boolean = false
     ): List<Question> {
         val dateStr = date.toString()
         val rng = Random(seedForDate(date) xor topic.name.hashCode().toLong())
@@ -153,7 +158,7 @@ object MathReasoningEngine {
             val id = "topic-${topic.name.lowercase()}-$dateStr-${result.size + 1}"
             var question: Question? = null
             for (attempt in 0 until 20) {
-                val candidate = generateSingle(type, id, dateStr, rng)
+                val candidate = generateBilingual(type, id, dateStr, rng, isEnglish)
                 if (usedTexts.add(candidate.questionText)) {
                     question = candidate
                     break
@@ -168,14 +173,36 @@ object MathReasoningEngine {
         return result
     }
 
+    private fun generateBilingual(
+        type: MathQuestionType,
+        id: String,
+        date: String,
+        rng: Random,
+        isEnglish: Boolean = false
+    ): Question {
+        val itemSeed = rng.nextLong()
+        val gu = generateSingle(type, id, date, Random(itemSeed), isEnglish = false)
+        val en = generateSingle(type, id, date, Random(itemSeed), isEnglish = true)
+        val base = if (isEnglish) en else gu
+        return base.copy(
+            questionText = if (isEnglish) en.questionText else gu.questionText,
+            options = if (isEnglish) en.options else gu.options,
+            explanation = if (isEnglish) en.explanation else gu.explanation,
+            questionTextEn = en.questionText,
+            optionsEn = en.options,
+            explanationEn = en.explanation
+        )
+    }
+
     fun generateSingle(
         type: MathQuestionType,
         id: String,
         date: String,
-        rng: Random
+        rng: Random,
+        isEnglish: Boolean = false
     ): Question = when {
-        type in arithmeticTypes -> ArithmeticGenerators.generate(type, id, date, rng)
-        type in commercialTypes -> CommercialMathGenerators.generate(type, id, date, rng)
-        else -> ReasoningGenerators.generate(type, id, date, rng)
+        type in arithmeticTypes -> ArithmeticGenerators.generate(type, id, date, rng, isEnglish)
+        type in commercialTypes -> CommercialMathGenerators.generate(type, id, date, rng, isEnglish)
+        else -> ReasoningGenerators.generate(type, id, date, rng, isEnglish)
     }
 }

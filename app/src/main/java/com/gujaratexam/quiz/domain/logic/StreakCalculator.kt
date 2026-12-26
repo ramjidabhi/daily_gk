@@ -45,10 +45,17 @@ object StreakCalculator {
             }
         }
 
+        val recent7 = (0L..6L)
+            .map { today.minusDays(it) }
+            .filter { it in dates }
+            .map { it.toString() }
+            .toSet()
+
         return StreakInfo(
             currentStreak = current,
             longestStreak = maxOf(longest, current),
-            todayDone = todayDone
+            todayDone = todayDone,
+            recentActiveDates = recent7
         )
     }
 }

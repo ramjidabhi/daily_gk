@@ -23,6 +23,20 @@ Checked on: **2026-12-22** (from local computer; confirm again on first live Git
   - **Note:** Confirm reachability from **GitHub Actions cloud runners** during your first live workflow run.
 - **Pipeline status:** Enabled (`"enabled": true` in `config.json`).
 
+### 3. Technology Development Board (TDB / DST) — `tdb.gov.in`
+- **Official?** Yes — statutory body under the Department of Science and Technology (DST), Government of India.
+- **Reuse allowed?** Yes — copyright policy permits free reproduction in any format **without requiring specific permission**, provided material is accurate, not derogatory/misleading, and the source (**Technology Development Board / Department of Science & Technology, Government of India**) is prominently acknowledged. Third-party items are excluded.
+- **Reachable?** `https://tdb.gov.in/press-release/` returned **HTTP 200 OK** with clean static press release links and full article text (200 OK).
+- **Note:** Confirm reachability from **GitHub Actions cloud runners** during your next live workflow run.
+- **Pipeline status:** Enabled (`"enabled": true` in `config.json`). Provides strong science/tech/innovation redundancy whenever `www.pib.gov.in` returns 403 on GitHub cloud IPs.
+
+## Rejected Candidates (Checked & Excluded)
+- **Ministry of External Affairs (`mea.gov.in`):** Policy says contents may NOT be reproduced without prior permission → excluded.
+- **NITI Aayog (`niti.gov.in`):** Requires prior email permission & returned 403 → excluded.
+- **CSIR (`csir.res.in`), DBT (`dbt.gov.in`), NCERT (`ncert.nic.in`):** Require prior permission → excluded.
+- **DST main site (`dst.gov.in`):** Allows reuse, but pages are JS-rendered (0 static links) → excluded in favor of TDB/DST static HTML.
+- **MyGov Blog (`blog.mygov.in`):** Contains third-party/user-submitted items → excluded for safety.
+
 ## Excluded / Disabled Sources
 
 - **All India Radio (AIR):** Explicitly **NOT used** and not implemented.

@@ -76,6 +76,16 @@ object RemoteFeedParser {
                     Difficulty.valueOf(qObj.optString("difficulty", "MEDIUM").uppercase())
                 }.getOrDefault(Difficulty.MEDIUM)
 
+                val qEn = qObj.optString("question_en", "").trim().ifBlank { null }
+                val expEn = qObj.optString("explanation_en", "").trim().ifBlank { null }
+                val optsEnArr = qObj.optJSONArray("options_en")
+                val optsEn = if (optsEnArr != null && optsEnArr.length() == 4) {
+                    List(4) { idx -> optsEnArr.optString(idx, "").trim() }
+                        .takeIf { list -> list.all { it.isNotBlank() } && list.toSet().size == 4 }
+                } else {
+                    null
+                }
+
                 valid.add(
                     Question(
                         id = id,
@@ -89,7 +99,10 @@ object RemoteFeedParser {
                         sourceName = qObj.optString("source_name", "").ifBlank { null },
                         sourceUrl = sourceUrl,
                         sourceQuote = sourceQuote,
-                        isSample = false
+                        isSample = false,
+                        questionTextEn = qEn,
+                        optionsEn = optsEn,
+                        explanationEn = expEn
                     )
                 )
             }
