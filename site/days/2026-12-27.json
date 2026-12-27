@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-27",
+  "last_updated_utc": "2026-12-27T06:40:55Z",
+  "last_updated_ist": "2026-12-27 12:10 IST",
+  "count": 11,
+  "questions": [
+    {
+      "id": "isro-2026-12-27-5fbd385400",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "કેન્દ્રીય મંત્રીમંડળ દ્વારા ઇસરોના સતીશ ધવન સ્પેસ સેન્ટર, શ્રીહરિકોટા ખાતે કયું નવું લોન્ચ પેડ સ્થાપવાની મંજૂરી આપવામાં આવી છે?",
+      "options": [
+        "પ્રથમ લોન્ચ પેડ",
+        "ચોથું લોન્ચ પેડ",
+        "ત્રીજું લોન્ચ પેડ (Third Launch Pad)",
+        "બીજું લોન્ચ પેડ"
+      ],
+      "question_en": "Which new launch pad was approved by the Union Cabinet to be established at the Satish Dhawan Space Centre of ISRO in Sriharikota, Andhra Pradesh?",
+      "options_en": [
+        "First Launch Pad",
+        "Fourth Launch Pad",
+        "Third Launch Pad",
+        "Second Launch Pad"
+      ],
+      "correct_index": 2,
+      "explanation": "કેન્દ્રીય મંત્રીમંડળે આંધ્રપ્રદેશના શ્રીહરિકોટા ખાતે ઇસરોના સતીશ ધવન સ્પેસ સેન્ટર પર 'ત્રીજું લોન્ચ પેડ' (Third Launch Pad - TLP) ની સ્થાપનાને મંજૂરી આપી છે.",
+      "explanation_en": "The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishmentof the Third Launch Pad (TLP) at Satish Dhawan Space Centre of ISRO at Sriharikota, Andhra Pradesh.",
+      "question_date": "2025-01-16",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/CabinetapprovesThirdLaunchPad.html",
+      "source_quote": "The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishmentof the Third Launch Pad (TLP) at Satish Dhawan Space Centre of ISRO at Sriharikota, Andhra Pradesh."
+    },
+    {
+      "id": "isro-2026-12-27-9459c8967a",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "ઇસરોએ સ્મોલ સેટેલાઇટ લોન્ચ વેહિકલ (SSLV) ના સોલિડ બૂસ્ટર સ્ટેજ (SS1) ના સુધારેલા સંસ્કરણનું ગ્રાઉન્ડ સ્ટેટિક પરીક્ષણ ક્યારે કર્યું?",
+      "options": [
+        "11 ઓગસ્ટ 2026",
+        "30 જુલાઈ 2026",
+        "6 સપ્ટેમ્બર 2026",
+        "23 ઓગસ્ટ 2026"
+      ],
+      "question_en": "When did ISRO conduct the ground static test of the improved version of the solid booster stage (SS1) of SSLV?",
+      "options_en": [
+        "11 August 2026",
+        "30 July 2026",
+        "6 September 2026",
+        "23 August 2026"
+      ],
+      "correct_index": 0,
+      "explanation": "ઇસરોએ 11 ઓગસ્ટ 2026 ના રોજ SSLV ના SS1 ના સુધારેલા સંસ્કરણનું પરીક્ષણ કર્યું હતું.",
+      "explanation_en": "ISRO conducted the ground static test of the improved version of SS1 of SSLV on August 11, 2026.",
+      "question_date": "2026-08-12",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/first_stage_of_Small_Satellite_Launch_vehicle.html",
+      "source_quote": "The test was conducted on August 11, 2026 at the static test facility located at the Satish Dhawan Space Centre, Sriharikota."
+    },
+    {
+      "id": "isro-2026-12-27-a7c34b9c79",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "એક્સિઓમ-4 મિશનના ભાગ રૂપે ગગનયાત્રી શુભાંશુ શુક્લા દ્વારા પૃથ્વી પર પાછા લાવવા માટે કુલ કેટલા માઇક્રોગ્રેવિટી પ્રયોગો તૈયાર કરવામાં આવી રહ્યા છે?",
+      "options": [
+        "8",
+        "5",
+        "7",
+        "6"
+      ],
+      "question_en": "How many total microgravity experiments are being readied for return to earth as part of the Axiom-4 mission by Gaganyatri Shubhanshu Shukla?",
+      "options_en": [
+        "8",
+        "5",
+        "7",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "ગગનયાત્રી શુભાંશુ શુક્લા ભારતની સહભાગિતા હેઠળ એક્સિઓમ-04 મિશનના ભાગ રૂપે સાત માઇક્રોગ્રેવિટી પ્રયોગો આગળ વધારી રહ્યા છે.",
+      "explanation_en": "Gaganyatri Shubhanshu Shukla is actively advancing a suite of seven microgravity experiments as part of India’s participation in the Axiom-04 space mission.",
+      "question_date": "2025-07-11",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Progress_Axiom-4_mission_tentative_schedule_undocking_ISS_to_earth.html",
+      "source_quote": "Gaganyatri Shubhanshu Shukla is actively advancing a suite of seven microgravity experiments as part of India’s participation in the Axiom-04 space mission."
+    },
+    {
+      "id": "isro-2026-12-27-aa8c851bb9",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "આંતરરાષ્ટ્રીય અવકાશ સ્ટેશન (ISS) પરથી એક્સિઓમ-4 મિશનના અનડૉકિંગ અને પૃથ્વી તરફની વાપસી માટે કઈ તારીખ અપેક્ષિત છે?",
+      "options": [
+        "15 જુલાઈ, 2025",
+        "14 જુલાઈ, 2025",
+        "21 જુલાઈ, 2025",
+        "11 જુલાઈ, 2025"
+      ],
+      "question_en": "What date is expected for the undocking of the Axiom-4 mission from the International Space Station (ISS) for the return journey to earth?",
+      "options_en": [
+        "July 15, 2025",
+        "July 14, 2025",
+        "July 21, 2025",
+        "July 11, 2025"
+      ],
+      "correct_index": 1,
+      "explanation": "એક્સિઓમ સ્પેસ ઇન્ક., યુએસએ દ્વારા એવું જણાવવામાં આવ્યું છે કે ISS પરથી અનડૉકિંગ 14 જુલાઈ, 2025 ના રોજ 16:30 વાગ્યે (IST) અપેક્ષિત છે.",
+      "explanation_en": "Axiom Space Inc., USA has informed that undocking from ISS to return journey to earth is expected on July 14, 2025 at 16:30hrs (IST).",
+      "question_date": "2025-07-11",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Progress_Axiom-4_mission_tentative_schedule_undocking_ISS_to_earth.html",
+      "source_quote": "Axiom Space Inc., USA has informed that undocking from ISS to return journey to earth is expected on July 14, 2025 at 16:30hrs (IST)."
+    },
+    {
+      "id": "isro-2026-12-27-f8bd924b99",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "3 જુલાઈ, 2025 ના રોજ ગગનયાત્રી શુભાંશુ શુક્લાએ કયા સ્થળોએ વિદ્યાર્થીઓ સાથે વાર્તાલાપ કર્યો હતો?",
+      "options": [
+        "બેંગલુરુ અને હૈદરાબાદ",
+        "ત્રિવેન્દ્રમ અને લખનૌ",
+        "અદાવાદ અને દિલ્હી",
+        "શ્રીહરિકોટા અને મુંબઈ"
+      ],
+      "question_en": "At which places did Gaganyatri Shubhanshu Shukla interact with students on July 3, 2025?",
+      "options_en": [
+        "Bengaluru and Hyderabad",
+        "Trivandrum and Lucknow",
+        "Ahmedabad and Delhi",
+        "Sriharikota and Mumbai"
+      ],
+      "correct_index": 1,
+      "explanation": "3 જુલાઈ, 2025 ના રોજ ગગનયાત્રી શુભાંશુ શુક્લાએ ત્રિવેન્દ્રમ અને લખનૌમાં આયોજિત સત્રો દ્વારા વિદ્યાર્થીઓ સાથે વાર્તાલાપ કર્યો હતો.",
+      "explanation_en": "On 3 rd July, 2025, Gaganyatri Shubhanshu Shukla interacted with the students through sessions organized in Trivandrum and Lucknow.",
+      "question_date": "2025-07-03",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Student_interactions_with_Gaganyatri.html",
+      "source_quote": "On 3 rd July, 2025, Gaganyatri Shubhanshu Shukla interacted with the students through sessions organized in Trivandrum and Lucknow."
+    },
+    {
+      "id": "isro-2026-12-27-b592fc717d",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "વર્ષ 2035 સુધીમાં કઈ સંસ્થા દ્વારા 'ભારતીય અંતરિક્ષ સ્ટેશન' (Bharatiya Antariksh Station) બનાવવાનું આયોજન છે?",
+      "options": [
+        "ડીઆરડીઓ (DRDO)",
+        "ઇસરો (ISRO)",
+        "નાસા (NASA)",
+        "ઇસા (ESA)"
+      ],
+      "question_en": "By the year 2035, which organization plans to create an operational 'Bharatiya Antariksh Station'?",
+      "options_en": [
+        "DRDO",
+        "ISRO",
+        "NASA",
+        "ESA"
+      ],
+      "correct_index": 1,
+      "explanation": "અમૃત કાલ માટેના અંતરિક્ષ વિઝન મુજબ, ઇસરો (ISRO) દ્વારા વર્ષ 2035 સુધીમાં ઓપરેશનલ 'ભારતીય અંતરિક્ષ સ્ટેશન' (Bharatiya Antariksh Station) બનાવવાની કલ્પના કરવામાં આવી છે.",
+      "explanation_en": "According to the vision for space in the Amrit kaal, ISRO envisages the creation of an operational Bharatiya Antariksh Station by 2035.",
+      "question_date": "2025-04-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "The vision for space in the Amrit kaal envisages including other things, creation of an operational Bharatiya Antariksh Station by 2035 and Indian Crewed Lunar Mission by 2040."
+    },
+    {
+      "id": "isro-2026-12-27-dc4fd47196",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ઇસરો (ISRO) અને એસસીટીઆઈએમએસટી (SCTIMST) વચ્ચે કયા ક્ષેત્રે સહયોગ માટે 'ફ્રેમવર્ક મેમોરેન્ડમ ઓફ અંડરસ્ટેન્ડિંગ' પર હસ્તાક્ષર કરવામાં આવ્યા છે?",
+      "options": [
+        "ક્વોન્ટમ કમ્પ્યુટિંગ",
+        "ડીપ સી એક્સપ્લોરેશન",
+        "સ્પેસ મેડિસિન (Space Medicine)",
+        "સોલર એનર્જી ટેકનોલોજી"
+      ],
+      "question_en": "ISRO and SCTIMST signed a 'Framework Memorandum of Understanding' for cooperation in which field?",
+      "options_en": [
+        "Quantum Computing",
+        "Deep Sea Exploration",
+        "Space Medicine",
+        "Solar Energy Technology"
+      ],
+      "correct_index": 2,
+      "explanation": "ઇસરો (ISRO), ડિપાર્ટમેન્ટ ઓફ સ્પેસ અને શ્રી ચિત્રા તિരുന്നાળ ઇન્સ્ટિટ્યુટ ફોર મેડિકલ સાયન્સિસ એન્ડ ટેક્નોલોજી (SCTIMST) વચ્ચે 'સ્પેસ મેડિસિન' માં સહયોગ માટે સમજૂતી કરાર થયા છે.",
+      "explanation_en": "Indian Space Research Organisation (ISRO), Department of Space (DoS) and Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST), Department of Science & Technology (DST) signed the ‘Framework Memorandum of Understanding on Cooperation in Space Medicine’.",
+      "question_date": "2025-04-25",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/ISRO_Space_Medicine.html",
+      "source_quote": "Indian Space Research Organisation (ISRO), Department of Space (DoS) and Sree Chitra Tirunal Institute for Medical Sciences & Technology (SCTIMST), Department of Science & Technology (DST) signed the ‘Framework Memorandum of Understanding on Cooperation in Space Medicine’."
+    },
+    {
+      "id": "isro-2026-12-27-2e2de1b193",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "એક્સિઓમ-4 (Axiom-4) મિશન દરમિયાન ઇન્ટરનેશનલ સ્પેસ સ્ટેશન (ISS) પર અમલીકરણ માટે ઇસરો (ISRO) અને ઇસા (ESA) દ્વારા કયા ખાદ્ય પાક સંબંધિત માઇક્રોગ્રેવિટી પ્રયોગને શોર્ટલિસ્ટ કરવામાં આવ્યો છે?",
+      "options": [
+        "ઘઉં અને ચોખાના બીજ",
+        "સોયાબીન પોષક તત્વોનો અભ્યાસ",
+        "ખાદ્ય પાક બીજમાં માઇક્રોગ્રેવિટીની વૃદ્ધિ અને ઉપજ પરિમાણો પર અસર",
+        "મકાઈ અને બાજરીની જિનેટિક્સ"
+      ],
+      "question_en": "Which food crop-related microgravity experiment was jointly shortlisted by ISRO and ESA for implementation on the ISS during the Axiom-4 mission?",
+      "options_en": [
+        "Wheat and Rice seeds",
+        "Soybean nutrient study",
+        "Impact of Microgravity on Growth and Yield Parameters in Food Crop Seeds",
+        "Corn and Millet genetics"
+      ],
+      "correct_index": 2,
+      "explanation": "ઇસરો અને ઇસા દ્વારા શોર્ટલિસ્ટ કરાયેલા પ્રયોગોમાં 'Impact of Microgravity on Growth and Yield Parameters in Food Crop Seeds' નો સમાવેશ થાય છે.",
+      "explanation_en": "The shortlisted experiment jointly by ISRO & ESA is 'Impact of Microgravity on Growth and Yield Parameters in Food Crop Seeds'.",
+      "question_date": "2025-01-31",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/ISRO-ESA_collaboration_in_microgravity_research_in_upcoming_Axiom-4_Mission.html",
+      "source_quote": "Impact of Microgravity on Growth and Yield Parameters in Food Crop Seeds"
+    },
+    {
+      "id": "tdb-2026-12-27-748fd0d282",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ટેક્નોલોજી ડેવલપમેન્ટ બોર્ડ (TDB) દ્વારા મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ પ્રાઇવેટ લિમિટેડ, નાગપુરને કેટલા કરોડ રૂપિયાની નાણાકીય સહાય આપવામાં આવી છે?",
+      "options": [
+        "₹75.02 કરોડ",
+        "₹200.00 કરોડ",
+        "₹10.50 કરોડ",
+        "₹37.51 કરોડ"
+      ],
+      "question_en": "How much financial support has been provided by the Technology Development Board (TDB) to Multi Nano Sense Technologies Private Limited, Nagpur?",
+      "options_en": [
+        "₹75.02 crore",
+        "₹200.00 crore",
+        "₹10.50 crore",
+        "₹37.51 crore"
+      ],
+      "correct_index": 3,
+      "explanation": "TDB દ્વારા મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ પ્રાઇવેટ લિમિટેડને સંશોધન અને વિકાસ માટે ₹37.51 કરોડની નાણાકીય સહાય આપવામાં આવી છે.",
+      "explanation_en": "TDB has provided financial support of ₹37.51 crore to Multi Nano Sense Technologies Private Limited under the Research Development and Innovation Fund.",
+      "question_date": "2026-09-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-signs-agreement-multi-nano-sense-technologies-rs3751-crore-rdi-support-build-indigenous-multi",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has signed an agreement with M/s Multi Nano Sense Technologies Private Limited, Nagpur, Maharashtra for ₹37.51 crore financial support under the Research Development and Innovation (RDI) Fund."
+    },
+    {
+      "id": "tdb-2026-12-27-7baba2b5eb",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "3D-પ્રિન્ટેડ પેશન્ટ-સ્પેસિફિક બોન ગ્રાફ્ટના વેપારીકરણ માટે TDB-DST દ્વારા કઈ કંપનીને નાણાકીય સહાય આપવામાં આવી છે?",
+      "options": [
+        "યુબિફ્લાય ટેક્નોલોજીસ",
+        "મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ",
+        "સેરામેટ પ્રાઇવેટ લિમિટેડ",
+        "અગ્નિકુલ કોસ્મોસ"
+      ],
+      "question_en": "Which company has been provided financial assistance by TDB-DST for the commercialisation of 3D-printed patient-specific bone grafts?",
+      "options_en": [
+        "Ubifly Technologies",
+        "Multi Nano Sense Technologies",
+        "Ceramat Private Limited",
+        "Agnikul Cosmos"
+      ],
+      "correct_index": 2,
+      "explanation": "TDB-DST દ્વારા પાલઘર, મહારાષ્ટ્રની સેરામેટ પ્રાઇવેટ લિમિટેડને 3D-પ્રિન્ટેડ પેશન્ટ-સ્પેસિફિક બોન ગ્રાફ્ટના પ્રોજેક્ટ માટે સહાય આપવામાં આવી છે.",
+      "explanation_en": "TDB-DST extended financial assistance to M/s Ceramat Private Limited, Palghar, Maharashtra, for commercialising 3D-printed patient-specific bone grafts.",
+      "question_date": "2026-12-27",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-ceramat-private-limited-commercialisation-3d-printed-patient-specific-bone",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has extended financial assistance to M/s Ceramat Private Limited, Palghar, Maharashtra, for the project titled “Calcium Phosphate based Standard and Customized Patient Specific Grafts by 3D Printing via Digital Light Processing Technique and Extrusion-based Equipment.”"
+    },
+    {
+      "id": "tdb-2026-12-27-2e9e8ba39e",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ટેક્નોલોજી ડેવલપમેન્ટ બોર્ડ (TDB) દ્વારા 'Fixit' નામના સ્વદેશી એજન્ટિક AI પ્લેટફોર્મના વ્યાપારીકરણ માટે કઈ કંપની સાથે કરાર કરવામાં આવ્યો છે?",
+      "options": [
+        "M/s One2X Tech Pvt. Ltd., દિલ્હી",
+        "M/s OrthoGraft Pvt. Ltd., વડોદરા",
+        "M/s Griva Healthcare Pvt. Ltd., વિશાખાપટ્ટનમ",
+        "M/s RoadGrid India Private Limited, ઇન્દોર"
+      ],
+      "question_en": "With which company has the Technology Development Board (TDB) entered into an agreement for the commercialization of the indigenous Agentic AI platform named 'Fixit'?",
+      "options_en": [
+        "M/s One2X Tech Pvt. Ltd., Delhi",
+        "M/s OrthoGraft Pvt. Ltd., Vadodara",
+        "M/s Griva Healthcare Pvt. Ltd., Vishakhapatnam",
+        "M/s RoadGrid India Private Limited, Indore"
+      ],
+      "correct_index": 0,
+      "explanation": "TDB-DST દ્વારા દિલ્હી સ્થિત M/s One2X Tech Pvt. Ltd. સાથે 'Fixit' નામના સ્વદેશી એજન્ટિક AI પ્લેટફોર્મના વ્યાપારીકરણ માટે કરાર કરવામાં આવ્યો છે.",
+      "explanation_en": "TDB-DST has entered into an agreement with M/s One2X Tech Pvt. Ltd., Delhi, to support the commercialization of Fixit, an indigenously developed Agentic AI platform.",
+      "question_date": "2026-12-27",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-one2x-tech-pvt-ltd-delhi-commercialization-indigenous-agentic-ai-technology",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has entered into an agreement with M/s One2X Tech Pvt. Ltd., Delhi, to support the commercialization of Fixit, an indigenously developed Agentic AI platform."
+    }
+  ]
+}
