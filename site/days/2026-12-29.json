@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-29",
+  "last_updated_utc": "2026-12-29T07:45:08Z",
+  "last_updated_ist": "2026-12-29 13:15 IST",
+  "count": 11,
+  "questions": [
+    {
+      "id": "isro-2026-12-29-4d7d47e644",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "ઇન્ટરનેશનલ સ્પેસ સ્ટેશન પર ટાર્ડિગ્રેડ્સ (Tardigrades) પરના માઇક્રોગ્રેવિટી પ્રયોગમાં કયા અભ્યાસ પર ધ્યાન કેન્દ્રિત કરવામાં આવ્યું હતું?",
+      "options": [
+        "માત્ર તેમના ખોરાકની ટેવો",
+        "અંતરિક્ષમાં તેમનું જીવંત રહેવું, પુનર્જીવિત થવું અને પ્રજનન વર્તણૂક",
+        "અંતરિક્ષમાં તેમનું આયુષ્ય અને શ્વાસ",
+        "માત્ર તેમની ચાલવાની રીત"
+      ],
+      "question_en": "What was the focus of the microgravity study involving Tardigrades onboard the International Space Station?",
+      "options_en": [
+        "Only their dietary habits",
+        "Their survival, revival, and reproductive behaviour in space",
+        "Their lifespan and breathing in space",
+        "Only their movement pattern"
+      ],
+      "correct_index": 1,
+      "explanation": "આ અભ્યાસ જગ્યામાં તેમના અસ્તિત્વ, પુનરુત્થાન અને પ્રજનન વર્તન પર કેન્દ્રિત હતો.",
+      "explanation_en": "The study focused on their survival, revival, and reproductive behaviour in space.",
+      "question_date": "2025-07-03",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Microgravity_Research_Experiments.html",
+      "source_quote": "The study focused on their survival, revival, and reproductive behaviour in space."
+    },
+    {
+      "id": "isro-2026-12-29-d85bcc0179",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ગગનયાન મિશન માટે સર્વિસ મોડ્યુલ પ્રોપલ્શન સિસ્ટમ (SMPS) ના ફુલ ડ્યુરેશન હોટ ટેસ્ટનું આયુષ્ય સમયગાળો (Duration) કેટલો હતો?",
+      "options": [
+        "350 સેકન્ડ",
+        "150 સેકન્ડ",
+        "600 સેકન્ડ",
+        "250 સેકન્ડ"
+      ],
+      "question_en": "What was the duration of the full duration hot test of SMPS for the Gaganyaan Mission?",
+      "options_en": [
+        "350s",
+        "150s",
+        "600s",
+        "250s"
+      ],
+      "correct_index": 0,
+      "explanation": "ગગનયાન મિશન માટે સર્વિસ મોડ્યુલ પ્રોપલ્શન સિસ્ટમ (SMPS) નો ફુલ ડ્યુરેશન હોટ ટેસ્ટ 350 સેકન્ડ માટે કરવામાં આવ્યો હતો.",
+      "explanation_en": "A full duration hot test of SMPS for 350s was conducted to validate the integrated performance for the Gaganyaan Mission.",
+      "question_date": "2025-07-11",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Successful_accomplishment_SMPS_Gaganyaan.html",
+      "source_quote": "A full duration hot test of SMPS for 350s was conducted to validate the integrated performance of the SMPS for flight off-nominal mission profile of SM based mission abort on July 11, 2025."
+    },
+    {
+      "id": "isro-2026-12-29-38c9c7d420",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "એક્સિઓમ-4 મિશનના ભાગ રૂપે ભારતના ગગનયાત્રી શુાંશુ શુક્લા દ્વારા માઇક્રોગ્રેવિટીમાં કુલ કેટલા પ્રયોગો આગળ વધારવામાં આવી રહ્યા છે?",
+      "options": [
+        "10 પ્રયોગો",
+        "5 પ્રયોગો",
+        "3 પ્રયોગો",
+        "7 પ્રયોગો"
+      ],
+      "question_en": "How many total microgravity experiments are being actively advanced by India's Gaganyatri Shubhanshu Shukla as part of the Axiom-4 mission?",
+      "options_en": [
+        "10 experiments",
+        "5 experiments",
+        "3 experiments",
+        "7 experiments"
+      ],
+      "correct_index": 3,
+      "explanation": "ગગનયાત્રી શુાંશુ શુક્લા એક્સિઓમ-04 સ્પેસ મિશનના ભાગ રૂપે 7 માઇક્રોગ્રેવિટી પ્રયોગોની શ્રેણી પર કામ કરી રહ્યા છે.",
+      "explanation_en": "Gaganyatri Shubhanshu Shukla is actively advancing a suite of seven microgravity experiments as part of India’s participation in the Axiom-04 space mission.",
+      "question_date": "2025-07-11",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Progress_Axiom-4_mission_tentative_schedule_undocking_ISS_to_earth.html",
+      "source_quote": "Gaganyatri Shubhanshu Shukla is actively advancing a suite of seven microgravity experiments as part of India’s participation in the Axiom-04 space mission."
+    },
+    {
+      "id": "isro-2026-12-29-461b017d6e",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "વર્ષ 2035 સુધીમાં કઈ સંસ્થા ભારતીય અંતરિક્ષ સ્ટેશન (BAS) ની સ્થાપના કરવાનું લક્ષ્ય ધરાવે છે?",
+      "options": [
+        "DRDO",
+        "NASA",
+        "ISRO",
+        "ESA"
+      ],
+      "question_en": "By the year 2035, which organization aims to create an operational Bharatiya Antariksh Station (BAS)?",
+      "options_en": [
+        "DRDO",
+        "NASA",
+        "ISRO",
+        "ESA"
+      ],
+      "correct_index": 2,
+      "explanation": "અમૃત કાળ માટેના અંતરિક્ષ વિઝન મુજબ ISRO દ્વારા 2035 સુધીમાં ઓપરેશનલ ભારતીય અંતરિક્ષ સ્ટેશન (BAS) ની રચના કરવાનું પરિકલ્પિત છે.",
+      "explanation_en": "According to the vision for space in the Amrit kaal, ISRO envisages the creation of an operational Bharatiya Antariksh Station by 2035.",
+      "question_date": "2025-04-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Indian_microgravity_research_Axiom4_mission.html",
+      "source_quote": "The vision for space in the Amrit kaal envisages including other things, creation of an operational Bharatiya Antariksh Station by 2035 and Indian Crewed Lunar Mission by 2040."
+    },
+    {
+      "id": "isro-2026-12-29-5cde3997af",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ઇસરોના ગગનયાત્રી આગામી કયા મિશન દરમિયાન ઇન્ટરનેશનલ સ્પેસ સ્ટેશન (ISS) પર શોર્ટલિસ્ટ કરેલા માઇક્રોગ્રેવિટી પ્રયોગો હાથ ધરશે?",
+      "options": [
+        "Aditya-L1 મિશન",
+        "Chandrayaan-4 મિશન",
+        "Axiom-4 મિશન",
+        "Gaganyaan-1 મિશન"
+      ],
+      "question_en": "During which upcoming mission will ISRO's Gaganyatri carry out shortlisted microgravity research experiments on the ISS?",
+      "options_en": [
+        "Aditya-L1 Mission",
+        "Chandrayaan-4 Mission",
+        "Axiom-4 Mission",
+        "Gaganyaan-1 Mission"
+      ],
+      "correct_index": 2,
+      "explanation": "આગામી Axiom-4 મિશન દરમિયાન ઇસરોના ગગનયાત્રી દ્વારા ISS પર માઇક્રોગ્રેવિટી સંશોધન પ્રયોગો હાથ ધરવામાં આવશે.",
+      "explanation_en": "During this mission, ISRO's Gaganyatri will carry out shortlisted Indian microgravity research experiments onboard ISS during the upcoming Axiom-4 mission.",
+      "question_date": "2025-01-31",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/ISRO-ESA_collaboration_in_microgravity_research_in_upcoming_Axiom-4_Mission.html",
+      "source_quote": "In this regard, following microgravity research experiments by Indian Principal Investigators (PIs) have been jointly shortlisted by ISRO & ESA for implementation on International Space Station (ISS) during Axiom-4 mission:"
+    },
+    {
+      "id": "isro-2026-12-29-c0dd7a74f3",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "કેન્દ્રીય મંત્રીમંડળે ઇસરોના સતીશ ધવન સ્પેસ સેન્ટર, શ્રીહરિકોટા ખાતે કયા નવા લોન્ચ પેડની સ્થાપનાને મંજૂરી આપી છે?",
+      "options": [
+        "ત્રીજું લોન્ચ પેડ",
+        "પ્રથમ લોન્ચ પેડ",
+        "ચોથું લોન્ચ પેડ",
+        "દ્વિતીય લોન્ચ પેડ"
+      ],
+      "question_en": "The Union Cabinet approved the establishment of which new launch pad at Satish Dhawan Space Centre of ISRO at Sriharikota?",
+      "options_en": [
+        "Third Launch Pad",
+        "First Launch Pad",
+        "Fourth Launch Pad",
+        "Second Launch Pad"
+      ],
+      "correct_index": 0,
+      "explanation": "કેન્દ્રીય મંત્રીમંડળે શ્રીહરિકોટા ખાતે ઇસરોના સતીશ ધવન સ્પેસ સેન્ટર પર 'ત્રીજું લોન્ચ પેડ' (Third Launch Pad) ની સ્થાપનાને મંજૂરી આપી છે.",
+      "explanation_en": "The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishment of the Third Launch Pad (TLP) at Satish Dhawan Space Centre of ISRO at Sriharikota, Andhra Pradesh.",
+      "question_date": "2025-01-16",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/CabinetapprovesThirdLaunchPad.html",
+      "source_quote": "The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishmentof the Third Launch Pad (TLP) at Satish Dhawan Space Centre of ISRO at Sriharikota, Andhra Pradesh."
+    },
+    {
+      "id": "tdb-2026-12-29-26baa4df73",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "સેરામેટ પ્રાઇવેટ લિમિટેડ (પાલઘર, મહારાષ્ટ્ર) ને કયા પ્રોજેક્ટના વાણિજ્યીકરણ માટે TDB-DST દ્વારા નાણાકીય સહાય આપવામાં આવી છે?",
+      "options": [
+        "ઓપ્ટોસાર સેટેલાઇટ ઇમેજિંગ",
+        "3D-પ્રિન્ટેડ દર્દી-વિશિષ્ટ બોન ગ્રાફ્ટ (Bone Grafts)",
+        "પુનઃઉપયોગી રોકેટ એન્જિન",
+        "હાઇડ્રોજન ઇન્ફ્રાસ્ટ્રક્ચર સેન્સર"
+      ],
+      "question_en": "For the commercialisation of which product has TDB-DST provided financial assistance to Ceramat Private Limited (Palghar, Maharashtra)?",
+      "options_en": [
+        "OptoSAR Satellite Imaging",
+        "3D-Printed Patient-Specific Bone Grafts",
+        "Reusable Rocket Engines",
+        "Hydrogen Infrastructure Sensors"
+      ],
+      "correct_index": 1,
+      "explanation": "સેરામેટ પ્રાઇવેટ લિમિટેડને કેલ્શિયમ ફોસ્ફેટ આધારિત 3D-પ્રિન્ટેડ દર્દી-વિશિષ્ટ બોન ગ્રાફ્ટના વાણિજ્યીકરણ માટે સહાય આપવામાં આવી છે.",
+      "explanation_en": "TDB-DST has extended financial assistance to M/s Ceramat Private Limited, Palghar, Maharashtra, for the project titled 'Calcium Phosphate based Standard and Customized Patient Specific Grafts by 3D Printing via Digital Light Processing Technique and Extrusion-based Equipment.'",
+      "question_date": "2026-12-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-ceramat-private-limited-commercialisation-3d-printed-patient-specific-bone",
+      "source_quote": "TDB-DST Supports M/s Ceramat Private Limited for Commercialisation of 3D-Printed Patient-Specific Bone Grafts"
+    },
+    {
+      "id": "tdb-2026-12-29-a5dc6122ed",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ઉન્નત પેશી-વ્યુત્પન્ન જૈવિક ડ્રેસિંગ્સ (Tissue-Derived Biological Dressings) ના ઉત્પાદન માટે TDB-DST દ્વારા કઈ કંપનીને નાણાકીય સહાય આપવામાં આવી છે?",
+      "options": [
+        "M/s Foodtechnics Pvt. Ltd.",
+        "M/s One2X Tech Pvt. Ltd.",
+        "M/s OrthoGraft Pvt. Ltd.",
+        "M/s Griva Healthcare Pvt. Ltd."
+      ],
+      "question_en": "Which company has been extended financial assistance by TDB-DST for the production of advanced tissue-derived biological dressings?",
+      "options_en": [
+        "M/s Foodtechnics Pvt. Ltd.",
+        "M/s One2X Tech Pvt. Ltd.",
+        "M/s OrthoGraft Pvt. Ltd.",
+        "M/s Griva Healthcare Pvt. Ltd."
+      ],
+      "correct_index": 2,
+      "explanation": "વડોદરા, ગુજરાતની M/s OrthoGraft Pvt. Ltd. ને ઘાની સારવાર માટે એડવાન્સ ટિશ્યુ-ડ્રાઇવ્ડ બાયોલોજિકલ ડ્રેસિંગ્સના ઉત્પાદન માટે સહાય આપવામાં આવી છે.",
+      "explanation_en": "The Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has extended financial assistance to M/s OrthoGraft Pvt. Ltd. Vadodara, Gujarat for the project titled “Production Set-up for Advanced Tissue Derived Biological Dressings.”",
+      "question_date": "2026-12-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-orthograft-pvt-ltd-vadodara-gujarat-commercialization-advanced-tissue-derived",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has extended financial assistance to M/s OrthoGraft Pvt. Ltd. Vadodara, Gujarat for the project titled “Production Set-up for Advanced Tissue Derived Biological Dressings.”"
+    },
+    {
+      "id": "tdb-2026-12-29-b481c6d22f",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "M/s OrthoGraft Pvt. Ltd. કયા શહેરમાં આવેલી છે જેને TDB-DST દ્વારા સહાય મળી છે?",
+      "options": [
+        "વડોદરા, ગુજરાત",
+        "સુરત, ગુજરાત",
+        "અમદાવાદ, ગુજરાત",
+        "રાજકોટ, ગુજરાત"
+      ],
+      "question_en": "In which city is M/s OrthoGraft Pvt. Ltd. located, which received support from TDB-DST?",
+      "options_en": [
+        "Vadodara, Gujarat",
+        "Surat, Gujarat",
+        "Ahmedabad, Gujarat",
+        "Rajkot, Gujarat"
+      ],
+      "correct_index": 0,
+      "explanation": "M/s OrthoGraft Pvt. Ltd. વડોદરા, ગુજરાત ખાતે આવેલી છે.",
+      "explanation_en": "M/s OrthoGraft Pvt. Ltd. is located in Vadodara, Gujarat.",
+      "question_date": "2026-12-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-orthograft-pvt-ltd-vadodara-gujarat-commercialization-advanced-tissue-derived",
+      "source_quote": "TDB-DST Supports OrthoGraft Pvt. Ltd., Vadodara, Gujarat for Commercialization of Advanced Tissue-Derived Biological Dressings for Wound Care"
+    },
+    {
+      "id": "tdb-2026-12-29-c20bd2e6d0",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "AI-સંચાલિત સર્વાઇકલ કેન્સર સ્ક્રીનીંગ ટેક્નોલોજી 'GrivaVision' ના ઉત્પાદન અને વ્યાપારીકરણ માટે TDB સાથે કઈ કંપનીએ કરાર કર્યો છે?",
+      "options": [
+        "M/s One2X Tech Pvt. Ltd.",
+        "M/s Griva Healthcare Pvt. Ltd.",
+        "M/s Foodtechnics Pvt. Ltd.",
+        "M/s RoadGrid India Private Limited"
+      ],
+      "question_en": "Which company has entered into an agreement with TDB for the commercialization of the AI-powered cervical cancer screening technology 'GrivaVision'?",
+      "options_en": [
+        "M/s One2X Tech Pvt. Ltd.",
+        "M/s Griva Healthcare Pvt. Ltd.",
+        "M/s Foodtechnics Pvt. Ltd.",
+        "M/s RoadGrid India Private Limited"
+      ],
+      "correct_index": 1,
+      "explanation": "TDB દ્વારા વિશાખાપટ્ટનમની M/s Griva Healthcare Pvt. Ltd. સાથે 'GrivaVision' ના વ્યાપારીકરણ માટે કરાર કરવામાં આવ્યો છે.",
+      "explanation_en": "The Technology Development Board (TDB) entered into an agreement with M/s Griva Healthcare Pvt. Ltd., Visakhapatnam, to support the manufacturing and commercialization of ‘GrivaVision’.",
+      "question_date": "2026-12-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-griva-healthcare-pvt-ltd-vishakhapatnam-commercialization-indigenous-ai-powered",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India , today entered into an agreement with M/s Griva Healthcare Pvt. Ltd., Visakhapatnam , to support the manufacturing and commercialization of ‘GrivaVision’"
+    },
+    {
+      "id": "tdb-2026-12-29-2f6fefdbad",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "યુનિવર્સલ EV ચાર્જરના વ્યાપારીકરણ માટે TDB દ્વારા કઈ કંપનીને નાણાકીય સહાય આપવામાં આવી છે?",
+      "options": [
+        "M/s Foodtechnics Pvt. Ltd., બેંગલુરુ",
+        "M/s Griva Healthcare Pvt. Ltd., વિશાખાપટ્ટનમ",
+        "M/s OrthoGraft Pvt. Ltd., વડોદરા",
+        "M/s RoadGrid India Private Limited, ઇન્દોર"
+      ],
+      "question_en": "Which company has been extended financial assistance by TDB for the commercialization of the Universal EV Charger?",
+      "options_en": [
+        "M/s Foodtechnics Pvt. Ltd., Bengaluru",
+        "M/s Griva Healthcare Pvt. Ltd., Visakhapatnam",
+        "M/s OrthoGraft Pvt. Ltd., Vadodara",
+        "M/s RoadGrid India Private Limited, Indore"
+      ],
+      "correct_index": 3,
+      "explanation": "ઇન્દોર સ્થિત M/s RoadGrid India Private Limited ને યુનિવર્સલ EV ચાર્જરના ઉત્પાદન માટે સહાય આપવામાં આવી છે.",
+      "explanation_en": "The Technology Development Board (TDB) has extended financial assistance to M/s RoadGrid India Private Limited, Indore, for the project titled “Setting up the Manufacturing and Assembly Facility for Commercialization of Universal EV Charger.”",
+      "question_date": "2026-12-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-roadgrid-india-private-limited-indore-commercialization-indigenous-universal-ev",
+      "source_quote": "the Technology Development Board (TDB), under the Department of Science & Technology (DST), Government of India, has extended financial assistance to M/s RoadGrid India Private Limited, Indore, for the project titled “Setting up the Manufacturing and Assembly Facility for Commercialization of Universal EV Charger.”"
+    }
+  ]
+}
