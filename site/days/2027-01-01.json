@@ -1,0 +1,346 @@
+{
+  "date": "2027-01-01",
+  "last_updated_utc": "2027-01-01T07:43:17Z",
+  "last_updated_ist": "2027-01-01 13:13 IST",
+  "count": 13,
+  "questions": [
+    {
+      "id": "isro-2027-01-01-15d363fe19",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "ભારતમાં આંતરરાષ્ટ્રીય અંતરિક્ષ સહયોગની શરૂઆત માટે કોના નેતૃત્વ હેઠળ 1962 માં INCOSPAR ની સ્થાપના કરવામાં આવી હતી?",
+      "options": [
+        "સતીશ ધવન",
+        "ડૉ. વિક્રમ એ. સારાભાઈ",
+        "ડૉ. હોમી ભાભા",
+        "ડૉ. એ. પી. જે. અબ્દુલ કલામ"
+      ],
+      "question_en": "Under whose leadership was INCOSPAR established in 1962 to initiate international space cooperation in India?",
+      "options_en": [
+        "Satish Dhawan",
+        "Dr Vikram A. Sarabhai",
+        "Dr Homi Bhabha",
+        "Dr A. P. J. Abdul Kalam"
+      ],
+      "correct_index": 1,
+      "explanation": "ડૉ. વિક્રમ એ. સારાભાઈના નેતૃત્વ હેઠળ 1962 માં INCOSPAR ની સ્થાપના કરવામાં આવી હતી.",
+      "explanation_en": "INCOSPAR was established in 1962 under the leadership of Dr Vikram A. Sarabhai.",
+      "question_date": "2026-12-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Six_decades_of_enduring_journey_of_partnership.html",
+      "source_quote": "Establishment of Indian National Committee for Space Research (INCOSPAR) in 1962 under the leadership of Dr Vikram A. Sarabhai [Chairman of INCOSPAR and the founding Chairman of Indian Space Research Organisation (ISRO)], was instrumental for initiating international space cooperation."
+    },
+    {
+      "id": "isro-2027-01-01-d9591d7c16",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "ઇસરોના 'રેસ્પોન્ડ' (RESPOND) પ્રોગ્રામની શરૂઆત ક્યારે કરવામાં આવી હતી?",
+      "options": [
+        "1969",
+        "1991",
+        "1947",
+        "1976"
+      ],
+      "question_en": "When was ISRO's RESPOND Programme initiated?",
+      "options_en": [
+        "1969",
+        "1991",
+        "1947",
+        "1976"
+      ],
+      "correct_index": 3,
+      "explanation": "રેસ્પોન્ડ પ્રોગ્રામની શરૂઆત વર્ષ 1976 માં કરવામાં આવી હતી અને તેણે 2026 માં તેની ગોલ્ડન જ્યુબિલી ઉજવી છે.",
+      "explanation_en": "The RESPOND Programme was initiated in 1976 and celebrated its Golden Jubilee in 2026.",
+      "question_date": "2026-11-30",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Golden_Jubilee_Celebrations_of_RESPOND_and_ISRO_Academia_Day_2026.html",
+      "source_quote": "Initiated in 1976, the RESPOND Programme has played a significant role in fostering ISRO–academia collaboration"
+    },
+    {
+      "id": "tdb-2027-01-01-32b7efb3de",
+      "subject": "GK",
+      "difficulty": "HARD",
+      "question": "સેરામેટ પ્રાઇવેટ લિમિટેડ દ્વારા કઈ તકનીકોનો ઉપયોગ કરીને 3D-પ્રિન્ટેડ દર્દી-વિશિષ્ટ હાડકાના ગ્રાફ્સ (bone grafts) વિકસાવવામાં આવી રહ્યા છે?",
+      "options": [
+        "સીએનસી મિલિંગ અને થર્મલ સ્પ્રેઇંગ",
+        "ડિજિટલ લાઈટ પ્રોસેસિંગ અને એક્સટ્રુઝન-આધારિત પદ્ધતિ",
+        "લેસર સિન્ટરિંગ અને ઇલેક્ટ્રોન બીમ મેલ્ટિંગ",
+        "સ્ટિરીઓલિથોગ્રાફી અને મોલ્ડિંગ"
+      ],
+      "question_en": "What technologies are being used by Ceramat Private Limited to develop 3D-printed patient-specific bone grafts?",
+      "options_en": [
+        "CNC Milling and Thermal Spraying",
+        "Digital Light Processing and Extrusion-based equipment",
+        "Laser Sintering and Electron Beam Melting",
+        "Stereolithography and Moulding"
+      ],
+      "correct_index": 1,
+      "explanation": "સેરામેટ ડિજિટલ લાઈટ પ્રોસેસિંગ (DLP) અને એક્સટ્રુઝન-આધારિત 3D પ્રિન્ટિંગ પદ્ધતિઓનો ઉપયોગ કરી રહી છે.",
+      "explanation_en": "Ceramat plans to develop standard as well as customised patient-specific grafts through two complementary approaches—Digital Light Processing (DLP)-based 3D printing and extrusion-based 3D printing.",
+      "question_date": "2027-01-01",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-ceramat-private-limited-commercialisation-3d-printed-patient-specific-bone",
+      "source_quote": "The company plans to develop standard as well as customised patient-specific grafts through two complementary approaches—Digital Light Processing (DLP)-based 3D printing and extrusion-based 3D printing."
+    },
+    {
+      "id": "isro-2027-01-01-139dd35889",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ગગનયાન G1 મિશન માટેના ઓર્બિટલ મોડ્યુલ (OM) ના પર્યાવરણીય પરીક્ષણો 27 ડિસેમ્બર 2026 ના રોજ કઈ જગ્યાએ સફળતાપૂર્વક પૂર્ણ થયા?",
+      "options": [
+        "યુ આર રાવ સેટેલાઇટ સેન્ટર, બેંગલુરુ",
+        "સ્પેસ એપ્લિકેશન્સ સેન્ટર, અમદાવાદ",
+        "વિક્રમ સારાભાઈ અંતરિક્ષ કેન્દ્ર, તિરુવનંતપુરમ",
+        "સતીશ ધવન અંતરિક્ષ કેન્દ્ર, શ્રીહરિકોટા"
+      ],
+      "question_en": "At which place were the environmental tests of the Orbital Module (OM) for the Gaganyaan G1 mission successfully completed on December 27, 2026?",
+      "options_en": [
+        "UR Rao Satellite Centre, Bengaluru",
+        "Space Applications Centre, Ahmedabad",
+        "Vikram Sarabhai Space Centre, Thiruvananthapuram",
+        "Satish Dhawan Space Centre, Sriharikota"
+      ],
+      "correct_index": 0,
+      "explanation": "ગગનયાન G1 મિશનનું ઓર્બિટલ મોડ્યુલ યુ આર રાવ સેટેલાઇટ સેન્ટર, બેંગલુરુ ખાતે તેના પર્યાવરણીય પરીક્ષણો સફળતાપૂર્વક પૂર્ણ કર્યા.",
+      "explanation_en": "The Orbital Module for Gaganyaan G1 mission completed its environmental tests at UR Rao Satellite Centre, Bengaluru.",
+      "question_date": "2026-12-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/OrbitalModuleforG1.html",
+      "source_quote": "Orbital Module (OM) for Gaganyaan G1 mission has successfully completed its environmental tests on December 27, 2026, at UR Rao Satellite Centre, Bengaluru."
+    },
+    {
+      "id": "isro-2027-01-01-7438570789",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ભારતની પ્રથમ જિયોસિંક્રનસ ઓર્બિટ ઇમેજિંગ સેટેલાઇટ EOS-05 ને કયા પ્રક્ષેપણ વાહન દ્વારા 4 સપ્ટેમ્બર 2026 ના રોજ સફળતાપૂર્વક કક્ષામાં મૂકવામાં આવી?",
+      "options": [
+        "LVM3-M5",
+        "GSLV-F17",
+        "PSLV-C62",
+        "GSLV-F18"
+      ],
+      "question_en": "By which launch vehicle was India's first geosynchronous orbit imaging satellite EOS-05 successfully placed into orbit on September 4, 2026?",
+      "options_en": [
+        "LVM3-M5",
+        "GSLV-F17",
+        "PSLV-C62",
+        "GSLV-F18"
+      ],
+      "correct_index": 1,
+      "explanation": "GSLV-F17 એ EOS-05 ને 4 સપ્ટેમ્બર 2026 ના રોજ જિયોસિંક્રનસ ટ્રાન્સફર ઓર્બિટમાં સફળતાપૂર્વક સ્થાપિત કરી.",
+      "explanation_en": "GSLV-F17 successfully placed EOS-05 into the intended geosynchronous transfer orbit on September 4, 2026.",
+      "question_date": "2026-12-25",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Achievements_of_Department_of_Space_2026.html",
+      "source_quote": "GSLV-F17, the 19th flight of GSLV, successfully placed EOS-05 into the intended geosynchronous transfer orbit on September 4, 2026."
+    },
+    {
+      "id": "isro-2027-01-01-a6b5155f8e",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "સેન્ટિનલ એશિયાની કઈ બેઠકમાં ઇસરો (ISRO) ને આફત જોખમ ઘટાડા માટે ત્રણ એવોર્ડ મળ્યા?",
+      "options": [
+        "12 મી સંયુક્ત પ્રોજેક્ટ ટીમ મીટિંગ",
+        "11 મી સંયુક્ત પ્રોજેક્ટ ટીમ મીટિંગ (JPTM 2026)",
+        "10 મી સંયુક્ત પ્રોજેક્ટ ટીમ મીટિંગ",
+        "વાર્ષિક સ્પેસ સમિટ 2026"
+      ],
+      "question_en": "At which meeting of Sentinel Asia did ISRO receive three awards for disaster risk reduction?",
+      "options_en": [
+        "12th Joint Project Team Meeting",
+        "11th Joint Project Team Meeting (JPTM 2026)",
+        "10th Joint Project Team Meeting",
+        "Annual Space Summit 2026"
+      ],
+      "correct_index": 1,
+      "explanation": "ટોક્યો, જાપાન ખાતે યોજાયેલી 11 મી સંયુક્ત પ્રોજેક્ટ ટીમ મીટિંગ (JPTM 2026) માં ઇસરોને ત્રણ એવોર્ડ મળ્યા.",
+      "explanation_en": "ISRO received three awards at the 11 th Joint Project Team Meeting (JPTM 2026) of Sentinel Asia, held in Tokyo, Japan.",
+      "question_date": "2026-12-22",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Awards_for_Disaster_Risk_Reduction.html",
+      "source_quote": "The Indian Space Research Organisation (ISRO) has received three awards at the 11 th Joint Project Team Meeting (JPTM 2026) of Sentinel Asia, held in Tokyo, Japan, on 16 December 2026."
+    },
+    {
+      "id": "isro-2027-01-01-fd53774e84",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ગગનયાન મિશનના મુખ્ય પેરાશૂટની નવી ડિઝાઇનના વેલિડેશન માટે કયા સ્થળે પરીક્ષણ સફળતાપૂર્વક હાથ ધરવામાં આવ્યું હતું?",
+      "options": [
+        "શ્યોપુર, મધ્યપ્રદેશ",
+        "મહેન્દ્રગિરી, તમિલનાડુ",
+        "બેંગ્લુરુ, કર્ણાટક",
+        "શ્રીહરિકોટા, આંધ્રપ્રદેશ"
+      ],
+      "question_en": "At which location was the test successfully conducted to validate the new design of the main parachute for the Gaganyaan mission?",
+      "options_en": [
+        "Sheopur, Madhya Pradesh",
+        "Mahendragiri, Tamil Nadu",
+        "Bengaluru, Karnataka",
+        "Sriharikota, Andhra Pradesh"
+      ],
+      "correct_index": 0,
+      "explanation": "ગગનયાન મિશન માટે મુખ્ય પેરાશૂટની નવી ડિઝાઇનનું પરીક્ષણ મધ્યપ્રદેશના શ્યોપુર ખાતે સફળતાપૂર્વક કરવામાં આવ્યું હતું.",
+      "explanation_en": "The test to validate the new design of the main parachute for the Gaganyaan mission was successfully conducted in Sheopur, Madhya Pradesh.",
+      "question_date": "2026-12-15",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/new_design_Parachute_for_Gaganyaan_Mission.html",
+      "source_quote": "To validate the new feature and design, a test was successfully conducted in Sheopur, Madhya Pradesh on 15 Dec 2026."
+    },
+    {
+      "id": "isro-2027-01-01-66384f0c37",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "NVS-03 સેટેલાઇટ ક્યા પૃથ્વી-સમકાલીન (Geo synchronous) ભ્રમણકક્ષામાં સફળતાપૂર્વક સ્થાપિત કરવામાં આવ્યો છે?",
+      "options": [
+        "100.50° પૂર્વ",
+        "111.75° પૂર્વ",
+        "95.75° પૂર્વ",
+        "120.25° પૂર્વ"
+      ],
+      "question_en": "In which Geo synchronous orbit has the NVS-03 satellite been successfully placed?",
+      "options_en": [
+        "100.50° East",
+        "111.75° East",
+        "95.75° East",
+        "120.25° East"
+      ],
+      "correct_index": 1,
+      "explanation": "NVS-03 સેટેલાઇટ 111.75° પૂર્વની જીઓ સિંક્રનસ ભ્રમણકક્ષામાં સફળતાપૂર્વક સ્થાપિત કરવામાં આવ્યો છે.",
+      "explanation_en": "The NVS-03 satellite is successfully placed in the Geo synchronous orbit of 111.75° East.",
+      "question_date": "2026-12-04",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Update_on_GSLV_F18_NVS_03.html",
+      "source_quote": "NVS-03 satellite is successfully placed in the Geo synchronous orbit of 111.75° East."
+    },
+    {
+      "id": "isro-2027-01-01-5cc9f48156",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "હાઇ થ્રસ્ટ LOX-મિથેન એન્જિનના ગેસ જનરેટર સબસિસ્ટમનું લાંબા સમયગાળાનું ઇગ્નિશન પરીક્ષણ કેટલા સેકન્ડ માટે કરવામાં આવ્યું હતું?",
+      "options": [
+        "250 સેકન્ડ",
+        "200 સેકન્ડ",
+        "150 સેકન્ડ",
+        "100 સેકન્ડ"
+      ],
+      "question_en": "For how many seconds was the long duration ignition test of the Gas Generator subsystem of the high thrust LOX-Methane engine carried out?",
+      "options_en": [
+        "250 seconds",
+        "200 seconds",
+        "150 seconds",
+        "100 seconds"
+      ],
+      "correct_index": 1,
+      "explanation": "હાઇ થ્રસ્ટ LOX મિથેન એન્જિનના ગેસ જનરેટર સબસિસ્ટમનું પરીક્ષણ 200 સેકન્ડ માટે કરવામાં આવ્યું હતું.",
+      "explanation_en": "The long duration ignition test of the Gas Generator subsystem of the high thrust LOX Methane engine was carried out for a duration of 200 seconds.",
+      "question_date": "2026-11-27",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Gas_Generator_for_high_thrust_LOX_Methane_engine.html",
+      "source_quote": "ISRO successfully carried out a long duration ignition test of the Gas Generator subsystem of the high thrust LOX Methane engine at the test facility located at ISRO Propulsion Complex, Mahendragiri for a duration of 200 seconds on November 14, 2026."
+    },
+    {
+      "id": "isro-2027-01-01-55e90b7bf7",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ગોવા, ભારતમાં યોજાયેલી 20મી આંતરરાષ્ટ્રીય સમિતિ ઓન જીએનએસએસ (ICG-20) બેઠક કઈ સંસ્થાના નેજા હેઠળ સ્થપાઈ હતી?",
+      "options": [
+        "નાસા",
+        "વિશ્વ આરોગ્ય સંસ્થા",
+        "યુરોપિયન સ્પેસ એજન્સી",
+        "યુનાઇટેડ નેશન્સ"
+      ],
+      "question_en": "Under whose umbrella was the International Committee on GNSS (ICG), which held its 20th meeting in Goa, India, established?",
+      "options_en": [
+        "NASA",
+        "World Health Organization",
+        "European Space Agency",
+        "United Nations"
+      ],
+      "correct_index": 3,
+      "explanation": "આંતરરાષ્ટ્રીય સમિતિ ઓન જીએનએસએસ (ICG) ની સ્થાપના 2005 માં યુનાઇટેડ નેશન્સના નેજા હેઠળ થઈ હતી.",
+      "explanation_en": "The International Committee on Global Navigation Satellite Systems (ICG) was established in 2005 under the umbrella of the United Nations.",
+      "question_date": "2026-11-13",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Hosting_of_20th_International_Committee_on_GNSS.html",
+      "source_quote": "International Committee on Global Navigation Satellite Systems (ICG), established in 2005 under the umbrella of the United Nations is an important forum to promote voluntary cooperation on matters of mutual interest related to civil satellite-based positioning, navigation, timing, and value-added services."
+    },
+    {
+      "id": "isro-2027-01-01-0390718fc6",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "NVS-03 સેટેલાઇટમાં કયા સિગ્નલોનો સમાવેશ કરવામાં આવ્યો છે?",
+      "options": [
+        "ફક્ત S બેન્ડ સિગ્નલ",
+        "માત્ર L5 અને S બેન્ડ સિગ્નલ",
+        "L1 સિગ્નલ ઉપરાંત L5 અને S બેન્ડ સિગ્નલ",
+        "માત્ર L1 અને L5 સિગ્નલ"
+      ],
+      "question_en": "Which signals are included in the NVS-03 satellite?",
+      "options_en": [
+        "Only S band signal",
+        "Only L5 and S band signals",
+        "L1 signal in addition to L5 and S band signals",
+        "Only L1 and L5 signals"
+      ],
+      "correct_index": 2,
+      "explanation": "NVS-03 સેટેલાઇટ ભારતીય ભૂમિ અને આસપાસના વિસ્તાર માટે L5 અને S બેન્ડ સિગ્નલ ઉપરાંત L1 સિગ્નલ પણ ધરાવે છે.",
+      "explanation_en": "It also includes L1 signal in addition to L5 and S band signals with coverage over Indian land mass and a region extending 1500 km around Indian geopolitical boundary.",
+      "question_date": "2026-11-04",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Final_Orbit_manoeuvring_of_NVS03_spacecraft.html",
+      "source_quote": "It also includes L1 signal in addition to L5 and S band signals with coverage over Indian land mass and a region extending 1500 km around Indian geopolitical boundary."
+    },
+    {
+      "id": "isro-2027-01-01-efadbd71a9",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "આદિત્ય-એલ1 પરના વેલ્ક (VELC) ઉપકરણ દ્વારા કઈ સંસ્થામાં વિકસાવવામાં આવ્યું છે?",
+      "options": [
+        "ઇન્ડિયન ઇન્સ્ટિટ્યુટ ઓફ એસ્ટ્રોફિઝિક્સ (IIA), બેંગલુરુ",
+        "ફિઝિકલ રિસર્ચ લેબોરેટરી (PRL), અમદાવાદ",
+        "ભારતીય વિજ્ઞાન સંસ્થાન (IISc), બેંગલુરુ",
+        "ટાટા ઇન્સ્ટિટ્યુટ ઓફ ફંડામેન્ટલ રિસર્ચ, મુંબઈ"
+      ],
+      "question_en": "By which institution was the VELC instrument onboard Aditya-L1 developed?",
+      "options_en": [
+        "Indian Institute of Astrophysics (IIA), Bengaluru",
+        "Physical Research Laboratory (PRL), Ahmedabad",
+        "Indian Institute of Science (IISc), Bengaluru",
+        "Tata Institute of Fundamental Research, Mumbai"
+      ],
+      "correct_index": 0,
+      "explanation": "આદિત્ય-એલ1 પરનું VELC (Visible Emission Line Coronagraph) બેંગલુરુની ઇન્ડિયન ઇન્સ્ટિટ્યુટ ઓફ એસ્ટ્રોફિઝિક્સ (IIA) દ્વારા ઇસ્રોના સમર્થનથી વિકસાવવામાં આવ્યું છે.",
+      "explanation_en": "VELC is one of the primary scientific instruments onboard Aditya-L1. It is developed by IIA, Bengaluru with substantial support from ISRO.",
+      "question_date": "2026-11-03",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Aditya_L1_Reveals_the_Hidden_Third_Dimension_of_Solar_Eruption.html",
+      "source_quote": "VELC is one of the primary scientific instruments onboard Aditya-L1. It is developed by IIA, Bengaluru with substantial support from ISRO."
+    },
+    {
+      "id": "tdb-2027-01-01-5f654e4bd3",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "ટેક્નોલોજી ડેવલપમેન્ટ બોર્ડ (TDB) દ્વારા સ્વદેશી મલ્ટી-ગેસ સેન્સિંગ પ્લેટફોર્મ વિકસાવવા માટે કઈ કંપની સાથે કરાર કરવામાં આવ્યો છે?",
+      "options": [
+        "યુબિફ્લાય ટેક્નોલોજીસ પ્રાઇવેટ લિમિટેડ",
+        "ગલેક્સી આઈ સ્પેસ સોલ્યુશન્સ",
+        "મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ પ્રાઇવેટ લિમિટેડ",
+        "એગ્નિકુલ કોસ્મોસ પ્રાઇવેટ લિમિટેડ"
+      ],
+      "question_en": "With which company has the Technology Development Board (TDB) signed an agreement to develop an indigenous multi-gas sensing platform?",
+      "options_en": [
+        "Ubifly Technologies Private Limited",
+        "GalaxEye Space Solutions",
+        "Multi Nano Sense Technologies Private Limited",
+        "Agnikul Cosmos Private Limited"
+      ],
+      "correct_index": 2,
+      "explanation": "TDBએ નાગપુરની મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ સાથે રૂ. 37.51 કરોડની નાણાકીય સહાય માટે કરાર કર્યો છે.",
+      "explanation_en": "TDB signed an agreement with Multi Nano Sense Technologies of Nagpur for ₹37.51 crore financial support.",
+      "question_date": "2026-09-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-signs-agreement-multi-nano-sense-technologies-rs3751-crore-rdi-support-build-indigenous-multi",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has signed an agreement with M/s Multi Nano Sense Technologies Private Limited, Nagpur, Maharashtra for ₹37.51 crore financial support under the Research Development and Innovation (RDI) Fund."
+    }
+  ]
+}
