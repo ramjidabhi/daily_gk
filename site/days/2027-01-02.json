@@ -1,0 +1,294 @@
+{
+  "date": "2027-01-02",
+  "last_updated_utc": "2027-01-02T07:16:33Z",
+  "last_updated_ist": "2027-01-02 12:46 IST",
+  "count": 11,
+  "questions": [
+    {
+      "id": "isro-2027-01-02-9d04b4f1ba",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "થുംബാ ઇક્વેટોરિયલ રોકેટ લોન્ચિંગ સ્ટેશન (TERLS) ખાતેથી પ્રથમ સાઉન્ડિંગ રોકેટ ક્યારે લોન્ચ કરવામાં આવ્યું હતું?",
+      "options": [
+        "15 ઓગસ્ટ, 1969",
+        "21 નવેમ્બર, 1963",
+        "12 જાન્યુઆરી, 1962",
+        "26 જાન્યુઆરી, 1950"
+      ],
+      "question_en": "When was the first sounding rocket launched from Thumba Equatorial Rocket Launching Station (TERLS)?",
+      "options_en": [
+        "August 15, 1969",
+        "November 21, 1963",
+        "January 12, 1962",
+        "January 26, 1950"
+      ],
+      "correct_index": 1,
+      "explanation": "થુંબા (TERLS) ખાતેથી પ્રથમ સાઉન્ડિંગ રોકેટ 21 નવેમ્બર, 1963 ના રોજ લોન્ચ કરવામાં આવ્યું હતું.",
+      "explanation_en": "The first sounding rocket from Thumba was launched on November 21, 1963.",
+      "question_date": "2027-01-02",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/International_Space_Cooperation_in_2025_2026.html",
+      "source_quote": "The establishment of the Thumba Equatorial Rocket Launching Station (TERLS) and the launch of the first sounding rocket from Thumba on November 21, 1963 marked an early milestone."
+    },
+    {
+      "id": "isro-2027-01-02-52f87226e7",
+      "subject": "GK",
+      "difficulty": "MEDIUM",
+      "question": "ઇસરોનો 'RESPOND' પ્રોગ્રામ કયા વર્ષથી શરૂ કરવામાં આવ્યો હતો?",
+      "options": [
+        "1980",
+        "1969",
+        "1972",
+        "1976"
+      ],
+      "question_en": "In which year was the RESPOND Programme initiated?",
+      "options_en": [
+        "1980",
+        "1969",
+        "1972",
+        "1976"
+      ],
+      "correct_index": 3,
+      "explanation": "ઇસરોનો RESPOND પ્રોગ્રામ 1976માં શરૂ કરવામાં આવ્યો હતો, જેણે તાજેતરમાં તેની સુવર્ણ જયંતિ ઉજવી છે.",
+      "explanation_en": "Initiated in 1976, the RESPOND Programme has played a significant role in fostering ISRO–academia collaboration.",
+      "question_date": "2026-11-30",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Golden_Jubilee_Celebrations_of_RESPOND_and_ISRO_Academia_Day_2026.html",
+      "source_quote": "Initiated in 1976, the RESPOND Programme has played a significant role in fostering ISRO–academia collaboration, promoting research and development, nurturing scientific talent and addressing technological challenges relevant to the Indian Space Programme."
+    },
+    {
+      "id": "isro-2027-01-02-eadd61afaf",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ગગનયાન G1 મિશન માટેના ઓર્બિટલ મોડ્યુલ (OM) ના પર્યાવરણીય પરીક્ષણો (Environmental Tests) કયા કેન્દ્ર પર સફળતાપૂર્વક પૂર્ણ થયા?",
+      "options": [
+        "યુ આર રાવ સેટેલાઇટ સેન્ટર, બેંગલુરુ",
+        "વિક્રમ સારાભાઈ સ્પેસ સેન્ટર, તિરુવનંતપુરમ",
+        "સ્પેસ એપ્લિકેશન્સ સેન્ટર, અમદાવાદ",
+        "સતીશ ધવન સ્પેસ સેન્ટર, શ્રીહરિકોટા"
+      ],
+      "question_en": "At which center were the environmental tests for the Orbital Module (OM) of the Gaganyaan G1 mission successfully completed?",
+      "options_en": [
+        "UR Rao Satellite Centre, Bengaluru",
+        "Vikram Sarabhai Space Centre, Thiruvananthapuram",
+        "Space Applications Centre, Ahmedabad",
+        "Satish Dhawan Space Centre, Sriharikota"
+      ],
+      "correct_index": 0,
+      "explanation": "ગગનયાન G1 મિશન માટેના ઓર્બિટલ મોડ્યુલના પર્યાવરણીય પરીક્ષણો 27 ડિસેમ્બર, 2026 ના રોજ બેંગલુરુ સ્થિત યુ આર રાવ સેટેલાઇટ સેન્ટર ખાતે પૂર્ણ થયા.",
+      "explanation_en": "Environmental tests for the Orbital Module for Gaganyaan G1 mission were completed on December 27, 2026, at UR Rao Satellite Centre, Bengaluru.",
+      "question_date": "2026-12-28",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/OrbitalModuleforG1.html",
+      "source_quote": "Orbital Module (OM) for Gaganyaan G1 mission has successfully completed its environmental tests on December 27, 2026, at UR Rao Satellite Centre, Bengaluru."
+    },
+    {
+      "id": "isro-2027-01-02-3221e6654e",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ગગનયાન G1 મિશન માટે ક્રૂ મોડ્યુલ અપરાઈટિંગ સિસ્ટમ (CMUS) ના પ્રાથમિક ફ્લોટ્સ માટેના બે કસ્ટમાઇઝ્ડ ન્યુમેટિક સર્કિટ્સનું પરીક્ષણ ક્યારે કરવામાં આવ્યું?",
+      "options": [
+        "27 ડિસેમ્બર, 2026",
+        "25 ડિસેમ્બર, 2026",
+        "24 ડિસેમ્બર, 2026",
+        "20 ડિસેમ્બર, 2026"
+      ],
+      "question_en": "When was the test to validate two customised pneumatic circuits employed for Primary Floats of CMUS for Gaganyaan G1 Mission conducted?",
+      "options_en": [
+        "December 27, 2026",
+        "December 25, 2026",
+        "December 24, 2026",
+        "December 20, 2026"
+      ],
+      "correct_index": 2,
+      "explanation": "પ્રાથમિક ફ્લોટ્સ માટેના બે કસ્ટમાઇઝ્ડ ન્યુમેટિક સર્કિટ્સનું પરીક્ષણ 24 ડિસેમ્બર, 2026 ના રોજ લિક્વિડ પ્રોપલ્શન સિસ્ટમ સેન્ટર, તિરુવનંતપુરમ ખાતે સફળતાપૂર્વક કરવામાં આવ્યું.",
+      "explanation_en": "The test to validate two customised pneumatic circuits employed for Primary Floats was successfully conducted on 24 th December 2026 at Liquid Propulsion System Centre, ISRO, Thiruvanthapuram.",
+      "question_date": "2026-12-25",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/functional_validation_of_Crew_Module_Uprighting_System_for_GaganyaanG1_Mission.html",
+      "source_quote": "the next test to validate two customised pneumatic circuits employed for Primary Floats was successfully conducted on 24 th December 2026 at Liquid Propulsion System Centre, ISRO, Thiruvanthapuram."
+    },
+    {
+      "id": "isro-2027-01-02-ef368d4ad4",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ગગનયાન મિશન માટે મુખ્ય પેરાશૂટની નવી ડિઝાઇનનું વેલિડેશન ટેસ્ટ 15 ડિસેમ્બર 2026ના રોજ કયા સ્થળે સફળતાપૂર્વક હાથ ધરવામાં આવ્યું?",
+      "options": [
+        "શ્યોપુર, મધ્ય પ્રદેશ",
+        "શ્રીહરિકોટા, આંધ્ર પ્રદેશ",
+        "થુમ્બા, કેરળ",
+        "બેંગલુરુ, કર્ણાટક"
+      ],
+      "question_en": "Where was the test to validate the new design of Main Parachute for Gaganyaan Mission successfully conducted on 15 Dec 2026?",
+      "options_en": [
+        "Sheopur, Madhya Pradesh",
+        "Sriharikota, Andhra Pradesh",
+        "Thumba, Kerala",
+        "Bengaluru, Karnataka"
+      ],
+      "correct_index": 0,
+      "explanation": "ગગનયાન મિશનના મુખ્ય પેરાશૂટની નવી ડિઝાઇનને ચકાસવા માટે 15 ડિસેમ્બર 2026ના રોજ મધ્ય પ્રદેશના શ્યોપુરમાં ટેસ્ટ સફળતાપૂર્વક કરવામાં આવ્યો.",
+      "explanation_en": "To validate the new feature and design, a test was successfully conducted in Sheopur, Madhya Pradesh on 15 Dec 2026.",
+      "question_date": "2026-12-15",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/new_design_Parachute_for_Gaganyaan_Mission.html",
+      "source_quote": "To validate the new feature and design, a test was successfully conducted in Sheopur, Madhya Pradesh on 15 Dec 2026."
+    },
+    {
+      "id": "isro-2027-01-02-cf683cef61",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ISRO દ્વારા હાઈ થ્રસ્ટ LOX-મિથેન એન્જિનના ગેસ જનરેટર સબસિસ્ટમનું કેટલા સમય માટે સફળતાપૂર્વક પરીક્ષણ કરવામાં આવ્યું?",
+      "options": [
+        "100 સેકન્ડ",
+        "300 સેકન્ડ",
+        "150 સેકન્ડ",
+        "200 સેકન્ડ"
+      ],
+      "question_en": "For what duration was the successful ignition test of the Gas Generator subsystem of the high thrust LOX-Methane engine carried out by ISRO?",
+      "options_en": [
+        "100 seconds",
+        "300 seconds",
+        "150 seconds",
+        "200 seconds"
+      ],
+      "correct_index": 3,
+      "explanation": "ISRO દ્વારા 14 નવેમ્બર, 2026 ના રોજ મહેન્દ્રગિરી ખાતે આવેલા ISRO પ્રપલ્શન કોમ્પ્લેક્સમાં 200 સેકન્ડ માટે હાઈ થ્રસ્ટ LOX-મિથેન એન્જિનના ગેસ જનરેટરનું પરીક્ષણ કરવામાં આવ્યું હતું.",
+      "explanation_en": "ISRO successfully carried out a long duration ignition test of the Gas Generator subsystem of the high thrust LOX Methane engine at the test facility located at ISRO Propulsion Complex, Mahendragiri for a duration of 200 seconds on November 14, 2026.",
+      "question_date": "2026-11-27",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Gas_Generator_for_high_thrust_LOX_Methane_engine.html",
+      "source_quote": "ISRO successfully carried out a long duration ignition test of the Gas Generator subsystem of the high thrust LOX Methane engine at the test facility located at ISRO Propulsion Complex, Mahendragiri for a duration of 200 seconds on November 14, 2026."
+    },
+    {
+      "id": "isro-2027-01-02-dda2cc1352",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ઇન્ટરનેશનલ કમિટી ઓન ગ્લોબલ નેવિગેશન સેટેલાઇટ સિસ્ટમ્સ (ICG) ની 20મી વાર્ષિક બેઠક (ICG-20) ભારતમાં કયા સ્થળે યોજાઈ હતી?",
+      "options": [
+        "મહેન્દ્રગિરી",
+        "શ્રીહરિકોટા",
+        "ગોવા",
+        "બેંગલુરુ"
+      ],
+      "question_en": "Where in India was the 20th annual meeting of the International Committee on GNSS (ICG-20) hosted?",
+      "options_en": [
+        "Mahendragiri",
+        "Sriharikota",
+        "Goa",
+        "Bangalore"
+      ],
+      "correct_index": 2,
+      "explanation": "ISRO/DoS દ્વારા યુનાઈટેડ નેશન્સ ઓફિસ ફોર આઉટર સ્પેસ અફેર્સ (UNOOSA) ના સહયોગથી ગોવા, ભારતમાં ICG-20 ની 20મી વાર્ષિક બેઠક યોજવામાં આવી હતી.",
+      "explanation_en": "ISRO/DoS had the privilege to host the 20 th annual meeting of ICG (ICG-20) from October 25 to 30, 2026 along with the United Nations Office for Outer Space Affairs (UNOOSA) at Goa, India.",
+      "question_date": "2026-11-13",
+      "source_name": "ISRO / DOS",
+      "source_url": "https://www.isro.gov.in/Hosting_of_20th_International_Committee_on_GNSS.html",
+      "source_quote": "ISRO/DoS had the privilege to host the 20 th annual meeting of ICG (ICG-20) from October 25 to 30, 2026 along with the United Nations Office for Outer Space Affairs (UNOOSA) at Goa, India."
+    },
+    {
+      "id": "tdb-2027-01-02-d213aa7cfb",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ટેક્નોલોજી ડેવલપમેન્ટ બોર્ડ (TDB) દ્વારા મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ પ્રાઇવેટ લિમિટેડ, નાગપુરને કેટલા કરોડ રૂપિયાનું RDI સમર્થન આપવા માટે કરાર કરવામાં આવ્યો છે?",
+      "options": [
+        "₹37.51 કરોડ",
+        "₹20.00 કરોડ",
+        "₹63.84 કરોડ",
+        "₹285.00 કરોડ"
+      ],
+      "question_en": "How much financial support under RDI has been agreed upon between the Technology Development Board (TDB) and Multi Nano Sense Technologies Private Limited, Nagpur?",
+      "options_en": [
+        "₹37.51 crore",
+        "₹20.00 crore",
+        "₹63.84 crore",
+        "₹285.00 crore"
+      ],
+      "correct_index": 0,
+      "explanation": "TDB એ મલ્ટી નેનો સેન્સ ટેક્નોલોજીસ સાથે ₹37.51 કરોડના RDI સમર્થન માટે કરાર કર્યો છે.",
+      "explanation_en": "TDB signed an agreement with Multi Nano Sense Technologies for ₹37.51 crore financial support under the RDI Fund.",
+      "question_date": "2026-09-29",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-signs-agreement-multi-nano-sense-technologies-rs3751-crore-rdi-support-build-indigenous-multi",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has signed an agreement with M/s Multi Nano Sense Technologies Private Limited, Nagpur, Maharashtra for ₹37.51 crore financial support under the Research Development and Innovation (RDI) Fund."
+    },
+    {
+      "id": "tdb-2027-01-02-44a9f73275",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "MEDIUM",
+      "question": "ગલેક્સી આઈ પબ્લિક/પ્રાઈવેટ સોલ્યુશન્સ સાથે TDB-DST એ કઈ નેક્સ્ટ જનરેશન સેટેલાઇટ ટેક્નોલોજી વિકસાવવા માટે કરાર કર્યો છે?",
+      "options": [
+        "ઓપ્ટોસાર (OptoSAR)",
+        "જીઓ-સ્ટેશનરી રડાર",
+        "સોલાર પેનલ એરે",
+        "ક્રાયોજેનિક એન્જિન"
+      ],
+      "question_en": "Which next-generation satellite technology is GalaxEye developing with TDB-DST RDI support?",
+      "options_en": [
+        "OptoSAR",
+        "Geo-Stationary Radar",
+        "Solar Panel Array",
+        "Cryogenic Engine"
+      ],
+      "correct_index": 0,
+      "explanation": "ગલેક્સી આઈ સાથે OptoSAR ટેક્નોલોજી વિકસાવવા માટે કરાર કરવામાં આવ્યો છે.",
+      "explanation_en": "GalaxEye signed an agreement to develop OptoSAR technology combining SAR and optical imaging.",
+      "question_date": "2026-09-24",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-signs-agreement-galaxeye-rs6384-crore-rdi-support-develop-next-generation-multisensor",
+      "source_quote": "Indigenous OptoSAR technology to combine SAR and optical imaging for high-resolution Earth observation"
+    },
+    {
+      "id": "tdb-2027-01-02-6d99f4e7bf",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "EASY",
+      "question": "ઘાવની સંભાળ માટે અદ્યતન પેશી-આધારિત બાયોલોજિકલ ડ્રેસિંગ્સના ઉત્પાદન માટે TDB-DST દ્વારા કઈ કંપનીને નાણાકીય સહાય આપવામાં આવી છે?",
+      "options": [
+        "M/s Foodtechnics Pvt. Ltd., Bengaluru",
+        "M/s OrthoGraft Pvt. Ltd., Vadodara, Gujarat",
+        "M/s Griva Healthcare Pvt. Ltd., Vishakhapatnam",
+        "M/s RoadGrid India Private Limited, Indore"
+      ],
+      "question_en": "Which company has been extended financial assistance by TDB-DST for the commercialization of advanced tissue-derived biological dressings for wound care?",
+      "options_en": [
+        "M/s Foodtechnics Pvt. Ltd., Bengaluru",
+        "M/s OrthoGraft Pvt. Ltd., Vadodara, Gujarat",
+        "M/s Griva Healthcare Pvt. Ltd., Vishakhapatnam",
+        "M/s RoadGrid India Private Limited, Indore"
+      ],
+      "correct_index": 1,
+      "explanation": "વડોદરા, ગુજરાતની M/s OrthoGraft Pvt. Ltd. ને ઘાવની સંભાળ માટેની અદ્યતન બાયોલોજિકલ ડ્રેસિંગ્સ પ્રોજેક્ટ માટે સહાય મળી છે.",
+      "explanation_en": "The Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has extended financial assistance to M/s OrthoGraft Pvt. Ltd. Vadodara, Gujarat for the project titled “Production Set-up for Advanced Tissue Derived Biological Dressings.”",
+      "question_date": "2027-01-02",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-orthograft-pvt-ltd-vadodara-gujarat-commercialization-advanced-tissue-derived",
+      "source_quote": "the Technology Development Board (TDB), Department of Science & Technology (DST), Government of India, has extended financial assistance to M/s OrthoGraft Pvt. Ltd. Vadodara, Gujarat for the project titled “Production Set-up for Advanced Tissue Derived Biological Dressings.”"
+    },
+    {
+      "id": "tdb-2027-01-02-3922345ab8",
+      "subject": "CURRENT_AFFAIRS",
+      "difficulty": "HARD",
+      "question": "ગ્રીવા કેન્સરની પ્રારંભિક તપાસ માટે 'ગ્રીવાવિઝન' (GrivaVision) નામનું પોર્ટેબલ ડિજિટલ કોલપોસ્કોપ વિકસાવનાર M/s ગ્રીવા હેલ્થકેર પ્રાઇવેટ લિમિટેડ કયા સ્થિત છે?",
+      "options": [
+        "વડોદરા, ગુજરાત",
+        "વિશાખાપટ્ટનમ, આંધ્રપ્રદેશ",
+        "ઈન્દોર, મધ્યપ્રદેશ",
+        "બેંગલુરુ, કર્ણાટક"
+      ],
+      "question_en": "Where is M/s Griva Healthcare Pvt. Ltd., which developed 'GrivaVision' AI-powered cervical cancer screening technology, located?",
+      "options_en": [
+        "Vadodara, Gujarat",
+        "Visakhapatnam, Andhra Pradesh",
+        "Indore, Madhya Pradesh",
+        "Bengaluru, Karnataka"
+      ],
+      "correct_index": 1,
+      "explanation": "M/s Griva Healthcare Pvt. Ltd. એ આંધ્રપ્રદેશના વિશાખાપટ્ટનમ સ્થિત કંપની છે.",
+      "explanation_en": "M/s Griva Healthcare Pvt. Ltd. is located in Visakhapatnam.",
+      "question_date": "2027-01-02",
+      "source_name": "TDB / DST (Govt of India)",
+      "source_url": "https://tdb.gov.in/tdb-dst-supports-ms-griva-healthcare-pvt-ltd-vishakhapatnam-commercialization-indigenous-ai-powered",
+      "source_quote": "entered into an agreement with M/s Griva Healthcare Pvt. Ltd., Visakhapatnam , to support the manufacturing and commercialization of ‘GrivaVision’"
+    }
+  ]
+}
